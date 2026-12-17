@@ -1,0 +1,485 @@
+{
+  "business": {
+    "name": "DS Creative Studio",
+    "alternateName": [
+      "DS Studio",
+      "DS_CREATIVE_STUDIO"
+    ],
+    "url": "https://suryasrs652.github.io/ds-creative-studio",
+    "tagline": "Design with purpose.",
+    "description": "DS Creative Studio is a video editing and production studio that creates cinematic product showcase videos for Amazon sellers and brands, birthday videos for kids, women and men, wedding invitation and anniversary videos, Tamil lyric and music videos, and heartfelt tribute and memorial videos. Videos are delivered online in vertical (Shorts and Reels) and widescreen formats.",
+    "phone": "+91-6383450233",
+    "phoneDisplay": "+91 63834 50233",
+    "whatsapp": "916383450233",
+    "email": "spilanth78@gmail.com",
+    "languages": [
+      "English",
+      "Tamil",
+      "Hindi"
+    ],
+    "areaServed": [
+      "India",
+      "Worldwide (online delivery)"
+    ],
+    "address": {
+      "streetAddress": "",
+      "addressLocality": "",
+      "addressRegion": "",
+      "postalCode": "",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "latitude": "",
+      "longitude": ""
+    },
+    "openingHours": "",
+    "priceRange": "",
+    "sameAs": [
+      "https://www.youtube.com/@dsstudio123-aqn"
+    ],
+    "keywords": [
+      "video editing studio",
+      "Amazon product video",
+      "product ad video",
+      "birthday video maker",
+      "kids birthday video",
+      "wedding invitation video",
+      "anniversary video",
+      "lyric video",
+      "tribute video",
+      "memorial video",
+      "AI video ads",
+      "cinematic video editing"
+    ]
+  },
+  "services": [
+    {
+      "id": "product",
+      "slug": "amazon-product-video",
+      "name": "Amazon Product Showcase",
+      "short": "Product films",
+      "title": "Amazon Product Showcase Videos & Product Ad Films",
+      "metaTitle": "Amazon Product Video & Product Ad Films | DS Studio",
+      "metaDesc": "Cinematic Amazon product showcase videos and short product ads for fashion, footwear and tech brands, in 9:16 for Reels and Shorts.",
+      "desc": "Scroll-stopping product films and concept ads for Amazon sellers, fashion and tech brands — built for Shorts, Reels and listings.",
+      "intro": [
+        "A product showcase video shows shoppers exactly what they are buying: texture, fit, colour and detail, in the first few seconds. DS Creative Studio makes short, cinematic product films for Amazon and e-commerce listings, Instagram Reels and YouTube Shorts.",
+        "Our portfolio includes fashion concept ads (womenswear and menswear lookbooks), a sneaker commercial built on macro leather and outsole shots, a 10-second smartphone product film and a fully AI-generated hoodie ad. Each one is edited to a beat, colour graded and exported in vertical 9:16 so it plays full-screen on a phone."
+      ],
+      "includes": [
+        "10–30 second vertical (9:16) and widescreen (16:9) cuts",
+        "Product close-ups, outfit changes and spec call-outs",
+        "AI-generated scenes when you have no footage",
+        "Music, motion titles and colour grading",
+        "Files ready for Amazon listings, Reels, Shorts and ads"
+      ],
+      "faqs": [
+        {
+          "q": "What is an Amazon product showcase video?",
+          "a": "It is a short video that shows a product in use, up close and from every angle, so shoppers understand it before they buy. It can sit on an Amazon listing, in Sponsored Brand video ads, or on Instagram and YouTube."
+        },
+        {
+          "q": "Can you make a product video without a photoshoot?",
+          "a": "Yes. DS Creative Studio can build a product ad from your existing photos, or generate scenes with AI, as in our Roadster hoodie concept ad."
+        },
+        {
+          "q": "What format do product videos come in?",
+          "a": "Vertical 9:16 for Reels, Shorts and mobile ads, and 16:9 widescreen for listings and websites, on request."
+        }
+      ]
+    },
+    {
+      "id": "wedding",
+      "slug": "wedding-invitation-video",
+      "name": "Wedding & Anniversary",
+      "short": "Wedding",
+      "title": "Wedding Invitation, Save-the-Date & Anniversary Videos",
+      "metaTitle": "Wedding Invitation & Anniversary Videos | DS Studio",
+      "metaDesc": "Cinematic digital wedding invitation videos, save-the-dates, wedding teasers and anniversary videos to share on WhatsApp and Instagram, by DS Creative Studio.",
+      "desc": "Cinematic invitations, save-the-dates and teasers that set the tone for your big day and the years after.",
+      "intro": [
+        "A wedding invitation video is a digital e-invite your guests can watch and forward on WhatsApp in seconds. DS Creative Studio designs cinematic invitations with your names, date, venue and a story that feels like the two of you.",
+        "We also make wedding teasers and anniversary videos — palace gardens, rose petals, golden-hour light — so the celebration keeps going long after the day itself. Send us your photos, the event details and a song you love, and we shape the rest."
+      ],
+      "includes": [
+        "Digital wedding invitation (e-invite) videos",
+        "Save-the-date and engagement videos",
+        "Cinematic wedding teasers",
+        "Anniversary surprise videos",
+        "WhatsApp- and Instagram-ready files"
+      ],
+      "faqs": [
+        {
+          "q": "What details do you need for a wedding invitation video?",
+          "a": "The couple's names, date, time, venue, any family names to include, a few photos if you'd like them, and your preferred language and music."
+        },
+        {
+          "q": "Can a wedding invitation video be shared on WhatsApp?",
+          "a": "Yes. Every invitation is exported in a WhatsApp-friendly size and format, along with a high-quality version for Instagram and YouTube."
+        },
+        {
+          "q": "Do you make anniversary videos too?",
+          "a": "Yes — anniversary surprise videos and couple films using your photos, clips and favourite songs."
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "slug": "kids-birthday-video",
+      "name": "Kids Birthday",
+      "short": "Kids birthday",
+      "title": "Kids Birthday Videos — Superhero, Spy & Story Themes",
+      "metaTitle": "Kids Birthday Video Maker — Themed Films | DS Studio",
+      "metaDesc": "Story-driven kids birthday videos — superhero, spy and adventure themes starring your child. For party screens, invites and WhatsApp.",
+      "desc": "Playful, story-driven birthday films — spies, superheroes and little adventures starring your child.",
+      "intro": [
+        "A kids birthday video turns your child into the hero of their own story. DS Creative Studio creates themed birthday films — a three-year-old superhero who saves the city, a little spy on a birthday mission — using your child's photos and AI-powered scenes.",
+        "These videos work as birthday invitations, party-screen openers and keepsakes the whole family can rewatch. Tell us your child's name, age, favourite characters and colours, and we write the story around them."
+      ],
+      "includes": [
+        "Superhero, spy, princess and adventure themes",
+        "Name and age title animations",
+        "Birthday invitation versions with party details",
+        "Party-screen and WhatsApp versions",
+        "Background music and sound effects"
+      ],
+      "faqs": [
+        {
+          "q": "What is a themed kids birthday video?",
+          "a": "It is a short film in which your child is the main character — for example a superhero or a secret agent — created from their photos, with their name and age built into the story."
+        },
+        {
+          "q": "Can the birthday video be used as an invitation?",
+          "a": "Yes. We can add the party date, time and venue at the end so it doubles as a video invitation."
+        }
+      ]
+    },
+    {
+      "id": "women",
+      "slug": "birthday-video-for-her",
+      "name": "Women's Birthday",
+      "short": "Women's birthday",
+      "title": "Cinematic Birthday Videos for Her",
+      "metaTitle": "Birthday Video for Her — Wife, Mom, Friend | DS Studio",
+      "metaDesc": "Elegant cinematic birthday videos for her — wife, mother, sister, daughter or friend. Personal photos, music and wishes in a beautiful film. DS Creative Studio.",
+      "desc": "Elegant, cinematic birthday tributes that celebrate her story, style and the people who love her.",
+      "intro": [
+        "A birthday video for her is a gift she can keep: her photos, her name and the wishes of the people who love her, set in a cinematic film. DS Creative Studio designs elegant birthday videos for wives, mothers, sisters, daughters and friends.",
+        "Think lavender gardens, golden light and graceful motion titles — styled to her taste. Share a few photos, the message you want to say, and a song she loves."
+      ],
+      "includes": [
+        "Cinematic birthday films with her photos",
+        "Personal wishes and messages on screen",
+        "Surprise videos from family and friends",
+        "Vertical and widescreen versions"
+      ],
+      "faqs": [
+        {
+          "q": "What do I need to send for a birthday video for her?",
+          "a": "Her name, a few favourite photos or clips, the message you want to share, and any song or colour theme she loves."
+        }
+      ]
+    },
+    {
+      "id": "men",
+      "slug": "birthday-video-for-him",
+      "name": "Men's Birthday",
+      "short": "Men's birthday",
+      "title": "Cinematic Birthday Videos for Him",
+      "metaTitle": "Birthday Video for Him — Husband, Dad, Friend | DS Studio",
+      "metaDesc": "Bold cinematic birthday videos for husbands, dads, brothers and friends — 'level up' edits and birthday entry videos.",
+      "desc": "Bold, game-inspired and cinematic birthday edits — level up the celebration with a film made for him.",
+      "intro": [
+        "A birthday video for him should feel bold. DS Creative Studio makes cinematic birthday films and birthday entry videos for husbands, fathers, brothers and friends — black and gold styling, game-inspired 'level unlocked' titles and confident edits.",
+        "Use it as a surprise on the day, an entry video at the party, or a post he'll want to share."
+      ],
+      "includes": [
+        "Birthday entry videos for parties",
+        "'Level up' game-style birthday edits",
+        "Photo and clip montage films",
+        "Vertical and widescreen versions"
+      ],
+      "faqs": [
+        {
+          "q": "What is a birthday entry video?",
+          "a": "A short, high-energy video played as the birthday person arrives at the party, featuring their name, age and photos."
+        }
+      ]
+    },
+    {
+      "id": "musical",
+      "slug": "lyric-music-video",
+      "name": "Musical Videos",
+      "short": "Musical",
+      "title": "Lyric Videos & Music Videos",
+      "metaTitle": "Tamil Lyric Video & Music Video Maker | DS Studio",
+      "metaDesc": "Lyric videos and music videos with motion typography, mood grading and beat-synced cuts — Tamil love songs and more. DS Creative Studio.",
+      "desc": "Lyric videos and music edits with motion typography, mood grading and beat-synced cuts.",
+      "intro": [
+        "A lyric video puts the words of a song on screen, timed to the music, so listeners can sing along. DS Creative Studio creates lyric videos and music videos with motion typography, story visuals and beat-synced editing.",
+        "Our work includes Tamil love songs such as Poondhendral and Thavikkaadha Azhage, in both full-length and Shorts formats — ideal for independent artists, cover singers and labels releasing on YouTube and Instagram."
+      ],
+      "includes": [
+        "Lyric videos in Tamil, English, Hindi and more",
+        "Story visuals and AI-generated scenes",
+        "Full-length and Shorts/Reels cuts",
+        "Thumbnails and title cards"
+      ],
+      "faqs": [
+        {
+          "q": "What is a lyric video?",
+          "a": "A video that shows a song's lyrics on screen in time with the music, usually over moving visuals. It is often released before or alongside an official music video."
+        },
+        {
+          "q": "Do you make lyric videos in Tamil?",
+          "a": "Yes. Our portfolio includes Tamil lyric videos, and we also work in English and Hindi."
+        }
+      ]
+    },
+    {
+      "id": "tribute",
+      "slug": "tribute-memorial-video",
+      "name": "Tribute & Memorial",
+      "short": "Tribute",
+      "title": "Tribute & Memorial Videos",
+      "metaTitle": "Tribute & Memorial Video Maker | DS Creative Studio",
+      "metaDesc": "Gentle, heartfelt tribute and memorial videos that honour a loved one with their photos, voice and favourite songs. Made with care by DS Creative Studio.",
+      "desc": "Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.",
+      "intro": [
+        "A tribute or memorial video honours someone you have lost, using their photos, their words and the music that meant something to them. DS Creative Studio makes these videos gently and with care.",
+        "Our tribute films — such as a father's message to his daughter and a son's wish for one more hour with his Papa — are written as stories, not slideshows. They can be shown at a remembrance gathering, shared with family, or kept privately."
+      ],
+      "includes": [
+        "Memorial and remembrance videos",
+        "Photo story films with narration or text",
+        "Hindi, Tamil and English versions",
+        "Private, unlisted delivery on request"
+      ],
+      "faqs": [
+        {
+          "q": "What is a tribute video?",
+          "a": "A short film that remembers and celebrates a loved one through their photos, clips, words and favourite music, often shown at a memorial or shared with family."
+        },
+        {
+          "q": "Can a memorial video be kept private?",
+          "a": "Yes. We deliver the file directly to you and can keep any online copy unlisted."
+        }
+      ]
+    }
+  ],
+  "films": [
+    {
+      "id": "2EEwuDgbRdE",
+      "s": "product",
+      "v": 1,
+      "slug": "zudio-womens-fashion-concept-ad",
+      "dur": 20,
+      "up": "2026-12-17T10:49:57-08:00",
+      "t": "Your Style. Your Rules — Zudio Women's Fashion Concept Ad",
+      "d": "A 20-second womenswear concept film: one girl, endless moods — pink overshirt with wide-leg jeans, a lilac graphic tee, pastel hoodies, a denim jacket and a black bomber with cargos.",
+      "alt": "Young woman in a cream hoodie smiling — Zudio women's fashion concept ad by DS Creative Studio"
+    },
+    {
+      "id": "m9MjS3juQnA",
+      "s": "product",
+      "v": 1,
+      "slug": "hm-mens-fashion-film",
+      "dur": 20,
+      "up": "2026-12-17T10:43:27-08:00",
+      "t": "6 Looks, One Man — H&M Men's Fashion Film",
+      "d": "A 20-second menswear concept film: one man, six looks — linen shirts, everyday hoodies, a bomber and a leather jacket, with clean studio frames and confident walks.",
+      "alt": "Man walking in a grey hoodie in a studio — H&M menswear concept fashion film"
+    },
+    {
+      "id": "7Aq0Ryes84c",
+      "s": "product",
+      "v": 1,
+      "slug": "air-jordan-1-sneaker-commercial",
+      "dur": 10,
+      "up": "2026-12-17T10:37:33-08:00",
+      "t": "Air Jordan 1 “Bred Toe” — Cinematic Sneaker Commercial",
+      "d": "A 10-second sneaker concept commercial: macro leather textures, crisp laces, the classic red outsole and a clean studio walk.",
+      "alt": "Close-up of a red and black Air Jordan 1 sneaker — cinematic sneaker product video"
+    },
+    {
+      "id": "fcd_l4ualps",
+      "s": "product",
+      "v": 1,
+      "slug": "iphone-17-pro-max-product-film",
+      "dur": 10,
+      "up": "2026-12-17T10:28:07-08:00",
+      "t": "iPhone 17 Pro Max — Cinematic Product Film",
+      "d": "A 10-second cinematic product film of the iPhone 17 Pro Max in deep blue, highlighting its camera system, chip and display.",
+      "alt": "Deep blue smartphone with display spec text — cinematic tech product film"
+    },
+    {
+      "id": "GDX6QQecxBg",
+      "s": "product",
+      "v": 1,
+      "slug": "roadster-hoodie-ai-product-ad",
+      "dur": 10,
+      "up": "2026-12-17T10:19:33-08:00",
+      "t": "Roadster Hoodie Concept Ad — AI Fashion Product Video",
+      "d": "A streetwear hoodie ad made fully with AI — black, olive and beige colourways in 10 seconds, built for Amazon sellers and clothing brands.",
+      "alt": "Model in a beige hoodie — AI-generated fashion product ad for an Amazon seller"
+    },
+    {
+      "id": "sS_A4ygtoCU",
+      "s": "wedding",
+      "v": 0,
+      "slug": "garden-of-forever-wedding-teaser",
+      "dur": 30,
+      "up": "2026-12-17T12:01:17-08:00",
+      "t": "A Garden of Forever — Cinematic Wedding Teaser",
+      "d": "Rose petals, golden light and two hearts finally home: a bride and groom in a palace rose garden, in a 30-second cinematic wedding teaser.",
+      "alt": "Indian bride and groom laughing in a palace rose garden — cinematic wedding teaser video"
+    },
+    {
+      "id": "3AyAThEClXQ",
+      "s": "wedding",
+      "v": 0,
+      "slug": "sandhiya-suhaas-wedding-invitation",
+      "dur": 30,
+      "up": "2026-12-17T12:05:29-08:00",
+      "t": "Sandhiya ❤ Suhaas — Wedding Invitation Video",
+      "d": "A 30-second cinematic digital wedding invitation: two hearts, two families and one beautiful beginning, with the date and venue for guests.",
+      "alt": "Couple under a floral mandap with names Sandhiya and Suhaas — digital wedding invitation video"
+    },
+    {
+      "id": "Q9r6FO_xKjo",
+      "s": "kids",
+      "v": 0,
+      "slug": "agent-nisha-kids-birthday-video",
+      "dur": 0,
+      "up": "2026-12-17",
+      "t": "Agent Nisha — The Cutest Spy on a Birthday Mission",
+      "d": "A spy-themed kids birthday video: Agent Nisha takes on her most important mission — her birthday.",
+      "alt": "Little girl as a secret agent — spy-themed kids birthday video for Nisha"
+    },
+    {
+      "id": "2o3TkQBHtwY",
+      "s": "kids",
+      "v": 0,
+      "slug": "little-superhero-3rd-birthday-video",
+      "dur": 30,
+      "up": "2026-12-17T11:20:43-08:00",
+      "t": "Our Little Superhero — Happy 3rd Birthday Aarap!",
+      "d": "Every city needs a hero — ours is three years old. Super Aarap stops a thief, saves a falling puppy and clears the way for an ambulance before his real mission: his birthday.",
+      "alt": "Toddler in a superhero cape flying over the city — superhero-themed 3rd birthday video"
+    },
+    {
+      "id": "EqUFv0grp84",
+      "s": "women",
+      "v": 0,
+      "slug": "shruthi-elegant-birthday-video",
+      "dur": 30,
+      "up": "2026-12-17T11:40:30-08:00",
+      "t": "Happy Birthday Shruthi — Elegant Birthday Cinematic Video",
+      "d": "Lavender dreams, golden light and a smile that lights up the whole garden — an elegant 30-second cinematic birthday video for her.",
+      "alt": "Woman in a lavender dress in a garden — elegant cinematic birthday video for her"
+    },
+    {
+      "id": "jVyzoUcoWuc",
+      "s": "men",
+      "v": 0,
+      "slug": "level-26-unlocked-birthday-video",
+      "dur": 15,
+      "up": "2026-12-17T11:36:03-08:00",
+      "t": "Level 26 Unlocked — Happy Birthday Video",
+      "d": "Black suit, gold details, a whole new level: a 15-second black-and-gold cinematic 26th birthday video for him.",
+      "alt": "Man in a black suit with gold 'Level 26 Unlocked' title — birthday video for him"
+    },
+    {
+      "id": "wmnnsOwLICU",
+      "s": "musical",
+      "v": 0,
+      "slug": "poondhendral-tamil-lyric-video",
+      "dur": 212,
+      "up": "2026-12-17T11:46:15-08:00",
+      "t": "Poondhendral — Tamil Love Song Lyric Video",
+      "d": "பூந்தென்றல் — a gentle Tamil love melody: moonlit terraces, jasmine in her hair, rain under an old tree and a sunset by the sea, in a full-length lyric video.",
+      "alt": "Couple on a moonlit terrace — Poondhendral Tamil love song lyric video"
+    },
+    {
+      "id": "JZsQkONSstU",
+      "s": "musical",
+      "v": 1,
+      "slug": "thavikkaadha-azhage-lyric-video",
+      "dur": 45,
+      "up": "2026-12-17T11:53:26-08:00",
+      "t": "Thavikkaadha Azhage — Tamil Lyric Video",
+      "d": "தவிக்காதே அழகே — a breezy Tamil love song: a stolen glance on a sunset café street and a hand held tight under festival lights, as a vertical lyric Short.",
+      "alt": "Illustrated couple on a festive street — Thavikkaadha Azhage Tamil lyric video"
+    },
+    {
+      "id": "h0TtuLFV988",
+      "s": "tribute",
+      "v": 0,
+      "slug": "papa-hamesha-tere-saath-hain-tribute",
+      "dur": 50,
+      "up": "2026-12-17T10:58:03-08:00",
+      "t": "Papa Hamesha Tere Saath Hain — A Heartfelt Tribute",
+      "d": "A father's quiet, heartfelt message to his daughter, his 'gudiya' — from the little girl in the photo frame to the woman she has become. A Hindi tribute video.",
+      "alt": "Father and daughter memory scene — Hindi tribute video Papa Hamesha Tere Saath Hain"
+    },
+    {
+      "id": "5W6f8cV4Ulk",
+      "s": "tribute",
+      "v": 0,
+      "slug": "bas-ek-ghanta-papa-ke-saath-tribute",
+      "dur": 51,
+      "up": "2026-12-17T11:05:05-08:00",
+      "t": "Bas Ek Ghanta Papa Ke Saath — A Father & Son Story",
+      "d": "A son who lost his father asks for one more hour with him. On a rooftop at dusk, Papa sits beside him one last time. A Hindi memorial tribute video.",
+      "alt": "Father and son on a rooftop at dusk — Hindi memorial tribute video Bas Ek Ghanta Papa Ke Saath"
+    }
+  ],
+  "steps": [
+    {
+      "t": "Share your story",
+      "d": "Call or WhatsApp us with the occasion, date, photos, clips and the songs you love."
+    },
+    {
+      "t": "Script & storyboard",
+      "d": "We shape a concept, pick music and plan every scene so you know exactly what's coming."
+    },
+    {
+      "t": "Edit, motion & grade",
+      "d": "Cinematic editing, titles, effects and colour — with revisions until it feels right."
+    },
+    {
+      "t": "Deliver & share",
+      "d": "Receive HD files sized for WhatsApp, Instagram, YouTube or the big screen at your event."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does DS Creative Studio do?",
+      "a": "DS Creative Studio is a video editing and production studio. We make Amazon product showcase videos and product ads, kids, women's and men's birthday videos, wedding invitation and anniversary videos, Tamil lyric and music videos, and tribute and memorial videos."
+    },
+    {
+      "q": "How do I order a video from DS Creative Studio?",
+      "a": "Call or WhatsApp +91 63834 50233, or email spilanth78@gmail.com, with the occasion, the date you need it by, and any photos, clips or songs. We reply with an idea, a timeline and a price."
+    },
+    {
+      "q": "How much does a custom video cost?",
+      "a": "It depends on the length, style and how much footage or AI-generated scenery the video needs. Send your idea on WhatsApp or by email and we'll give you a clear quote before any work starts."
+    },
+    {
+      "q": "Do I need my own footage?",
+      "a": "No. Many of our videos are built from a handful of photos, and we can create scenes with AI when there is no footage at all."
+    },
+    {
+      "q": "Which video formats do you deliver?",
+      "a": "Vertical 9:16 for Instagram Reels, YouTube Shorts and WhatsApp status, and 16:9 widescreen for YouTube, TVs and event screens."
+    },
+    {
+      "q": "Which languages do you work in?",
+      "a": "English, Tamil and Hindi — our portfolio includes Tamil lyric videos and Hindi tribute videos."
+    },
+    {
+      "q": "Do you work with clients outside my city?",
+      "a": "Yes. Everything is briefed over phone, WhatsApp or email and delivered online, so we can work with clients anywhere in India and abroad."
+    }
+  ]
+}

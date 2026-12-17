@@ -1,0 +1,21 @@
+{
+ "name": "DS Creative Studio",
+ "short_name": "DS Studio",
+ "description": "DS Creative Studio is a video editing and production studio that creates cinematic product showcase videos for Amazon sellers and brands, birthday videos for kids, women and men, wedding invitation an",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#080808",
+ "theme_color": "#080808",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
