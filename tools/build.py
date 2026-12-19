@@ -231,6 +231,7 @@ def footer(p):
       <a href="mailto:{B['email']}">{e(B['email'])}</a>
       <a href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="{B['sameAs'][0]}" target="_blank" rel="noopener">YouTube ↗</a>
+      {f'<a href="{e(B["facebookUrl"])}" target="_blank" rel="noopener">Facebook ↗</a>' if B.get("facebookUrl") else ''}
       {f'<a href="{e(B["mapUrl"])}" target="_blank" rel="noopener">{e(addr_line())}, India ↗</a>' if B.get("mapUrl") else (f'<span>{e(addr_txt)}</span>' if addr_txt else '')}
       {f'<a href="{e(B["gbpUrl"])}" target="_blank" rel="noopener">Google reviews ↗</a>' if B.get("gbpUrl") else ''}
     </address></div>
@@ -810,7 +811,7 @@ def build_about():
             ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Hours", B.get("hoursText", "")), ("Serves", ", ".join(B["areaServed"])),
             ("Services", ", ".join(s["title"] for s in SERVICES)), ("Languages", ", ".join(B["languages"])),
             ("Formats", "Vertical 9:16 (WhatsApp, Reels, Shorts), widescreen 16:9, square and 4:5"),
-            ("Phone / WhatsApp", B["phoneDisplay"]), ("Email", B["email"]), ("YouTube", B["sameAs"][0]),
+            ("Phone / WhatsApp", B["phoneDisplay"]), ("Email", B["email"]), ("YouTube", B["sameAs"][0]), ("Facebook", B.get("facebookUrl", "")),
             ("Brand values", "Creative · Modern · Bold · Purposeful")]
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in rows)
     body = f"""<main id="main">
@@ -891,6 +892,7 @@ def build_llms():
          f"- Email: {B['email']}",
          f"- Hours: {B.get('hoursText', '')}",
          f"- YouTube: {B['sameAs'][0]}",
+         f"- Facebook: {B.get('facebookUrl', '')}",
          f"- How to order: message the occasion, date and photos on WhatsApp or email; the studio replies with an idea, timeline and quote.",
          "", "## Services"]
     L += [f"- [{s['title']}]({URL}/{svc_url(s)}): {s['desc']}" for s in SERVICES]
