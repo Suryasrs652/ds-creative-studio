@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "10"  # asset cache-buster
+V = "11"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -75,16 +75,38 @@ def build_assets():
 
 # ---------- shared page parts ----------
 def ga_tag():
-    """Google tag (GA4) from business.googleTagId; empty when unset."""
+    """Google tag (GA4) from business.googleTagId, loaded only after the visitor
+    accepts the cookie banner (choice kept in localStorage 'ds-consent').
+    window.dsCookies() reopens the banner. Empty when googleTagId is unset."""
     tid = B.get("googleTagId", "")
     if not tid: return ""
-    return f"""
-<script async src="https://www.googletagmanager.com/gtm.js?id={tid}"></script>
+    return """
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-</script>"""
+(function(){
+  var ID='%s', K='ds-consent', c=null;
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);} window.gtag=gtag; gtag('js',new Date());
+  function load(){ if(window.__dsGA) return; window.__dsGA=1;
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtm.js?id='+ID; document.head.appendChild(s); }
+  function clear(){ document.cookie.split(';').forEach(function(x){ var n=x.split('=')[0].trim();
+    if(/^_ga|^_gid|^_gat/.test(n)){ [location.hostname,'.'+location.hostname,''].forEach(function(d){
+      document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:''); }); } }); }
+  function save(v){ try{localStorage.setItem(K,v);}catch(e){} }
+  try{ c=localStorage.getItem(K); }catch(e){}
+  if(c==='granted') load(); else if(c==='denied') clear();
+  function banner(){
+    var old=document.getElementById('ck'); if(old) old.remove();
+    var b=document.createElement('div'); b.id='ck'; b.className='ck'; b.setAttribute('role','dialog'); b.setAttribute('aria-live','polite'); b.setAttribute('aria-label','Cookie choice');
+    b.innerHTML='<p class="ck-tag">Cookies · Take 1</p><p class="ck-txt">We use Google Analytics cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
+    b.querySelector('.yes').onclick=function(){ save('granted'); load(); close(); };
+    b.querySelector('.no').onclick=function(){ var had=window.__dsGA; save('denied'); clear(); close(); if(had) location.reload(); };
+    function close(){ b.classList.add('out'); setTimeout(function(){ b.remove(); },350); }
+    document.body.appendChild(b); requestAnimationFrame(function(){ b.classList.add('in'); });
+  }
+  window.dsCookies=banner;
+  if(!c){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner(); }
+})();
+</script>""" % tid
 
 
 def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", extra=""):
@@ -209,7 +231,7 @@ def footer(p):
     </address></div>
   </div>
   <p class="giant" aria-hidden="true">DS STUDIO</p>
-  <div class="foot-base"><span>© {datetime.date.today().year} {e(B['name'])} · That's a wrap.</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a></span></div>
+  <div class="foot-base"><span>© {datetime.date.today().year} {e(B['name'])} · That's a wrap.</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a>{' · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button>' if B.get("googleTagId") else ''}</span></div>
 </footer>
 """
 

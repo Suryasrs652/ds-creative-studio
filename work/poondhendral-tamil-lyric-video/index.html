@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MM2PHZBJ"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+(function(){
+  var ID='GTM-MM2PHZBJ', K='ds-consent', c=null;
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);} window.gtag=gtag; gtag('js',new Date());
+  function load(){ if(window.__dsGA) return; window.__dsGA=1;
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtm.js?id='+ID; document.head.appendChild(s); }
+  function clear(){ document.cookie.split(';').forEach(function(x){ var n=x.split('=')[0].trim();
+    if(/^_ga|^_gid|^_gat/.test(n)){ [location.hostname,'.'+location.hostname,''].forEach(function(d){
+      document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:''); }); } }); }
+  function save(v){ try{localStorage.setItem(K,v);}catch(e){} }
+  try{ c=localStorage.getItem(K); }catch(e){}
+  if(c==='granted') load(); else if(c==='denied') clear();
+  function banner(){
+    var old=document.getElementById('ck'); if(old) old.remove();
+    var b=document.createElement('div'); b.id='ck'; b.className='ck'; b.setAttribute('role','dialog'); b.setAttribute('aria-live','polite'); b.setAttribute('aria-label','Cookie choice');
+    b.innerHTML='<p class="ck-tag">Cookies · Take 1</p><p class="ck-txt">We use Google Analytics cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
+    b.querySelector('.yes').onclick=function(){ save('granted'); load(); close(); };
+    b.querySelector('.no').onclick=function(){ var had=window.__dsGA; save('denied'); clear(); close(); if(had) location.reload(); };
+    function close(){ b.classList.add('out'); setTimeout(function(){ b.remove(); },350); }
+    document.body.appendChild(b); requestAnimationFrame(function(){ b.classList.add('in'); });
+  }
+  window.dsCookies=banner;
+  if(!c){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner(); }
+})();
 </script>
 <title>Poondhendral — Tamil Love Song Lyric Video | DS Creative Studio</title>
 <meta name="claude:search" content="Website for DS Creative Studio, a video studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors explore a 3D hero with an orbiting ring of film thumbnails, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
@@ -47,7 +67,7 @@
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/style.css?v=10">
+<link rel="stylesheet" href="../../css/style.css?v=11">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -421,7 +441,7 @@
     </address></div>
   </div>
   <p class="giant" aria-hidden="true">DS STUDIO</p>
-  <div class="foot-base"><span>© 2026 DS Creative Studio · That's a wrap.</span><span><a href="../../index.html#faq">FAQ</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a></span></div>
+  <div class="foot-base"><span>© 2026 DS Creative Studio · That's a wrap.</span><span><a href="../../index.html#faq">FAQ</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a> · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button></span></div>
 </footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
   <div class="m-back" data-close></div>
@@ -434,6 +454,6 @@
     </div>
   </div>
 </div>
-<script src="../../js/ui.js?v=10" defer></script>
+<script src="../../js/ui.js?v=11" defer></script>
 </body>
 </html>
