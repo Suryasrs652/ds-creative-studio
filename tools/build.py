@@ -74,6 +74,19 @@ def build_assets():
 
 
 # ---------- shared page parts ----------
+def ga_tag():
+    """Google tag (GA4) from business.googleTagId; empty when unset."""
+    tid = B.get("googleTagId", "")
+    if not tid: return ""
+    return f"""
+<script async src="https://www.googletagmanager.com/gtm.js?id={tid}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>"""
+
+
 def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", extra=""):
     canon = f"{URL}/{path}"
     img = f"{URL}/{image}"
@@ -81,7 +94,7 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{ga_tag()}
 <title>{e(title)}</title>
 <meta name="claude:search" content="Website for DS Creative Studio, a video studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors explore a 3D hero with an orbiting ring of film thumbnails, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
 <meta name="description" content="{e(desc)}">
