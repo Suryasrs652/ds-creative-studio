@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "11"  # asset cache-buster
+V = "12"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -123,7 +123,7 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">{ga_tag()}
 <title>{e(title)}</title>
-<meta name="claude:search" content="Website for DS Creative Studio, a video studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors explore a 3D hero with an orbiting ring of film thumbnails, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
+<meta name="claude:search" content="Website for DS Creative Studio, a video studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors land on a minimal typographic hero, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{canon}">
@@ -393,30 +393,23 @@ def build_home():
     ruler = "".join(f"<span>00:{i * 15:02d}:00</span>" for i in range(5))
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in SERVICES) + "<option>Something else</option>"
     on = ' class="on"'
-    reel = "".join(f'<img src="{film_img(f)}" alt=""{on if i == 0 else ""}>' for i, f in enumerate([FILMS[x] for x in (5, 0, 8, 11, 9, 2, 13)]))
-    body = f"""<div id="loader" aria-hidden="true">
-  <div class="leader"><span class="ld-sweep"></span><b id="ldNum">3</b></div>
-  <p class="ld-pct">LOADING REEL · <span id="ldPct">0</span>%</p>
-</div>
-<main id="main">
-<section class="hero" id="top">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="hero-glow" aria-hidden="true"></div>
-  {vf()}
+    body = f"""<main id="main">
+<section class="hero hero-min" id="top">
   <div class="hero-in">
+    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> video editing &amp; production, Chennai</p>
     <h1 class="hero-title">
-      <span class="kicker">DS Creative Studio — video editing &amp; production</span>
-      <span class="line"><span>Design</span></span>
-      <span class="line"><span><span class="out">with</span> <span class="reel" aria-hidden="true">{reel}</span></span></span>
-      <span class="line"><span class="acc">purpose.</span></span>
+      <span class="sr">DS Creative Studio — </span>
+      <span class="line"><span>Design with</span></span>
+      <span class="line"><span>purpose<i class="dot">.</i></span></span>
     </h1>
     <p class="hero-sub reveal">Cinematic product ads, birthday, wedding, lyric and tribute videos — made for bold brands and every moment worth remembering.</p>
-    <div class="btn-row reveal">{btn('Explore work', '#work')}{btn('Book a video', '#contact', 'ghost')}</div>
+    <div class="hero-cta reveal">{btn('Book a video', '#contact')}<a class="hero-link" href="#work">See the work <i aria-hidden="true">{ARROW}</i></a></div>
   </div>
-  <a class="spin" href="#contact" aria-label="Book a video" data-cursor="Book">
-    <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="sp" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#sp">Book a video · Book a video · Book a video ·</textPath></text></svg>
-    <span class="core">{PLAY}</span>
-  </a>
+  <div class="hero-meta" aria-hidden="true">
+    <span>Product ads · Birthdays · Weddings · Music · Tributes</span>
+    <span>Chromepet, Chennai</span>
+    <span class="hm-scroll">Scroll</span>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
@@ -512,7 +505,7 @@ def build_home():
              faq_ld(D["faqs"], f"{URL}/")]
     page("", body, p, "Video Editing Studio in Chennai | DS Creative Studio",
          "Chennai video editing studio in Chromepet for birthday videos, wedding invitations, Amazon product ads, Tamil lyric and tribute videos. Call +91 63834 50233.",
-         graph, scene=True, home=True)
+         graph, home=True)
     # keep the hot-restore snippet for the form (Claude artifact viewer)
     idx = ROOT / "index.html"
     idx.write_text(idx.read_text(encoding="utf-8").replace("</body>", HOT + "\n</body>"), encoding="utf-8")
