@@ -29,8 +29,8 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -192,7 +192,7 @@
    },
    "primaryImageOfPage": "https://suryasrs652.github.io/ds-creative-studio/assets/og-image.jpg",
    "inLanguage": "en-IN",
-   "dateModified": "2026-12-18"
+   "dateModified": "2026-12-19"
   },
   {
    "@type": "ItemList",
@@ -357,51 +357,60 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="shutter" aria-hidden="true"><i></i><i></i></div>
 <div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
 <header class="nav" id="nav">
   <a href="#top" class="brand" aria-label="DS Creative Studio home">
-    <img src="assets/logo-mark-white.png" alt="DS Creative Studio logo" width="34" height="36">
-    <span>Creative studio</span>
+    <img src="assets/logo-mark-white.png" alt="DS Creative Studio logo" width="30" height="32">
+    <span>DS Studio</span>
   </a>
+  <span class="rec" aria-hidden="true"><i></i>REC <b class="tcode">00:00:00</b></span>
   <nav class="links" id="links" aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
+    <a href="#work"><span class="bt"><span data-t="Work">Work</span></span></a>
+    <a href="#services"><span class="bt"><span data-t="Services">Services</span></span></a>
+    <a href="#faq"><span class="bt"><span data-t="FAQ">FAQ</span></span></a>
+    <a href="#contact"><span class="bt"><span data-t="Contact">Contact</span></span></a>
   </nav>
-  <a href="#contact" class="btn btn-sm nav-cta">Book a video</a>
+  <a class="btn sm nav-cta" href="#contact" ><span class="bt"><span data-t="Book a video">Book a video</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div id="loader" aria-hidden="true">
-  <div class="ld-mark"><img src="assets/logo-mark-white.png" alt=""><span class="ld-fill"></span></div>
-  <p class="ld-word">Creative studio</p><p class="ld-pct"><span id="ldPct">0</span>%</p>
+  <div class="leader"><span class="ld-sweep"></span><b id="ldNum">3</b></div>
+  <p class="ld-pct">LOADING REEL · <span id="ldPct">0</span>%</p>
 </div>
 <main id="main">
 <section class="hero" id="top">
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="vf" aria-hidden="true"><span class="thirds"></span><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="tl"><i></i>REC <b class="tcode">00:00:00:00</b></span><span class="tr"><span>4K</span><span>24 FPS</span><span>ISO 800</span></span><span class="bl">DS-CAM A</span><span class="br">86% <span class="bat"></span></span></div>
   <div class="hero-in">
     <h1 class="hero-title">
-      <span class="kicker">DS Creative Studio · Video editing &amp; production</span>
-      <span class="line"><span>Design</span></span><span class="line"><span>with</span></span><span class="line"><span class="acc">purpose.</span></span>
+      <span class="kicker">DS Creative Studio — video editing &amp; production</span>
+      <span class="line"><span>Design</span></span>
+      <span class="line"><span><span class="out">with</span> <span class="reel" aria-hidden="true"><img src="assets/films/garden-of-forever-wedding-teaser.jpg" alt="" class="on"><img src="assets/films/zudio-womens-fashion-concept-ad.jpg" alt=""><img src="assets/films/little-superhero-3rd-birthday-video.jpg" alt=""><img src="assets/films/poondhendral-tamil-lyric-video.jpg" alt=""><img src="assets/films/shruthi-elegant-birthday-video.jpg" alt=""><img src="assets/films/air-jordan-1-sneaker-commercial.jpg" alt=""><img src="assets/films/papa-hamesha-tere-saath-hain-tribute.jpg" alt=""></span></span></span>
+      <span class="line"><span class="acc">purpose.</span></span>
     </h1>
     <p class="hero-sub reveal">Cinematic product ads, birthday, wedding, lyric and tribute videos — made for bold brands and every moment worth remembering.</p>
-    <div class="hero-cta reveal"><a href="#work" class="btn">Explore work</a><a href="#contact" class="btn btn-ghost">Book a video</a></div>
+    <div class="btn-row reveal"><a class="btn " href="#work" ><span class="bt"><span data-t="Explore work">Explore work</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ghost" href="#contact" ><span class="bt"><span data-t="Book a video">Book a video</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
   </div>
-  <div class="hero-foot" aria-hidden="true"><span class="scroll-hint"><i></i>Scroll</span><span class="hint-3d">Drag the ring · click a film to play</span></div>
+  <a class="spin" href="#contact" aria-label="Book a video" data-cursor="Book">
+    <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="sp" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#sp">Book a video · Book a video · Book a video ·</textPath></text></svg>
+    <span class="core"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+  </a>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 
 <section class="studio band-ivory" id="studio" aria-labelledby="studio-h">
-  <div class="wrap studio-grid">
-    <div><p class="label reveal">The studio</p><h2 class="h2 reveal" id="studio-h">A creative studio for bold brands, meaningful stories and lasting impact.</h2></div>
-    <div class="studio-copy reveal">
-      <p><strong>DS Creative Studio</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi.</p>
-      <div class="stats">
-        <div><b data-count="15">15</b><span>Featured films</span></div>
-        <div><b data-count="7">7</b><span>Video services</span></div>
-        <div><b>9:16 · 16:9</b><span>Shorts &amp; full-length</span></div>
+  <div class="wrap">
+    <p class="label reveal">The studio</p>
+    <h2 class="statement" id="studio-h">A creative studio for <strong>bold brands</strong>, meaningful stories and moments you'll want to <strong>replay forever</strong>.</h2>
+    <div class="studio-row">
+      <p class="reveal"><strong>DS Creative Studio</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi.</p>
+      <div class="tcs reveal">
+        <div class="tc"><b data-count="15">15</b><span>Featured films</span></div>
+        <div class="tc"><b data-count="7">7</b><span>Video services</span></div>
+        <div class="tc"><b>9:16</b><span>Shorts &amp; 16:9 full-length</span></div>
       </div>
     </div>
   </div>
@@ -409,37 +418,39 @@
 
 <section class="services" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sec-head"><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">Seven ways we make<br>your moment move.</h2></div>
-    <div class="svc-grid"><a class="svc reveal feature" href="services/amazon-product-video/" style="transition-delay:0ms">
-      <span class="bg" style="background-image:url(assets/films/zudio-womens-fashion-concept-ad.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
-      <h3>Amazon Product Showcase videos</h3><p>Scroll-stopping product films and concept ads for Amazon sellers, fashion and tech brands — built for Shorts, Reels and listings.</p>
-      <span class="more">5 films · explore</span></a><a class="svc reveal" href="services/wedding-invitation-video/" style="transition-delay:70ms">
-      <span class="bg" style="background-image:url(assets/films/garden-of-forever-wedding-teaser.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 4 2 3 2-3"/></svg></span>
-      <h3>Wedding &amp; Anniversary videos</h3><p>Cinematic invitations, save-the-dates and teasers that set the tone for your big day and the years after.</p>
-      <span class="more">2 films · explore</span></a><a class="svc reveal" href="services/kids-birthday-video/" style="transition-delay:140ms">
-      <span class="bg" style="background-image:url(assets/films/agent-nisha-kids-birthday-video.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><path d="M8 10h8l1 11H7z"/><path d="M12 6c-1.5 0-2 1-2 2s1 2 2 2 2-1 2-2-.5-2-2-2z"/></svg></span>
-      <h3>Kids Birthday videos</h3><p>Playful, story-driven birthday films — spies, superheroes and little adventures starring your child.</p>
-      <span class="more">2 films · explore</span></a><a class="svc reveal" href="services/birthday-video-for-her/" style="transition-delay:210ms">
-      <span class="bg" style="background-image:url(assets/films/shruthi-elegant-birthday-video.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
-      <h3>Women&#x27;s Birthday videos</h3><p>Elegant, cinematic birthday tributes that celebrate her story, style and the people who love her.</p>
-      <span class="more">1 film · explore</span></a><a class="svc reveal" href="services/birthday-video-for-him/" style="transition-delay:0ms">
-      <span class="bg" style="background-image:url(assets/films/level-26-unlocked-birthday-video.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 5 7l4 4 3-6 3 6 4-4 2 10z"/><path d="M3 20h18"/></svg></span>
-      <h3>Men&#x27;s Birthday videos</h3><p>Bold, game-inspired and cinematic birthday edits — level up the celebration with a film made for him.</p>
-      <span class="more">1 film · explore</span></a><a class="svc reveal" href="services/lyric-music-video/" style="transition-delay:70ms">
-      <span class="bg" style="background-image:url(assets/films/poondhendral-tamil-lyric-video.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
-      <h3>Musical Videos videos</h3><p>Lyric videos and music edits with motion typography, mood grading and beat-synced cuts.</p>
-      <span class="more">2 films · explore</span></a><a class="svc reveal" href="services/tribute-memorial-video/" style="transition-delay:140ms">
-      <span class="bg" style="background-image:url(assets/films/papa-hamesha-tere-saath-hain-tribute.jpg)"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 4 4.5 4 8a4 4 0 0 1-8 0c0-3.5 2-5 4-8z"/><path d="M8 21h8M12 15v6"/></svg></span>
-      <h3>Tribute &amp; Memorial videos</h3><p>Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.</p>
-      <span class="more">2 films · explore</span></a></div>
+    <div class="sec-head row"><div><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">Seven ways we make<br>your moment move.</h2></div>
+      <p class="muted reveal" style="max-width:34ch;margin:0">Seven specialities, one studio. Each service has its own page with examples, inclusions and answers.</p></div>
+    <div class="srows"><a class="srow reveal" href="services/amazon-product-video/" data-img="assets/films/zudio-womens-fashion-concept-ad.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/zudio-womens-fashion-concept-ad.jpg" alt="" loading="lazy"></span>
+      <h3>Amazon Product Showcase</h3><p>Scroll-stopping product films and concept ads for Amazon sellers, fashion and tech brands — built for Shorts, Reels and listings.</p>
+      <span class="go">5 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/wedding-invitation-video/" data-img="assets/films/garden-of-forever-wedding-teaser.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 4 2 3 2-3"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/garden-of-forever-wedding-teaser.jpg" alt="" loading="lazy"></span>
+      <h3>Wedding &amp; Anniversary</h3><p>Cinematic invitations, save-the-dates and teasers that set the tone for your big day and the years after.</p>
+      <span class="go">2 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/kids-birthday-video/" data-img="assets/films/agent-nisha-kids-birthday-video.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M8 10h8l1 11H7z"/><path d="M12 6c-1.5 0-2 1-2 2s1 2 2 2 2-1 2-2-.5-2-2-2z"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/agent-nisha-kids-birthday-video.jpg" alt="" loading="lazy"></span>
+      <h3>Kids Birthday</h3><p>Playful, story-driven birthday films — spies, superheroes and little adventures starring your child.</p>
+      <span class="go">2 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/birthday-video-for-her/" data-img="assets/films/shruthi-elegant-birthday-video.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/shruthi-elegant-birthday-video.jpg" alt="" loading="lazy"></span>
+      <h3>Women&#x27;s Birthday</h3><p>Elegant, cinematic birthday tributes that celebrate her story, style and the people who love her.</p>
+      <span class="go">1 film<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/birthday-video-for-him/" data-img="assets/films/level-26-unlocked-birthday-video.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17 5 7l4 4 3-6 3 6 4-4 2 10z"/><path d="M3 20h18"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/level-26-unlocked-birthday-video.jpg" alt="" loading="lazy"></span>
+      <h3>Men&#x27;s Birthday</h3><p>Bold, game-inspired and cinematic birthday edits — level up the celebration with a film made for him.</p>
+      <span class="go">1 film<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/lyric-music-video/" data-img="assets/films/poondhendral-tamil-lyric-video.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/poondhendral-tamil-lyric-video.jpg" alt="" loading="lazy"></span>
+      <h3>Musical Videos</h3><p>Lyric videos and music edits with motion typography, mood grading and beat-synced cuts.</p>
+      <span class="go">2 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="srow reveal" href="services/tribute-memorial-video/" data-img="assets/films/papa-hamesha-tere-saath-hain-tribute.jpg" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 4.5 4 8a4 4 0 0 1-8 0c0-3.5 2-5 4-8z"/><path d="M8 21h8M12 15v6"/></svg></span>
+      <span class="thumb" aria-hidden="true"><img src="assets/films/papa-hamesha-tere-saath-hain-tribute.jpg" alt="" loading="lazy"></span>
+      <h3>Tribute &amp; Memorial</h3><p>Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.</p>
+      <span class="go">2 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a></div>
   </div>
+  <div class="sfloat" aria-hidden="true"><img alt=""></div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
@@ -449,89 +460,95 @@
       <a class="yt-link reveal" href="https://www.youtube.com/@dsstudio123-aqn" target="_blank" rel="noopener">Full channel on YouTube ↗</a>
     </div>
     <div class="filters scroll" id="filters" role="tablist" aria-label="Filter films by service"><button class="chip" role="tab" data-f="all" aria-selected="true">All work<sup>15</sup></button><button class="chip" role="tab" data-f="product" aria-selected="false">Product films<sup>5</sup></button><button class="chip" role="tab" data-f="wedding" aria-selected="false">Wedding<sup>2</sup></button><button class="chip" role="tab" data-f="kids" aria-selected="false">Kids birthday<sup>2</sup></button><button class="chip" role="tab" data-f="women" aria-selected="false">Women&#x27;s birthday<sup>1</sup></button><button class="chip" role="tab" data-f="men" aria-selected="false">Men&#x27;s birthday<sup>1</sup></button><button class="chip" role="tab" data-f="musical" aria-selected="false">Musical<sup>2</sup></button><button class="chip" role="tab" data-f="tribute" aria-selected="false">Tribute<sup>2</sup></button></div>
-    <div class="work-grid" id="workGrid"><a class="film reveal v" href="work/zudio-womens-fashion-concept-ad/" data-id="2EEwuDgbRdE" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/2EEwuDgbRdE" style="transition-delay:0ms">
-    <img src="assets/films/zudio-womens-fashion-concept-ad.jpg" alt="Young woman in a cream hoodie smiling — Zudio women&#x27;s fashion concept ad by DS Creative Studio" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 20s</span>
+    <div class="reelbox"><div class="strip" id="workGrid" tabindex="0" aria-label="Films — scroll sideways" data-cursor="Drag"><a class="film v" href="work/zudio-womens-fashion-concept-ad/" data-id="2EEwuDgbRdE" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/2EEwuDgbRdE" data-cursor="Play">
+    <img src="assets/films/zudio-womens-fashion-concept-ad.jpg" alt="Young woman in a cream hoodie smiling — Zudio women&#x27;s fashion concept ad by DS Creative Studio" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:20</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Product films</small><h3 class="ft">Your Style. Your Rules — Zudio Women&#x27;s Fashion Concept Ad</h3></span>
-  </a><a class="film reveal v" href="work/hm-mens-fashion-film/" data-id="m9MjS3juQnA" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/m9MjS3juQnA" style="transition-delay:60ms">
-    <img src="assets/films/hm-mens-fashion-film.jpg" alt="Man walking in a grey hoodie in a studio — H&amp;M menswear concept fashion film" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 20s</span>
+  </a><a class="film v" href="work/hm-mens-fashion-film/" data-id="m9MjS3juQnA" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/m9MjS3juQnA" data-cursor="Play">
+    <img src="assets/films/hm-mens-fashion-film.jpg" alt="Man walking in a grey hoodie in a studio — H&amp;M menswear concept fashion film" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:20</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Product films</small><h3 class="ft">6 Looks, One Man — H&amp;M Men&#x27;s Fashion Film</h3></span>
-  </a><a class="film reveal v" href="work/air-jordan-1-sneaker-commercial/" data-id="7Aq0Ryes84c" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/7Aq0Ryes84c" style="transition-delay:120ms">
-    <img src="assets/films/air-jordan-1-sneaker-commercial.jpg" alt="Close-up of a red and black Air Jordan 1 sneaker — cinematic sneaker product video" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 10s</span>
+  </a><a class="film v" href="work/air-jordan-1-sneaker-commercial/" data-id="7Aq0Ryes84c" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/7Aq0Ryes84c" data-cursor="Play">
+    <img src="assets/films/air-jordan-1-sneaker-commercial.jpg" alt="Close-up of a red and black Air Jordan 1 sneaker — cinematic sneaker product video" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:10</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Product films</small><h3 class="ft">Air Jordan 1 “Bred Toe” — Cinematic Sneaker Commercial</h3></span>
-  </a><a class="film reveal v" href="work/iphone-17-pro-max-product-film/" data-id="fcd_l4ualps" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/fcd_l4ualps" style="transition-delay:180ms">
-    <img src="assets/films/iphone-17-pro-max-product-film.jpg" alt="Deep blue smartphone with display spec text — cinematic tech product film" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 10s</span>
+  </a><a class="film v" href="work/iphone-17-pro-max-product-film/" data-id="fcd_l4ualps" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/fcd_l4ualps" data-cursor="Play">
+    <img src="assets/films/iphone-17-pro-max-product-film.jpg" alt="Deep blue smartphone with display spec text — cinematic tech product film" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:10</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Product films</small><h3 class="ft">iPhone 17 Pro Max — Cinematic Product Film</h3></span>
-  </a><a class="film reveal v" href="work/roadster-hoodie-ai-product-ad/" data-id="GDX6QQecxBg" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/GDX6QQecxBg" style="transition-delay:0ms">
-    <img src="assets/films/roadster-hoodie-ai-product-ad.jpg" alt="Model in a beige hoodie — AI-generated fashion product ad for an Amazon seller" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 10s</span>
+  </a><a class="film v" href="work/roadster-hoodie-ai-product-ad/" data-id="GDX6QQecxBg" data-s="product" data-v="1" data-cat="Amazon Product Showcase" data-yt="https://youtube.com/shorts/GDX6QQecxBg" data-cursor="Play">
+    <img src="assets/films/roadster-hoodie-ai-product-ad.jpg" alt="Model in a beige hoodie — AI-generated fashion product ad for an Amazon seller" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:10</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Product films</small><h3 class="ft">Roadster Hoodie Concept Ad — AI Fashion Product Video</h3></span>
-  </a><a class="film reveal" href="work/garden-of-forever-wedding-teaser/" data-id="sS_A4ygtoCU" data-s="wedding" data-v="0" data-cat="Wedding &amp; Anniversary" data-yt="https://youtu.be/sS_A4ygtoCU" style="transition-delay:60ms">
-    <img src="assets/films/garden-of-forever-wedding-teaser.jpg" alt="Indian bride and groom laughing in a palace rose garden — cinematic wedding teaser video" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 30s</span>
+  </a><a class="film" href="work/garden-of-forever-wedding-teaser/" data-id="sS_A4ygtoCU" data-s="wedding" data-v="0" data-cat="Wedding &amp; Anniversary" data-yt="https://youtu.be/sS_A4ygtoCU" data-cursor="Play">
+    <img src="assets/films/garden-of-forever-wedding-teaser.jpg" alt="Indian bride and groom laughing in a palace rose garden — cinematic wedding teaser video" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:30</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Wedding</small><h3 class="ft">A Garden of Forever — Cinematic Wedding Teaser</h3></span>
-  </a><a class="film reveal" href="work/sandhiya-suhaas-wedding-invitation/" data-id="3AyAThEClXQ" data-s="wedding" data-v="0" data-cat="Wedding &amp; Anniversary" data-yt="https://youtu.be/3AyAThEClXQ" style="transition-delay:120ms">
-    <img src="assets/films/sandhiya-suhaas-wedding-invitation.jpg" alt="Couple under a floral mandap with names Sandhiya and Suhaas — digital wedding invitation video" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 30s</span>
+  </a><a class="film" href="work/sandhiya-suhaas-wedding-invitation/" data-id="3AyAThEClXQ" data-s="wedding" data-v="0" data-cat="Wedding &amp; Anniversary" data-yt="https://youtu.be/3AyAThEClXQ" data-cursor="Play">
+    <img src="assets/films/sandhiya-suhaas-wedding-invitation.jpg" alt="Couple under a floral mandap with names Sandhiya and Suhaas — digital wedding invitation video" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:30</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Wedding</small><h3 class="ft">Sandhiya ❤ Suhaas — Wedding Invitation Video</h3></span>
-  </a><a class="film reveal" href="work/agent-nisha-kids-birthday-video/" data-id="Q9r6FO_xKjo" data-s="kids" data-v="0" data-cat="Kids Birthday" data-yt="https://youtu.be/Q9r6FO_xKjo" style="transition-delay:180ms">
-    <img src="assets/films/agent-nisha-kids-birthday-video.jpg" alt="Little girl as a secret agent — spy-themed kids birthday video for Nisha" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film</span>
+  </a><a class="film" href="work/agent-nisha-kids-birthday-video/" data-id="Q9r6FO_xKjo" data-s="kids" data-v="0" data-cat="Kids Birthday" data-yt="https://youtu.be/Q9r6FO_xKjo" data-cursor="Play">
+    <img src="assets/films/agent-nisha-kids-birthday-video.jpg" alt="Little girl as a secret agent — spy-themed kids birthday video for Nisha" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> --:--</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Kids birthday</small><h3 class="ft">Agent Nisha — The Cutest Spy on a Birthday Mission</h3></span>
-  </a><a class="film reveal" href="work/little-superhero-3rd-birthday-video/" data-id="2o3TkQBHtwY" data-s="kids" data-v="0" data-cat="Kids Birthday" data-yt="https://youtu.be/2o3TkQBHtwY" style="transition-delay:0ms">
-    <img src="assets/films/little-superhero-3rd-birthday-video.jpg" alt="Toddler in a superhero cape flying over the city — superhero-themed 3rd birthday video" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 30s</span>
+  </a><a class="film" href="work/little-superhero-3rd-birthday-video/" data-id="2o3TkQBHtwY" data-s="kids" data-v="0" data-cat="Kids Birthday" data-yt="https://youtu.be/2o3TkQBHtwY" data-cursor="Play">
+    <img src="assets/films/little-superhero-3rd-birthday-video.jpg" alt="Toddler in a superhero cape flying over the city — superhero-themed 3rd birthday video" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:30</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Kids birthday</small><h3 class="ft">Our Little Superhero — Happy 3rd Birthday Aarap!</h3></span>
-  </a><a class="film reveal" href="work/shruthi-elegant-birthday-video/" data-id="EqUFv0grp84" data-s="women" data-v="0" data-cat="Women&#x27;s Birthday" data-yt="https://youtu.be/EqUFv0grp84" style="transition-delay:60ms">
-    <img src="assets/films/shruthi-elegant-birthday-video.jpg" alt="Woman in a lavender dress in a garden — elegant cinematic birthday video for her" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 30s</span>
+  </a><a class="film" href="work/shruthi-elegant-birthday-video/" data-id="EqUFv0grp84" data-s="women" data-v="0" data-cat="Women&#x27;s Birthday" data-yt="https://youtu.be/EqUFv0grp84" data-cursor="Play">
+    <img src="assets/films/shruthi-elegant-birthday-video.jpg" alt="Woman in a lavender dress in a garden — elegant cinematic birthday video for her" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:30</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Women&#x27;s birthday</small><h3 class="ft">Happy Birthday Shruthi — Elegant Birthday Cinematic Video</h3></span>
-  </a><a class="film reveal" href="work/level-26-unlocked-birthday-video/" data-id="jVyzoUcoWuc" data-s="men" data-v="0" data-cat="Men&#x27;s Birthday" data-yt="https://youtu.be/jVyzoUcoWuc" style="transition-delay:120ms">
-    <img src="assets/films/level-26-unlocked-birthday-video.jpg" alt="Man in a black suit with gold &#x27;Level 26 Unlocked&#x27; title — birthday video for him" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 15s</span>
+  </a><a class="film" href="work/level-26-unlocked-birthday-video/" data-id="jVyzoUcoWuc" data-s="men" data-v="0" data-cat="Men&#x27;s Birthday" data-yt="https://youtu.be/jVyzoUcoWuc" data-cursor="Play">
+    <img src="assets/films/level-26-unlocked-birthday-video.jpg" alt="Man in a black suit with gold &#x27;Level 26 Unlocked&#x27; title — birthday video for him" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:15</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Men&#x27;s birthday</small><h3 class="ft">Level 26 Unlocked — Happy Birthday Video</h3></span>
-  </a><a class="film reveal" href="work/poondhendral-tamil-lyric-video/" data-id="wmnnsOwLICU" data-s="musical" data-v="0" data-cat="Musical Videos" data-yt="https://youtu.be/wmnnsOwLICU" style="transition-delay:180ms">
-    <img src="assets/films/poondhendral-tamil-lyric-video.jpg" alt="Couple on a moonlit terrace — Poondhendral Tamil love song lyric video" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film</span>
+  </a><a class="film" href="work/poondhendral-tamil-lyric-video/" data-id="wmnnsOwLICU" data-s="musical" data-v="0" data-cat="Musical Videos" data-yt="https://youtu.be/wmnnsOwLICU" data-cursor="Play">
+    <img src="assets/films/poondhendral-tamil-lyric-video.jpg" alt="Couple on a moonlit terrace — Poondhendral Tamil love song lyric video" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 03:32</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Musical</small><h3 class="ft">Poondhendral — Tamil Love Song Lyric Video</h3></span>
-  </a><a class="film reveal v" href="work/thavikkaadha-azhage-lyric-video/" data-id="JZsQkONSstU" data-s="musical" data-v="1" data-cat="Musical Videos" data-yt="https://youtube.com/shorts/JZsQkONSstU" style="transition-delay:0ms">
-    <img src="assets/films/thavikkaadha-azhage-lyric-video.jpg" alt="Illustrated couple on a festive street — Thavikkaadha Azhage Tamil lyric video" width="540" height="960" loading="lazy" decoding="async">
-    <span class="tag">Short · 45s</span>
+  </a><a class="film v" href="work/thavikkaadha-azhage-lyric-video/" data-id="JZsQkONSstU" data-s="musical" data-v="1" data-cat="Musical Videos" data-yt="https://youtube.com/shorts/JZsQkONSstU" data-cursor="Play">
+    <img src="assets/films/thavikkaadha-azhage-lyric-video.jpg" alt="Illustrated couple on a festive street — Thavikkaadha Azhage Tamil lyric video" width="540" height="960" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:45</span><span>9:16</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Musical</small><h3 class="ft">Thavikkaadha Azhage — Tamil Lyric Video</h3></span>
-  </a><a class="film reveal" href="work/papa-hamesha-tere-saath-hain-tribute/" data-id="h0TtuLFV988" data-s="tribute" data-v="0" data-cat="Tribute &amp; Memorial" data-yt="https://youtu.be/h0TtuLFV988" style="transition-delay:60ms">
-    <img src="assets/films/papa-hamesha-tere-saath-hain-tribute.jpg" alt="Father and daughter memory scene — Hindi tribute video Papa Hamesha Tere Saath Hain" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 50s</span>
+  </a><a class="film" href="work/papa-hamesha-tere-saath-hain-tribute/" data-id="h0TtuLFV988" data-s="tribute" data-v="0" data-cat="Tribute &amp; Memorial" data-yt="https://youtu.be/h0TtuLFV988" data-cursor="Play">
+    <img src="assets/films/papa-hamesha-tere-saath-hain-tribute.jpg" alt="Father and daughter memory scene — Hindi tribute video Papa Hamesha Tere Saath Hain" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:50</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Tribute</small><h3 class="ft">Papa Hamesha Tere Saath Hain — A Heartfelt Tribute</h3></span>
-  </a><a class="film reveal" href="work/bas-ek-ghanta-papa-ke-saath-tribute/" data-id="5W6f8cV4Ulk" data-s="tribute" data-v="0" data-cat="Tribute &amp; Memorial" data-yt="https://youtu.be/5W6f8cV4Ulk" style="transition-delay:120ms">
-    <img src="assets/films/bas-ek-ghanta-papa-ke-saath-tribute.jpg" alt="Father and son on a rooftop at dusk — Hindi memorial tribute video Bas Ek Ghanta Papa Ke Saath" width="960" height="540" loading="lazy" decoding="async">
-    <span class="tag">Film · 51s</span>
+  </a><a class="film" href="work/bas-ek-ghanta-papa-ke-saath-tribute/" data-id="5W6f8cV4Ulk" data-s="tribute" data-v="0" data-cat="Tribute &amp; Memorial" data-yt="https://youtu.be/5W6f8cV4Ulk" data-cursor="Play">
+    <img src="assets/films/bas-ek-ghanta-papa-ke-saath-tribute.jpg" alt="Father and son on a rooftop at dusk — Hindi memorial tribute video Bas Ek Ghanta Papa Ke Saath" width="960" height="540" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> 00:51</span><span>16:9</span></span>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
     <span class="meta"><small>Tribute</small><h3 class="ft">Bas Ek Ghanta Papa Ke Saath — A Father &amp; Son Story</h3></span>
-  </a></div>
+  </a></div></div>
+    <div class="strip-ui">
+      <button class="rbtn prev" aria-label="Previous films"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="rbtn next" aria-label="Next films"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="scrub" aria-hidden="true"><span class="fill"></span><span class="head"></span></div>
+      <span class="count" aria-live="polite">15 films</span>
+    </div>
   </div>
 </section>
 
 <section class="process band-ivory" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">How to order a custom video, from idea to final cut.</h2></div>
-    <ol class="steps"><li class="reveal" style="transition-delay:0ms"><h3>Share your story</h3><p>Call or WhatsApp us with the occasion, date, photos, clips and the songs you love.</p></li><li class="reveal" style="transition-delay:90ms"><h3>Script &amp; storyboard</h3><p>We shape a concept, pick music and plan every scene so you know exactly what&#x27;s coming.</p></li><li class="reveal" style="transition-delay:180ms"><h3>Edit, motion &amp; grade</h3><p>Cinematic editing, titles, effects and colour — with revisions until it feels right.</p></li><li class="reveal" style="transition-delay:270ms"><h3>Deliver &amp; share</h3><p>Receive HD files sized for WhatsApp, Instagram, YouTube or the big screen at your event.</p></li></ol>
+    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">From your idea<br>to the final cut.</h2></div>
+    <div class="tline"><div class="ruler" aria-hidden="true"><span>00:00:00</span><span>00:15:00</span><span>00:30:00</span><span>00:45:00</span><span>00:60:00</span></div><ol class="clips"><li class="clip reveal" data-n="V1 · clip 1 of 4"><h3>Share your story</h3><p>Call or WhatsApp us with the occasion, date, photos, clips and the songs you love.</p></li><li class="clip reveal" data-n="V1 · clip 2 of 4"><h3>Script &amp; storyboard</h3><p>We shape a concept, pick music and plan every scene so you know exactly what&#x27;s coming.</p></li><li class="clip reveal" data-n="V1 · clip 3 of 4"><h3>Edit, motion &amp; grade</h3><p>Cinematic editing, titles, effects and colour — with revisions until it feels right.</p></li><li class="clip reveal" data-n="V1 · clip 4 of 4"><h3>Deliver &amp; share</h3><p>Receive HD files sized for WhatsApp, Instagram, YouTube or the big screen at your event.</p></li></ol><span class="phead" aria-hidden="true"><b class="ptc">00:00:00</b></span></div>
   </div>
 </section>
 
@@ -553,39 +570,46 @@
       <p class="label reveal">Contact</p>
       <h2 class="h2 big reveal" id="contact-h">Let's make your<br><span class="acc">moment</span> move.</h2>
       <p class="reveal muted">Tell us the occasion and the date — we'll reply with ideas, timeline and pricing.</p>
-      <div class="c-cards">
-        <a class="c-card reveal" href="tel:+91-6383450233"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><small>Call us</small><b>+91 63834 50233</b></span></a>
-        <a class="c-card reveal" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><span><small>WhatsApp</small><b>Chat with DS</b></span></a>
-        <a class="c-card reveal" href="mailto:spilanth78@gmail.com"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg></span><span><small>Email</small><b>spilanth78@gmail.com</b></span></a>
-      </div>
+      <div class="tickets"><a class="ticket reveal" href="tel:+91-6383450233"><span class="stub"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="tx"><small>Call the studio</small><b>+91 63834 50233</b></span><span class="tgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ticket reveal" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span class="stub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><span class="tx"><small>WhatsApp</small><b>Chat with DS</b></span><span class="tgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ticket reveal" href="mailto:spilanth78@gmail.com"><span class="stub"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg></span><span class="tx"><small>Email</small><b>spilanth78@gmail.com</b></span><span class="tgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     </div>
-    <form class="form reveal" id="form" novalidate>
-      <h3>Request a video</h3>
-      <div class="f2"><label>Your name<input id="fName" name="name" autocomplete="name" required></label><label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="f2"><label>Video type<select id="fType" name="type"><option>Amazon Product Showcase</option><option>Wedding &amp; Anniversary</option><option>Kids Birthday</option><option>Women&#x27;s Birthday</option><option>Men&#x27;s Birthday</option><option>Musical Videos</option><option>Tribute &amp; Memorial</option><option>Something else</option></select></label><label>Event date<input id="fDate" name="date" type="date"></label></div>
-      <label>Tell us about it<textarea id="fMsg" name="message" rows="4" placeholder="Names, theme, songs you love, photos you have…"></textarea></label>
-      <div class="f-actions"><button type="submit" class="btn" data-via="wa">Send on WhatsApp</button><button type="submit" class="btn btn-ghost dark" data-via="mail">Send by email</button></div>
-      <p class="f-note" id="fNote" role="status"></p>
+    <form class="slate reveal" id="form" novalidate>
+      <div class="clapper" aria-hidden="true"><span class="clap top"></span><span class="clap bot"></span></div>
+      <div class="slate-body">
+        <div class="sl-head"><h3>Request a video</h3><span>Prod. DS Creative Studio</span></div>
+        <div class="sl-grid">
+          <label class="cell"><span class="k">Scene · video type</span><select id="fType" name="type"><option>Amazon Product Showcase</option><option>Wedding &amp; Anniversary</option><option>Kids Birthday</option><option>Women&#x27;s Birthday</option><option>Men&#x27;s Birthday</option><option>Musical Videos</option><option>Tribute &amp; Memorial</option><option>Something else</option></select></label>
+          <label class="cell"><span class="k">Shoot date · event date</span><input id="fDate" name="date" type="date"></label>
+          <label class="cell"><span class="k">Director · your name</span><input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="cell"><span class="k">Roll · phone</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
+        </div>
+        <label class="cell wide"><span class="k">Notes · tell us about it</span><textarea id="fMsg" name="message" rows="3" placeholder="Names, theme, songs you love, photos you have…"></textarea></label>
+        <div class="f-actions"><button class="btn " type="submit" data-via="wa"><span class="bt"><span data-t="Send on WhatsApp">Send on WhatsApp</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><button class="btn ghost" type="submit" data-via="mail"><span class="bt"><span data-t="Send by email">Send by email</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
+        <p class="f-note" id="fNote" role="status"></p>
+      </div>
     </form>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="assets/logo-mark-white.png" alt="DS Creative Studio logo" width="46" height="49" loading="lazy">
-      <div><b>DS Creative Studio</b><span>Design with purpose.</span></div>
+    <div>
+      <div class="foot-brand">
+        <img src="assets/logo-mark-white.png" alt="DS Creative Studio logo" width="46" height="49" loading="lazy">
+        <div><b>DS Creative Studio</b><span>Design with purpose.</span></div>
+      </div>
     </div>
-    <nav class="foot-links" aria-label="Services"><a href="services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="services/kids-birthday-video/">Kids Birthday Videos</a><a href="services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav>
-    <address class="foot-contact">
+    <div><h4>Services</h4><nav class="foot-links" aria-label="Services"><a href="services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="services/kids-birthday-video/">Kids Birthday Videos</a><a href="services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav></div>
+    <div><h4>Contact</h4>
+    <address>
       <a href="tel:+91-6383450233">+91 63834 50233</a>
       <a href="mailto:spilanth78@gmail.com">spilanth78@gmail.com</a>
       <a href="https://wa.me/916383450233" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.youtube.com/@dsstudio123-aqn" target="_blank" rel="noopener">YouTube ↗</a>
       
-    </address>
+    </address></div>
   </div>
-  <div class="wrap foot-base"><span>© 2026 DS Creative Studio</span><span><a href="index.html#faq">FAQ</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span></div>
+  <p class="giant" aria-hidden="true">DS STUDIO</p>
+  <div class="foot-base"><span>© 2026 DS Creative Studio · That's a wrap.</span><span><a href="index.html#faq">FAQ</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span></div>
 </footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
   <div class="m-back" data-close></div>
@@ -594,18 +618,18 @@
     <div class="m-frame" id="mFrame"></div>
     <div class="m-meta">
       <div><small id="mCat"></small><h2 id="mTitle"></h2></div>
-      <div class="m-acts"><a id="mPage" class="btn btn-sm btn-ghost">Details</a><a id="mLink" class="btn btn-sm" target="_blank" rel="noopener">YouTube ↗</a></div>
+      <div class="m-acts"><a id="mPage" class="btn sm ghost"><span class="bt"><span data-t="Details">Details</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a id="mLink" class="btn sm" target="_blank" rel="noopener"><span class="bt"><span data-t="YouTube">YouTube</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
     </div>
   </div>
 </div>
-<script src="js/ui.js?v=7" defer></script>
+<script src="js/ui.js?v=9" defer></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="js/scene.js?v=7"></script>
+<script type="module" src="js/scene.js?v=9"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -121,7 +121,7 @@ function resize() {
   camera.aspect = w / h; camera.updateProjectionMatrix();
   wide = w / h > 1.05;
   const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 10 * camera.aspect;
-  if (wide) { root.position.set(halfW * 0.6, 0.1, 0); root.scale.setScalar(Math.min(1.05, halfW * 0.46 / R)); }
+  if (wide) { root.position.set(halfW * 0.68, 0.15, 0); root.scale.setScalar(Math.min(0.9, halfW * 0.36 / R)); }
   else { root.position.set(0, 2.55, -1.5); root.scale.setScalar(Math.max(0.55, Math.min(0.8, w / 600))); }
 }
 new ResizeObserver(resize).observe(hero); resize();

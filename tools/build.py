@@ -14,7 +14,7 @@ B, SERVICES, FILMS = D["business"], D["services"], D["films"]
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "7"  # asset cache-buster
+V = "9"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -101,27 +101,50 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <link rel="manifest" href="{p}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}css/style.css?v={V}">
 """
+
+
+ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'
+
+
+def roll(label):
+    """Text that rolls up to a copy of itself on hover."""
+    return f'<span class="bt"><span data-t="{e(label)}">{e(label)}</span></span>'
+
+
+def btn(label, href, cls="", attrs="", tag="a"):
+    """Animated pill button: ink fill from pointer, rolling label, shooting arrow, magnetic (JS)."""
+    h = f' href="{href}"' if tag == "a" else ""
+    return f'<{tag} class="btn {cls}"{h} {attrs}>{roll(label)}<i class="ba" aria-hidden="true">{ARROW}</i></{tag}>'
+
+
+def vf(tl="REC", tr=("4K", "24 FPS", "ISO 800"), bl="DS-CAM A"):
+    return (f'<div class="vf" aria-hidden="true"><span class="thirds"></span><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>'
+            f'<span class="tl"><i></i>{tl} <b class="tcode">00:00:00:00</b></span><span class="tr">{"".join(f"<span>{x}</span>" for x in tr)}</span>'
+            f'<span class="bl">{bl}</span><span class="br">86% <span class="bat"></span></span></div>')
 
 
 def nav(p, home=False):
     h = "" if home else f"{p}index.html"
     return f"""<a class="skip" href="#main">Skip to content</a>
+<div class="shutter" aria-hidden="true"><i></i><i></i></div>
 <div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
-<header class="nav{'' if home else ' solid'}" id="nav">
+<header class="nav" id="nav">
   <a href="{h}#top" class="brand" aria-label="{e(B['name'])} home">
-    <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="34" height="36">
-    <span>Creative studio</span>
+    <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="30" height="32">
+    <span>DS Studio</span>
   </a>
+  <span class="rec" aria-hidden="true"><i></i>REC <b class="tcode">00:00:00</b></span>
   <nav class="links" id="links" aria-label="Main">
-    <a href="{h}#work">Work</a>
-    <a href="{h}#services">Services</a>
-    <a href="{h}#faq">FAQ</a>
-    <a href="{h}#contact">Contact</a>
+    <a href="{h}#work">{roll('Work')}</a>
+    <a href="{h}#services">{roll('Services')}</a>
+    <a href="{h}#faq">{roll('FAQ')}</a>
+    <a href="{h}#contact">{roll('Contact')}</a>
   </nav>
-  <a href="{h}#contact" class="btn btn-sm nav-cta">Book a video</a>
+  {btn('Book a video', f'{h}#contact', 'sm nav-cta')}
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 """
@@ -134,20 +157,24 @@ def footer(p):
     svc_links = "".join(f'<a href="{p}{svc_url(s)}">{e(s["title"].split(" —")[0])}</a>' for s in SERVICES)
     return f"""<footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="46" height="49" loading="lazy">
-      <div><b>{e(B['name'])}</b><span>{e(B['tagline'])}</span></div>
+    <div>
+      <div class="foot-brand">
+        <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="46" height="49" loading="lazy">
+        <div><b>{e(B['name'])}</b><span>{e(B['tagline'])}</span></div>
+      </div>
     </div>
-    <nav class="foot-links" aria-label="Services">{svc_links}</nav>
-    <address class="foot-contact">
+    <div><h4>Services</h4><nav class="foot-links" aria-label="Services">{svc_links}</nav></div>
+    <div><h4>Contact</h4>
+    <address>
       <a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a>
       <a href="mailto:{B['email']}">{e(B['email'])}</a>
       <a href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="{B['sameAs'][0]}" target="_blank" rel="noopener">YouTube ↗</a>
       {f'<span>{e(addr_txt)}</span>' if addr_txt else ''}
-    </address>
+    </address></div>
   </div>
-  <div class="wrap foot-base"><span>© {datetime.date.today().year} {e(B['name'])}</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a></span></div>
+  <p class="giant" aria-hidden="true">DS STUDIO</p>
+  <div class="foot-base"><span>© {datetime.date.today().year} {e(B['name'])} · That's a wrap.</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a></span></div>
 </footer>
 """
 
@@ -159,7 +186,7 @@ MODAL = """<div class="modal" id="modal" role="dialog" aria-modal="true" aria-la
     <div class="m-frame" id="mFrame"></div>
     <div class="m-meta">
       <div><small id="mCat"></small><h2 id="mTitle"></h2></div>
-      <div class="m-acts"><a id="mPage" class="btn btn-sm btn-ghost">Details</a><a id="mLink" class="btn btn-sm" target="_blank" rel="noopener">YouTube ↗</a></div>
+      <div class="m-acts"><a id="mPage" class="btn sm ghost">""" + roll("Details") + '<i class="ba" aria-hidden="true">' + ARROW + """</i></a><a id="mLink" class="btn sm" target="_blank" rel="noopener">""" + roll("YouTube") + '<i class="ba" aria-hidden="true">' + ARROW + """</i></a></div>
     </div>
   </div>
 </div>
@@ -181,12 +208,25 @@ def scripts(p, scene=False):
 
 def film_card(f, p, i=0, heading="h3"):
     s = SVC[f["s"]]
-    return f"""<a class="film reveal{' v' if f['v'] else ''}" href="{p}{film_url(f)}" data-id="{f['id']}" data-s="{f['s']}" data-v="{f['v']}" data-cat="{e(s['name'])}" data-yt="{yt(f)}" style="transition-delay:{(i % 4) * 60}ms">
-    <img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async">
-    <span class="tag">{'Short' if f['v'] else 'Film'}{f' · {f["dur"]}s' if f['dur'] and f['dur'] < 120 else ''}</span>
-    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+    dur = f"{f['dur'] // 60:02d}:{f['dur'] % 60:02d}" if f["dur"] else "--:--"
+    return f"""<a class="film{' v' if f['v'] else ''}" href="{p}{film_url(f)}" data-id="{f['id']}" data-s="{f['s']}" data-v="{f['v']}" data-cat="{e(s['name'])}" data-yt="{yt(f)}" data-cursor="Play">
+    <img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async" draggable="false">
+    <span class="tag"><span><b>▶</b> {dur}</span><span>{'9:16' if f['v'] else '16:9'}</span></span>
+    <span class="play" aria-hidden="true">{PLAY}</span>
     <span class="meta"><small>{e(s['short'])}</small><{heading} class="ft">{e(f['t'])}</{heading}></span>
   </a>"""
+
+
+def strip(films, p, grid_id=""):
+    """35mm film-strip scroller with sprocket holes, drag, prev/next and a timeline scrubber."""
+    gid = f' id="{grid_id}"' if grid_id else ""
+    return f"""<div class="reelbox"><div class="strip"{gid} tabindex="0" aria-label="Films — scroll sideways" data-cursor="Drag">{''.join(film_card(f, p, i) for i, f in enumerate(films))}</div></div>
+    <div class="strip-ui">
+      <button class="rbtn prev" aria-label="Previous films"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="rbtn next" aria-label="Next films">{ARROW}</button>
+      <div class="scrub" aria-hidden="true"><span class="fill"></span><span class="head"></span></div>
+      <span class="count" aria-live="polite">{len(films):02d} films</span>
+    </div>"""
 
 
 def faq_list(faqs):
@@ -257,63 +297,74 @@ def page(path, body_html, p, title, desc, graph, scene=False, home=False, **kw):
 
 
 def contact_cards(p):
-    return f"""<div class="c-cards">
-        <a class="c-card reveal" href="tel:{B['phone']}"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><small>Call us</small><b>{e(B['phoneDisplay'])}</b></span></a>
-        <a class="c-card reveal" href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><span><small>WhatsApp</small><b>Chat with DS</b></span></a>
-        <a class="c-card reveal" href="mailto:{B['email']}"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg></span><span><small>Email</small><b>{e(B['email'])}</b></span></a>
-      </div>"""
+    t = lambda href, ic, k, v, ext="": f'<a class="ticket reveal" href="{href}"{ext}><span class="stub"><svg viewBox="0 0 24 24">{ic}</svg></span><span class="tx"><small>{k}</small><b>{v}</b></span><span class="tgo" aria-hidden="true">{ARROW}</span></a>'
+    return '<div class="tickets">' + "".join([
+        t(f"tel:{B['phone']}", '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>', "Call the studio", e(B['phoneDisplay'])),
+        t(f"https://wa.me/{B['whatsapp']}", '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/>', "WhatsApp", "Chat with DS", ' target="_blank" rel="noopener"'),
+        t(f"mailto:{B['email']}", '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/>', "Email", e(B['email'])),
+    ]) + "</div>"
 
 
 def cta_band(p, line="Want a video like this?"):
     return f"""<section class="cta-band band-verm"><div class="wrap cta-in">
   <h2 class="h2">{e(line)}</h2>
-  <div class="hero-cta"><a class="btn btn-dark" href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-ghost dark" href="tel:{B['phone']}">Call {e(B['phoneDisplay'])}</a></div>
+  <div class="btn-row">{btn('WhatsApp us', f"https://wa.me/{B['whatsapp']}", 'dark', 'target="_blank" rel="noopener"')}{btn('Call ' + B['phoneDisplay'], f"tel:{B['phone']}", 'ink')}</div>
 </div></section>
 """
 
 
 def build_home():
     p = ""
-    svc_cards = "".join(f"""<a class="svc reveal{' feature' if i == 0 else ''}" href="{svc_url(s)}" style="transition-delay:{(i % 4) * 70}ms">
-      <span class="bg" style="background-image:url({film_img(next(f for f in FILMS if f['s'] == s['id']))})"></span><span class="shine"></span>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[s['id']]}</svg></span>
-      <h3>{e(s['name'])} videos</h3><p>{e(s['desc'])}</p>
-      <span class="more">{sum(f['s'] == s['id'] for f in FILMS)} film{'s' if sum(f['s'] == s['id'] for f in FILMS) > 1 else ''} · explore</span></a>""" for i, s in enumerate(SERVICES))
+    svc_rows = "".join(f"""<a class="srow reveal" href="{svc_url(s)}" data-img="{film_img(next(f for f in FILMS if f['s'] == s['id']))}" data-cursor="Open">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span>
+      <span class="thumb" aria-hidden="true"><img src="{film_img(next(f for f in FILMS if f['s'] == s['id']))}" alt="" loading="lazy"></span>
+      <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p>
+      <span class="go">{sum(f['s'] == s['id'] for f in FILMS)} film{'s' if sum(f['s'] == s['id'] for f in FILMS) > 1 else ''}<i aria-hidden="true">{ARROW}</i></span></a>""" for s in SERVICES)
     chips = [("all", "All work", len(FILMS))] + [(s["id"], s["short"], sum(f["s"] == s["id"] for f in FILMS)) for s in SERVICES]
     chip_html = "".join(f'<button class="chip" role="tab" data-f="{c}" aria-selected="{str(c == "all").lower()}">{e(n)}<sup>{k}</sup></button>' for c, n, k in chips)
-    films = "".join(film_card(f, p, i) for i, f in enumerate(FILMS))
-    steps = "".join(f'<li class="reveal" style="transition-delay:{i * 90}ms"><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for i, s in enumerate(D["steps"]))
+    n = len(D["steps"])
+    steps = "".join(f'<li class="clip reveal" data-n="V1 · clip {i + 1} of {n}"><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for i, s in enumerate(D["steps"]))
+    ruler = "".join(f"<span>00:{i * 15:02d}:00</span>" for i in range(5))
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in SERVICES) + "<option>Something else</option>"
+    on = ' class="on"'
+    reel = "".join(f'<img src="{film_img(f)}" alt=""{on if i == 0 else ""}>' for i, f in enumerate([FILMS[x] for x in (5, 0, 8, 11, 9, 2, 13)]))
     body = f"""<div id="loader" aria-hidden="true">
-  <div class="ld-mark"><img src="assets/logo-mark-white.png" alt=""><span class="ld-fill"></span></div>
-  <p class="ld-word">Creative studio</p><p class="ld-pct"><span id="ldPct">0</span>%</p>
+  <div class="leader"><span class="ld-sweep"></span><b id="ldNum">3</b></div>
+  <p class="ld-pct">LOADING REEL · <span id="ldPct">0</span>%</p>
 </div>
 <main id="main">
 <section class="hero" id="top">
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
+  {vf()}
   <div class="hero-in">
     <h1 class="hero-title">
-      <span class="kicker">DS Creative Studio · Video editing &amp; production</span>
-      <span class="line"><span>Design</span></span><span class="line"><span>with</span></span><span class="line"><span class="acc">purpose.</span></span>
+      <span class="kicker">DS Creative Studio — video editing &amp; production</span>
+      <span class="line"><span>Design</span></span>
+      <span class="line"><span><span class="out">with</span> <span class="reel" aria-hidden="true">{reel}</span></span></span>
+      <span class="line"><span class="acc">purpose.</span></span>
     </h1>
     <p class="hero-sub reveal">Cinematic product ads, birthday, wedding, lyric and tribute videos — made for bold brands and every moment worth remembering.</p>
-    <div class="hero-cta reveal"><a href="#work" class="btn">Explore work</a><a href="#contact" class="btn btn-ghost">Book a video</a></div>
+    <div class="btn-row reveal">{btn('Explore work', '#work')}{btn('Book a video', '#contact', 'ghost')}</div>
   </div>
-  <div class="hero-foot" aria-hidden="true"><span class="scroll-hint"><i></i>Scroll</span><span class="hint-3d">Drag the ring · click a film to play</span></div>
+  <a class="spin" href="#contact" aria-label="Book a video" data-cursor="Book">
+    <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="sp" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#sp">Book a video · Book a video · Book a video ·</textPath></text></svg>
+    <span class="core">{PLAY}</span>
+  </a>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 
 <section class="studio band-ivory" id="studio" aria-labelledby="studio-h">
-  <div class="wrap studio-grid">
-    <div><p class="label reveal">The studio</p><h2 class="h2 reveal" id="studio-h">A creative studio for bold brands, meaningful stories and lasting impact.</h2></div>
-    <div class="studio-copy reveal">
-      <p><strong>{e(B['name'])}</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi.</p>
-      <div class="stats">
-        <div><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Featured films</span></div>
-        <div><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Video services</span></div>
-        <div><b>9:16 · 16:9</b><span>Shorts &amp; full-length</span></div>
+  <div class="wrap">
+    <p class="label reveal">The studio</p>
+    <h2 class="statement" id="studio-h">A creative studio for <strong>bold brands</strong>, meaningful stories and moments you'll want to <strong>replay forever</strong>.</h2>
+    <div class="studio-row">
+      <p class="reveal"><strong>{e(B['name'])}</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi.</p>
+      <div class="tcs reveal">
+        <div class="tc"><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Featured films</span></div>
+        <div class="tc"><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Video services</span></div>
+        <div class="tc"><b>9:16</b><span>Shorts &amp; 16:9 full-length</span></div>
       </div>
     </div>
   </div>
@@ -321,9 +372,11 @@ def build_home():
 
 <section class="services" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sec-head"><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">Seven ways we make<br>your moment move.</h2></div>
-    <div class="svc-grid">{svc_cards}</div>
+    <div class="sec-head row"><div><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">Seven ways we make<br>your moment move.</h2></div>
+      <p class="muted reveal" style="max-width:34ch;margin:0">Seven specialities, one studio. Each service has its own page with examples, inclusions and answers.</p></div>
+    <div class="srows">{svc_rows}</div>
   </div>
+  <div class="sfloat" aria-hidden="true"><img alt=""></div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
@@ -333,14 +386,14 @@ def build_home():
       <a class="yt-link reveal" href="{B['sameAs'][0]}" target="_blank" rel="noopener">Full channel on YouTube ↗</a>
     </div>
     <div class="filters scroll" id="filters" role="tablist" aria-label="Filter films by service">{chip_html}</div>
-    <div class="work-grid" id="workGrid">{films}</div>
+    {strip(FILMS, p, 'workGrid')}
   </div>
 </section>
 
 <section class="process band-ivory" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">How to order a custom video, from idea to final cut.</h2></div>
-    <ol class="steps">{steps}</ol>
+    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">From your idea<br>to the final cut.</h2></div>
+    <div class="tline"><div class="ruler" aria-hidden="true">{ruler}</div><ol class="clips">{steps}</ol><span class="phead" aria-hidden="true"><b class="ptc">00:00:00</b></span></div>
   </div>
 </section>
 
@@ -364,13 +417,20 @@ def build_home():
       <p class="reveal muted">Tell us the occasion and the date — we'll reply with ideas, timeline and pricing.</p>
       {contact_cards(p)}
     </div>
-    <form class="form reveal" id="form" novalidate>
-      <h3>Request a video</h3>
-      <div class="f2"><label>Your name<input id="fName" name="name" autocomplete="name" required></label><label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="f2"><label>Video type<select id="fType" name="type">{opts}</select></label><label>Event date<input id="fDate" name="date" type="date"></label></div>
-      <label>Tell us about it<textarea id="fMsg" name="message" rows="4" placeholder="Names, theme, songs you love, photos you have…"></textarea></label>
-      <div class="f-actions"><button type="submit" class="btn" data-via="wa">Send on WhatsApp</button><button type="submit" class="btn btn-ghost dark" data-via="mail">Send by email</button></div>
-      <p class="f-note" id="fNote" role="status"></p>
+    <form class="slate reveal" id="form" novalidate>
+      <div class="clapper" aria-hidden="true"><span class="clap top"></span><span class="clap bot"></span></div>
+      <div class="slate-body">
+        <div class="sl-head"><h3>Request a video</h3><span>Prod. DS Creative Studio</span></div>
+        <div class="sl-grid">
+          <label class="cell"><span class="k">Scene · video type</span><select id="fType" name="type">{opts}</select></label>
+          <label class="cell"><span class="k">Shoot date · event date</span><input id="fDate" name="date" type="date"></label>
+          <label class="cell"><span class="k">Director · your name</span><input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="cell"><span class="k">Roll · phone</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
+        </div>
+        <label class="cell wide"><span class="k">Notes · tell us about it</span><textarea id="fMsg" name="message" rows="3" placeholder="Names, theme, songs you love, photos you have…"></textarea></label>
+        <div class="f-actions">{btn('Send on WhatsApp', '', '', 'type="submit" data-via="wa"', 'button')}{btn('Send by email', '', 'ghost', 'type="submit" data-via="mail"', 'button')}</div>
+        <p class="f-note" id="fNote" role="status"></p>
+      </div>
     </form>
   </div>
 </section>
@@ -399,23 +459,25 @@ def build_service(s):
     others = "".join(f'<a class="chip" href="{p}{svc_url(o)}">{e(o["name"])}</a>' for o in SERVICES if o is not s)
     body = f"""<main id="main">
 <section class="page-hero">
+  {vf('SCENE', ('16:9', '9:16'), e(s['short']).upper())}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><a href="{p}index.html#services">Services</a><span>/</span><span aria-current="page">{e(s['name'])}</span></nav>
     <h1 class="h1">{e(s['title'])}</h1>
     <p class="lead">{e(s['desc'])}</p>
-    <div class="hero-cta"><a class="btn" href="https://wa.me/{B['whatsapp']}?text={quote('Hi DS Creative Studio, I would like a ' + s['name'] + ' video.')}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn btn-ghost" href="#films">See examples</a></div>
+    <div class="btn-row">{btn('Get a quote on WhatsApp', "https://wa.me/" + B['whatsapp'] + "?text=" + quote('Hi DS Creative Studio, I would like a ' + s['name'] + ' video.'), '', 'target="_blank" rel="noopener"')}{btn('See examples', '#films', 'ghost')}</div>
   </div>
 </section>
 <section class="band-ivory sec-pad">
   <div class="wrap prose-grid">
-    <div class="prose">{''.join(f'<p>{e(x)}</p>' for x in s['intro'])}</div>
+    <div class="prose">{''.join(f'<p class="reveal">{e(x)}</p>' for x in s['intro'])}</div>
     <div><h2 class="h3">What's included</h2><ul class="incl">{''.join(f'<li>{e(x)}</li>' for x in s['includes'])}</ul></div>
   </div>
 </section>
-<section class="work sec-pad" id="films" aria-labelledby="films-h">
+<section class="work sec-pad work-small" id="films" aria-labelledby="films-h">
   <div class="wrap">
+    <p class="label">On the reel</p>
     <h2 class="h2" id="films-h">{e(s['name'])} video examples</h2>
-    <div class="work-grid small">{''.join(film_card(f, p, i) for i, f in enumerate(films))}</div>
+    {strip(films, p)}
   </div>
 </section>
 <section class="faq sec-pad" aria-labelledby="faq-h">
@@ -444,10 +506,11 @@ def build_film(f, i):
     s = SVC[f["s"]]
     path = film_url(f)
     related = [x for x in FILMS if x["s"] == f["s"] and x is not f] + [x for x in FILMS if x["s"] != f["s"]]
-    related = related[:4]
+    related = related[:6]
     when = datetime.date.fromisoformat(f["up"][:10]).strftime("%d %B %Y")
     body = f"""<main id="main">
 <section class="page-hero watch">
+  {vf('PLAY', ('9:16' if f['v'] else '16:9', 'HD'), e(s['short']).upper())}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><a href="{p}{svc_url(s)}">{e(s['name'])}</a><span>/</span><span aria-current="page">{e(f['t'])}</span></nav>
     <div class="watch-grid{' v' if f['v'] else ''}">
@@ -466,14 +529,15 @@ def build_film(f, i):
           <div><dt>Published</dt><dd><time datetime="{f['up'][:10]}">{when}</time></dd></div>
           <div><dt>Made by</dt><dd>{e(B['name'])}</dd></div>
         </dl>
-        <div class="hero-cta"><a class="btn" href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">Order a video like this</a><a class="btn btn-ghost" href="{yt(f)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+        <div class="btn-row">{btn('Order a video like this', "https://wa.me/" + B['whatsapp'], '', 'target="_blank" rel="noopener"')}{btn('Watch on YouTube', yt(f), 'ghost', 'target="_blank" rel="noopener"')}</div>
       </div>
     </div>
   </div>
 </section>
-<section class="work sec-pad" aria-labelledby="rel-h"><div class="wrap">
+<section class="work sec-pad work-small" aria-labelledby="rel-h"><div class="wrap">
+  <p class="label">Up next</p>
   <h2 class="h2" id="rel-h">More films</h2>
-  <div class="work-grid small">{''.join(film_card(x, p, j) for j, x in enumerate(related))}</div>
+  {strip(related, p)}
 </div></section>
 {cta_band(p)}
 </main>
@@ -490,10 +554,10 @@ def build_film(f, i):
 
 
 def build_404():
-    body = f"""<main id="main"><section class="page-hero center"><div class="wrap">
+    body = f"""<main id="main"><section class="page-hero center">{vf('NO SIGNAL', ('404',), 'DS-CAM A')}<div class="wrap">
 <p class="label">404</p><h1 class="h1">This frame is missing.</h1>
 <p class="lead">The page you're looking for isn't here. Try the portfolio or get in touch.</p>
-<div class="hero-cta"><a class="btn" href="{URL}/#work">See our work</a><a class="btn btn-ghost" href="{URL}/#contact">Contact</a></div>
+<div class="btn-row">{btn('See our work', URL + '/#work')}{btn('Contact', URL + '/#contact', 'ghost')}</div>
 </div></section></main>
 """
     r = URL + "/"
