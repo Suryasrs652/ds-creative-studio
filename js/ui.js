@@ -302,4 +302,53 @@ if (ld) {
   };
   setTimeout(window.dsReady, 6000);
 } else document.body.classList.add("ready");
+
+
+/* ---------- hero background video: muted YouTube loop + pause button ---------- */
+(() => {
+  const bg = $(".hero-bg"), btn = $(".hero-pause"); if (!bg || !btn) return;
+  const id = bg.dataset.yt, box = $(".hb-frame", bg), hero = bg.closest(".hero"), K = "ds-bgvid";
+  const saveData = navigator.connection && navigator.connection.saveData;
+  let userPaused = false; try { userPaused = localStorage.getItem(K) === "paused"; } catch {}
+  if (reduce || saveData) userPaused = true;
+  let frame = null, ready = false, inView = true;
+  const cmd = f => frame && frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: [] }), "*");
+  const show = () => { bg.classList.add("playing"); };
+  function make() {
+    if (frame) return;
+    frame = document.createElement("iframe");
+    frame.title = "Background showreel"; frame.tabIndex = -1; frame.setAttribute("aria-hidden", "true");
+    frame.allow = "autoplay; encrypted-media";
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&disablekb=1&fs=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    frame.addEventListener("load", () => {
+      // handshake with the YouTube player so it reports its state; repeat until it answers
+      let n = 0; const hi = setInterval(() => {
+        if (ready || ++n > 20) return clearInterval(hi);
+        frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+      }, 250);
+    });
+    box.appendChild(frame);
+  }
+  addEventListener("message", ev => {
+    if (!frame || ev.source !== frame.contentWindow) return;
+    let d; try { d = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data; } catch { return; }
+    const st = d && d.info && d.info.playerState;
+    if (st === 1) { ready = true; if (state()) show(); else cmd("pauseVideo"); }
+  });
+  const state = () => !userPaused && inView;           // should the video be running right now?
+  function apply() {
+    btn.setAttribute("aria-pressed", String(userPaused));
+    btn.setAttribute("aria-label", userPaused ? "Play background video" : "Pause background video");
+    hero.classList.toggle("bg-paused", userPaused);
+    if (state()) { make(); if (ready) { cmd("playVideo"); show(); } }
+    else if (frame) cmd("pauseVideo");
+  }
+  btn.addEventListener("click", () => {
+    userPaused = !userPaused;
+    try { localStorage.setItem(K, userPaused ? "paused" : "playing"); } catch {}
+    apply();
+  });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; apply(); }, { threshold: 0.05 }).observe(hero);
+  apply();
+})();
 }

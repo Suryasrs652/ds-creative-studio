@@ -602,3 +602,29 @@ section{position:relative}
 .hero-min .hero-title .line>span{gap:0}
 .hero-link i,.hero-link svg{width:18px;height:18px}
 .hero-link svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== HERO background video (v13) ===== */
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--black)}
+.hb-poster,.hb-frame{position:absolute;inset:0;width:100%;height:100%}
+.hb-poster{object-fit:cover;opacity:.55;filter:saturate(.85);transform:scale(1.04)}
+.hb-frame{opacity:0;transition:opacity 1.4s var(--ease)}
+.hero-bg.playing .hb-frame{opacity:1}
+.hero-bg.playing .hb-poster{opacity:0;transition:opacity 1.4s var(--ease) .2s}
+/* 16:9 iframe scaled to cover the hero, oversized a little to hide YouTube's edge chrome */
+.hb-frame iframe{position:absolute;left:50%;top:50%;width:max(100%,177.78svh);height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(1.18);border:0}
+.hb-scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.62) 45%,rgba(8,8,8,.35) 100%),
+  linear-gradient(0deg,rgba(8,8,8,.9) 0%,transparent 32%),linear-gradient(180deg,rgba(8,8,8,.7) 0%,transparent 26%)}
+.hero-min.has-bg .hero-in,.hero-min.has-bg .hero-meta{position:relative;z-index:2}
+.hero-min.has-bg .hero-meta{position:absolute}
+.hero-min.has-bg .hero-sub{color:rgba(246,242,232,.78)}
+.hero-pause{position:absolute;z-index:3;right:var(--gut);bottom:92px;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:var(--ivory);background:rgba(8,8,8,.45);
+  border:1px solid rgba(246,242,232,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.hero-pause:hover{background:var(--verm);border-color:var(--verm);transform:scale(1.06)}
+.hero-pause svg{width:20px;height:20px;fill:currentColor}
+.hero-pause .i-play{display:none;margin-left:2px}
+.bg-paused .hero-pause .i-pause{display:none}.bg-paused .hero-pause .i-play{display:block}
+@media (min-width:1300px){ .hero-pause{right:calc((100% - var(--max))/2 + var(--gut))} }
+@media (max-width:860px){ .hero-pause{bottom:78px;width:46px;height:46px} .hb-scrim{background:linear-gradient(0deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.55) 55%,rgba(8,8,8,.7) 100%)} }

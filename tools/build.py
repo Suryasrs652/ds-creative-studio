@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "12"  # asset cache-buster
+V = "13"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -393,8 +393,15 @@ def build_home():
     ruler = "".join(f"<span>00:{i * 15:02d}:00</span>" for i in range(5))
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in SERVICES) + "<option>Something else</option>"
     on = ' class="on"'
+    hv = B.get("heroVideo", "")
+    hvf = next((f for f in FILMS if f["id"] == hv), None)
+    hero_bg = (f'<div class="hero-bg" data-yt="{hv}" aria-hidden="true"><img class="hb-poster" src="{film_img(hvf)}" alt="" fetchpriority="high"><div class="hb-frame"></div><div class="hb-scrim"></div></div>' if hvf else "")
+    hero_btn = (f'<button type="button" class="hero-pause" aria-pressed="false" aria-label="Pause background video">'
+                f'<svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+                f'<svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' if hvf else "")
     body = f"""<main id="main">
-<section class="hero hero-min" id="top">
+<section class="hero hero-min{' has-bg' if hv else ''}" id="top">
+  {hero_bg}
   <div class="hero-in">
     <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> video editing &amp; production, Chennai</p>
     <h1 class="hero-title">
@@ -410,6 +417,7 @@ def build_home():
     <span>Chromepet, Chennai</span>
     <span class="hm-scroll">Scroll</span>
   </div>
+  {hero_btn}
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
