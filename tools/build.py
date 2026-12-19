@@ -11,10 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
 B, SERVICES, FILMS = D["business"], D["services"], D["films"]
+GUIDES = json.loads((ROOT / "data/guides.json").read_text(encoding="utf-8"))
+LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "9"  # asset cache-buster
+V = "10"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -30,6 +32,9 @@ def ld(obj):
 def film_img(f): return f"assets/films/{f['slug']}.jpg"
 def film_url(f): return f"work/{f['slug']}/"
 def svc_url(s): return f"services/{s['slug']}/"
+def guide_url(g): return f"guides/{g['slug']}/"
+def loc_url(l): return f"video-editing-{l['slug']}/"
+def addr_line(): a = B["address"]; return ", ".join(x for x in [a.get("streetAddress"), a.get("addressLocality"), a.get("addressRegion") + " " + a.get("postalCode", "") if a.get("addressRegion") else a.get("postalCode")] if x)
 def yt(f): return f"https://youtube.com/shorts/{f['id']}" if f["v"] else f"https://youtu.be/{f['id']}"
 
 
@@ -39,6 +44,8 @@ def build_assets():
     out = ROOT / "assets/films"; out.mkdir(parents=True, exist_ok=True)
     for f in FILMS:
         shutil.copyfile(ROOT / f"assets/thumbs/{f['id']}.jpg", out / f"{f['slug']}.jpg")
+        w = out / f"{f['slug']}.webp"
+        if not w.exists(): Image.open(out / f"{f['slug']}.jpg").convert("RGB").save(w, "WEBP", quality=78, method=6)
     mark = Image.open(ROOT / "assets/logo-mark-white.png").convert("RGBA")
     # icons: white mark on black
     for name, size in [("favicon-32.png", 32), ("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180)]:
@@ -83,6 +90,13 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <link rel="alternate" hreflang="en-IN" href="{canon}">
 <link rel="alternate" hreflang="x-default" href="{canon}">
 <meta name="author" content="{e(B['name'])}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=yes">
+<meta name="geo.region" content="IN-TN">
+<meta name="geo.placename" content="{e(B['address']['addressLocality'] or 'India')}">
+{f'<meta name="geo.position" content="{B["geo"]["latitude"]};{B["geo"]["longitude"]}"><meta name="ICBM" content="{B["geo"]["latitude"]}, {B["geo"]["longitude"]}">' if B["geo"].get("latitude") else ""}
+{f'<meta name="google-site-verification" content="{e(B["gscVerification"])}">' if B.get("gscVerification") else ""}
+{f'<meta name="msvalidate.01" content="{e(B["bingVerification"])}">' if B.get("bingVerification") else ""}
 <meta name="theme-color" content="#080808">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(B['name'])}">
@@ -101,6 +115,8 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <link rel="manifest" href="{p}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}css/style.css?v={V}">
 """
@@ -141,7 +157,8 @@ def nav(p, home=False):
   <nav class="links" id="links" aria-label="Main">
     <a href="{h}#work">{roll('Work')}</a>
     <a href="{h}#services">{roll('Services')}</a>
-    <a href="{h}#faq">{roll('FAQ')}</a>
+    <a href="{p}guides/">{roll('Guides')}</a>
+    <a href="{p}about/">{roll('About')}</a>
     <a href="{h}#contact">{roll('Contact')}</a>
   </nav>
   {btn('Book a video', f'{h}#contact', 'sm nav-cta')}
@@ -164,13 +181,18 @@ def footer(p):
       </div>
     </div>
     <div><h4>Services</h4><nav class="foot-links" aria-label="Services">{svc_links}</nav></div>
+    <div><h4>Studio</h4><nav class="foot-links one" aria-label="Studio">
+      <a href="{p}about/">About DS Creative Studio</a><a href="{p}guides/">Video guides</a>
+      {''.join(f'<a href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}
+    </nav></div>
     <div><h4>Contact</h4>
     <address>
       <a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a>
       <a href="mailto:{B['email']}">{e(B['email'])}</a>
       <a href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="{B['sameAs'][0]}" target="_blank" rel="noopener">YouTube ↗</a>
-      {f'<span>{e(addr_txt)}</span>' if addr_txt else ''}
+      {f'<a href="{e(B["mapUrl"])}" target="_blank" rel="noopener">{e(addr_line())}, India ↗</a>' if B.get("mapUrl") else (f'<span>{e(addr_txt)}</span>' if addr_txt else '')}
+      {f'<a href="{e(B["gbpUrl"])}" target="_blank" rel="noopener">Google reviews ↗</a>' if B.get("gbpUrl") else ''}
     </address></div>
   </div>
   <p class="giant" aria-hidden="true">DS STUDIO</p>
@@ -210,7 +232,7 @@ def film_card(f, p, i=0, heading="h3"):
     s = SVC[f["s"]]
     dur = f"{f['dur'] // 60:02d}:{f['dur'] % 60:02d}" if f["dur"] else "--:--"
     return f"""<a class="film{' v' if f['v'] else ''}" href="{p}{film_url(f)}" data-id="{f['id']}" data-s="{f['s']}" data-v="{f['v']}" data-cat="{e(s['name'])}" data-yt="{yt(f)}" data-cursor="Play">
-    <img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async" draggable="false">
+    <picture><source srcset="{p}{film_img(f)[:-4]}.webp" type="image/webp"><img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async" draggable="false"></picture>
     <span class="tag"><span><b>▶</b> {dur}</span><span>{'9:16' if f['v'] else '16:9'}</span></span>
     <span class="play" aria-hidden="true">{PLAY}</span>
     <span class="meta"><small>{e(s['short'])}</small><{heading} class="ft">{e(f['t'])}</{heading}></span>
@@ -252,13 +274,16 @@ def org():
         "name": B["name"], "alternateName": B["alternateName"], "url": f"{URL}/", "slogan": B["tagline"],
         "description": B["description"], "logo": f"{URL}/assets/icon-512.png", "image": f"{URL}/assets/og-image.jpg",
         "telephone": B["phone"], "email": B["email"], "knowsLanguage": B["languages"],
-        "areaServed": [{"@type": "Country", "name": "India"}, "Worldwide"],
+        "areaServed": [{"@type": "City", "name": "Chennai"}, *[{"@type": "Place", "name": f"{l['name']}, Chennai"} for l in LOCS if l["slug"] != "chennai"],
+                       {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
+        "hasMap": B.get("mapUrl", ""), "foundingLocation": {"@type": "Place", "name": "Chromepet, Chennai, Tamil Nadu, India"},
         "address": {"@type": "PostalAddress", **a}, "sameAs": B["sameAs"], "knowsAbout": B["keywords"],
         "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone"], "email": B["email"], "contactType": "customer service",
                           "availableLanguage": B["languages"], "areaServed": "IN"}],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Video services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": f"{URL}/{svc_url(s)}#service", "name": s["title"], "url": f"{URL}/{svc_url(s)}"}} for s in SERVICES]},
     }
+    if B.get("gbpUrl"): o["sameAs"] = B["sameAs"] + [B["gbpUrl"]]
     if B["geo"].get("latitude"): o["geo"] = {"@type": "GeoCoordinates", **B["geo"]}
     if B.get("openingHours"): o["openingHours"] = B["openingHours"]
     if B.get("priceRange"): o["priceRange"] = B["priceRange"]
@@ -360,7 +385,7 @@ def build_home():
     <p class="label reveal">The studio</p>
     <h2 class="statement" id="studio-h">A creative studio for <strong>bold brands</strong>, meaningful stories and moments you'll want to <strong>replay forever</strong>.</h2>
     <div class="studio-row">
-      <p class="reveal"><strong>{e(B['name'])}</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi.</p>
+      <p class="reveal"><strong>{e(B['name'])}</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi. The studio is based in <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a> and delivers online across India and worldwide.</p>
       <div class="tcs reveal">
         <div class="tc"><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Featured films</span></div>
         <div class="tc"><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Video services</span></div>
@@ -401,6 +426,7 @@ def build_home():
   <div class="attr-row" id="attrRow" aria-hidden="true"><span>Creative</span><i></i><span>Modern</span><i></i><span>Bold</span><i></i><span class="acc">Purposeful</span><i></i><span>Creative</span><i></i><span>Modern</span></div>
 </section>
 
+{guides_band(p, GUIDES[:3], "Answers before you book")}
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div><p class="label reveal">FAQ</p><h2 class="h2 reveal" id="faq-h">Questions people ask before booking.</h2>
@@ -416,6 +442,7 @@ def build_home():
       <h2 class="h2 big reveal" id="contact-h">Let's make your<br><span class="acc">moment</span> move.</h2>
       <p class="reveal muted">Tell us the occasion and the date — we'll reply with ideas, timeline and pricing.</p>
       {contact_cards(p)}
+      <p class="nap reveal"><b>{e(B['name'])}</b><br><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a><br>{e(B['phoneDisplay'])} · {e(B['email'])}</p>
     </div>
     <form class="slate reveal" id="form" novalidate>
       <div class="clapper" aria-hidden="true"><span class="clap top"></span><span class="clap bot"></span></div>
@@ -438,11 +465,12 @@ def build_home():
 """
     graph = [org(), website(),
              {"@type": "WebPage", "@id": f"{URL}/#webpage", "url": f"{URL}/", "name": f"{B['name']} — {B['tagline']}", "isPartOf": {"@id": f"{URL}/#website"},
-              "about": {"@id": f"{URL}/#business"}, "primaryImageOfPage": f"{URL}/assets/og-image.jpg", "inLanguage": "en-IN", "dateModified": TODAY},
+              "about": {"@id": f"{URL}/#business"}, "primaryImageOfPage": f"{URL}/assets/og-image.jpg", "inLanguage": "en-IN", "dateModified": TODAY,
+              "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".statement", ".studio-row p"]}},
              {"@type": "ItemList", "name": "Portfolio films", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{film_url(f)}", "name": f["t"]} for i, f in enumerate(FILMS)]},
              faq_ld(D["faqs"], f"{URL}/")]
-    page("", body, p, "Birthday, Wedding & Product Videos | DS Creative Studio",
-         "Cinematic Amazon product videos, birthday videos, wedding invitations, Tamil lyric videos and tribute videos by DS Creative Studio. Call +91 63834 50233.",
+    page("", body, p, "Video Editing Studio in Chennai | DS Creative Studio",
+         "Chennai video editing studio in Chromepet for birthday videos, wedding invitations, Amazon product ads, Tamil lyric and tribute videos. Call +91 63834 50233.",
          graph, scene=True, home=True)
     # keep the hot-restore snippet for the form (Claude artifact viewer)
     idx = ROOT / "index.html"
@@ -486,7 +514,9 @@ def build_service(s):
     <div class="qas">{faq_list(s['faqs'])}</div>
   </div>
 </section>
-<section class="sec-pad more-svc"><div class="wrap"><h2 class="h3">More video services</h2><div class="filters wrap-chips">{others}</div></div></section>
+{guides_band(p, [g for g in GUIDES if g["service"] == s["id"]] + [g for g in GUIDES if not g["service"]], "Guides for your " + s["name"].lower() + " video")}
+<section class="sec-pad more-svc"><div class="wrap"><h2 class="h3">More video services</h2><div class="filters wrap-chips">{others}</div>
+<h2 class="h3" style="margin-top:40px">Made in Chennai, delivered anywhere</h2><div class="filters wrap-chips">{''.join(f'<a class="chip" href="{p}{loc_url(l)}">{e(s["name"])} videos in {e(l["name"])}</a>' for l in LOCS)}</div></div></section>
 {cta_band(p, 'Ready for your ' + s['name'].lower() + ' video?')}
 </main>
 """
@@ -530,6 +560,7 @@ def build_film(f, i):
           <div><dt>Made by</dt><dd>{e(B['name'])}</dd></div>
         </dl>
         <div class="btn-row">{btn('Order a video like this', "https://wa.me/" + B['whatsapp'], '', 'target="_blank" rel="noopener"')}{btn('Watch on YouTube', yt(f), 'ghost', 'target="_blank" rel="noopener"')}</div>
+        {share(f"{URL}/{path}", f["t"])}
       </div>
     </div>
   </div>
@@ -566,6 +597,212 @@ def build_404():
     (ROOT / "404.html").write_text(out, encoding="utf-8")
 
 
+# ---------- guides, local pages, about ----------
+SHARE_IC = {
+    "WhatsApp": '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/>',
+    "Facebook": '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/>',
+    "X": '<path d="M4 4l16 16M20 4 4 20"/>',
+    "LinkedIn": '<path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v2c.6-1.2 2-2.2 4-2.2 3 0 4 2 4 5V20h-4v-5.5c0-1.4-.4-2.5-1.8-2.5S14 13 14 14.5V20h-4z"/>',
+}
+
+
+def share(url, text):
+    u, t = quote(url, safe=""), quote(text, safe="")
+    links = [("WhatsApp", f"https://wa.me/?text={t}%20{u}"), ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"),
+             ("X", f"https://twitter.com/intent/tweet?url={u}&text={t}"), ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}")]
+    a = "".join(f'<a href="{h}" target="_blank" rel="noopener" aria-label="Share on {n}"><svg viewBox="0 0 24 24" aria-hidden="true">{SHARE_IC[n]}</svg></a>' for n, h in links)
+    return f'<div class="share"><span>Share</span>{a}<button type="button" class="copy" data-url="{e(url)}">Copy link</button></div>'
+
+
+def guide_card(g, p):
+    s = SVC.get(g["service"])
+    return (f'<a class="gcard reveal" href="{p}{guide_url(g)}"><small>{e(s["short"] if s else "Planning")} · guide</small>'
+            f'<h3>{e(g["title"])}</h3><p>{e(g["answer"][:150].rsplit(" ", 1)[0])}…</p><span class="go">Read the answer<i aria-hidden="true">{ARROW}</i></span></a>')
+
+
+def guides_band(p, gs, heading):
+    if not gs: return ""
+    return f"""<section class="guides-band sec-pad" aria-label="{e(heading)}"><div class="wrap">
+  <div class="sec-head row"><div><p class="label reveal">Guides</p><h2 class="h2 reveal">{e(heading)}</h2></div><a class="yt-link reveal" href="{p}guides/">All guides ↗</a></div>
+  <div class="gcards">{''.join(guide_card(g, p) for g in gs[:3])}</div>
+</div></section>
+"""
+
+
+def article_ld(g, page_url):
+    return {"@type": "Article", "@id": f"{page_url}#article", "headline": g["title"], "description": g["metaDesc"], "url": page_url,
+            "datePublished": g["date"], "dateModified": TODAY, "inLanguage": "en-IN", "mainEntityOfPage": {"@id": f"{page_url}#webpage"},
+            "author": {"@id": f"{URL}/#business"}, "publisher": {"@id": f"{URL}/#business"},
+            "image": f"{URL}/{film_img(next((f for f in FILMS if f['s'] == g['service']), FILMS[0]))}",
+            "about": {"@id": f"{URL}/{svc_url(SVC[g['service']])}#service"} if g["service"] else {"@id": f"{URL}/#business"},
+            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer p", "h1"]}}
+
+
+def build_guide(g):
+    p = "../../"
+    path = guide_url(g); page_url = f"{URL}/{path}"
+    s = SVC.get(g["service"])
+    def sec(x):
+        h = f'<h2>{e(x["h"])}</h2>'
+        h += "".join(f"<p>{e(t)}</p>" for t in x.get("p", []))
+        if x.get("list"): h += "<ul>" + "".join(f"<li>{e(t)}</li>" for t in x["list"]) + "</ul>"
+        return h
+    films = [f for f in FILMS if s and f["s"] == s["id"]] or FILMS[:6]
+    words = len((g["answer"] + " ".join(" ".join(x.get("p", []) + x.get("list", [])) for x in g["sections"])).split())
+    toc = "".join(f'<li><a href="#s{i}">{e(x["h"])}</a></li>' for i, x in enumerate(g["sections"]))
+    body_secs = "".join(f'<section id="s{i}">{sec(x)}</section>' for i, x in enumerate(g["sections"]))
+    when = datetime.date.fromisoformat(g["date"]).strftime("%d %B %Y")
+    body = f"""<main id="main">
+<section class="page-hero">
+  {vf('GUIDE', (f'{max(2, -(-words // 200))} MIN READ',), 'DS NOTES')}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><a href="{p}guides/">Guides</a><span>/</span><span aria-current="page">{e(g['title'][:40])}…</span></nav>
+    <h1 class="h1 sm">{e(g['title'])}</h1>
+    <p class="byline">By <a href="{p}about/">{e(B['name'])}</a> · <time datetime="{g['date']}">{when}</time> · {max(2, -(-words // 200))} min read</p>
+    <div class="answer"><b>Quick answer</b><p>{e(g['answer'])}</p></div>
+  </div>
+</section>
+<article class="band-ivory sec-pad"><div class="wrap article-grid">
+  <aside class="toc"><b>In this guide</b><ol>{toc}<li><a href="#faq">Questions</a></li></ol>{share(page_url, g['title'])}</aside>
+  <div class="article">{body_secs}
+    <div class="art-cta"><p>{'Want a ' + e(s['name'].lower()) + ' video made for you?' if s else 'Want an exact quote for your video?'}</p>
+    <div class="btn-row">{btn('WhatsApp us', 'https://wa.me/' + B['whatsapp'], 'dark', 'target="_blank" rel="noopener"')}{btn('See the service', p + svc_url(s), 'ink') if s else btn('Contact the studio', p + 'index.html#contact', 'ink')}</div></div>
+  </div>
+</div></article>
+<section class="faq sec-pad" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
+  <div><p class="label">FAQ</p><h2 class="h2" id="faq-h">Quick questions</h2></div><div class="qas">{faq_list(g['faqs'])}</div>
+</div></section>
+<section class="work sec-pad work-small" aria-labelledby="ex-h"><div class="wrap">
+  <p class="label">Examples</p><h2 class="h2" id="ex-h">See finished videos</h2>{strip(films, p)}
+</div></section>
+{guides_band(p, [x for x in GUIDES if x is not g], "More guides")}
+</main>
+"""
+    graph = [org(), website(),
+             {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": g["metaTitle"], "isPartOf": {"@id": f"{URL}/#website"}, "inLanguage": "en-IN"},
+             article_ld(g, page_url),
+             crumbs_ld([("Home", f"{URL}/"), ("Guides", f"{URL}/guides/"), (g["title"], page_url)]),
+             faq_ld(g["faqs"], page_url)]
+    page(path, body, p, g["metaTitle"], g["metaDesc"], graph, image=film_img(films[0]), og_type="article",
+         extra=f'<meta property="article:published_time" content="{g["date"]}">\n<meta property="article:author" content="{e(B["name"])}">\n')
+
+
+def build_guides_index():
+    p = "../"
+    body = f"""<main id="main">
+<section class="page-hero">{vf('INDEX', (f'{len(GUIDES)} GUIDES',), 'DS NOTES')}<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><span aria-current="page">Guides</span></nav>
+  <h1 class="h1">Video guides &amp; answers</h1>
+  <p class="lead">Straight answers to what people ask before ordering a birthday, wedding, product, lyric or tribute video — written by the editors at {e(B['name'])}.</p>
+</div></section>
+<section class="guides-band sec-pad"><div class="wrap"><div class="gcards">{''.join(guide_card(g, p) for g in GUIDES)}</div></div></section>
+{cta_band(p, 'Have a question we did not answer?')}
+</main>
+"""
+    page_url = f"{URL}/guides/"
+    graph = [org(), website(),
+             {"@type": "CollectionPage", "@id": f"{page_url}#webpage", "url": page_url, "name": "Video guides", "isPartOf": {"@id": f"{URL}/#website"},
+              "hasPart": [{"@id": f"{URL}/{guide_url(g)}#article"} for g in GUIDES]},
+             {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{guide_url(g)}", "name": g["title"]} for i, g in enumerate(GUIDES)]},
+             crumbs_ld([("Home", f"{URL}/"), ("Guides", page_url)])]
+    page("guides/", body, p, f"Video Guides: Birthday, Wedding & Product Videos | {B['name']}"[:62],
+         "Answers and checklists for wedding invitation videos, kids birthday themes, Amazon product videos, tribute videos, lyric videos and video costs.", graph)
+
+
+def build_location(l):
+    p = "../"
+    path = loc_url(l); page_url = f"{URL}/{path}"
+    pop = [SVC[i] for i in l["popular"]]
+    films = [f for f in FILMS if f["s"] in l["popular"]][:8]
+    cards = "".join(f"""<a class="srow reveal" href="{p}{svc_url(s)}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span>
+      <span class="thumb" aria-hidden="true"><img src="{p}{film_img(next(f for f in FILMS if f['s'] == s['id']))}" alt="" loading="lazy"></span>
+      <h3>{e(s['name'])} videos in {e(l['name'])}</h3><p>{e(s['desc'])}</p><span class="go">View<i aria-hidden="true">{ARROW}</i></span></a>""" for s in pop)
+    others = "".join(f'<a class="chip" href="{p}{loc_url(o)}">{e(o["name"])}</a>' for o in LOCS if o is not l)
+    body = f"""<main id="main">
+<section class="page-hero">{vf('LOCATION', ('13.0°N', '80.1°E'), e(l['name']).upper())}<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><a href="{p}about/">Studio</a><span>/</span><span aria-current="page">{e(l['name'])}</span></nav>
+  <h1 class="h1 sm">{e(l['title'])}</h1>
+  <p class="lead">{e(l['lead'])}</p>
+  <div class="btn-row">{btn('WhatsApp the studio', 'https://wa.me/' + B['whatsapp'] + '?text=' + quote('Hi DS Creative Studio, I am in ' + l['name'] + ' and would like a video.'), '', 'target="_blank" rel="noopener"')}{btn('Get directions', B['mapUrl'], 'ghost', 'target="_blank" rel="noopener"')}</div>
+</div></section>
+<section class="band-ivory sec-pad"><div class="wrap prose-grid">
+  <div class="prose">{''.join(f'<p class="reveal">{e(x)}</p>' for x in l['intro'])}</div>
+  <div><h2 class="h3">Studio details</h2>
+    <dl class="nap-card">
+      <div><dt>Studio</dt><dd>{e(B['name'])}</dd></div>
+      <div><dt>Address</dt><dd><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a></dd></div>
+      <div><dt>Phone / WhatsApp</dt><dd><a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{B['email']}">{e(B['email'])}</a></dd></div>
+      <div><dt>Areas we serve</dt><dd>{e(', '.join(l['areas']))}</dd></div>
+      <div><dt>Languages</dt><dd>{e(', '.join(B['languages']))}</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="services sec-pad" aria-labelledby="ls-h"><div class="wrap">
+  <div class="sec-head"><p class="label">Popular in {e(l['name'])}</p><h2 class="h2" id="ls-h">Videos we make for {e(l['name'])}</h2></div>
+  <div class="srows">{cards}</div>
+</div></section>
+<section class="work sec-pad work-small" aria-labelledby="lw-h"><div class="wrap"><p class="label">Recent work</p><h2 class="h2" id="lw-h">Films from the studio</h2>{strip(films, p)}</div></section>
+<section class="faq sec-pad" aria-labelledby="faq-h"><div class="wrap faq-grid">
+  <div><p class="label">FAQ</p><h2 class="h2" id="faq-h">{e(l['name'])} questions</h2></div><div class="qas">{faq_list(l['faqs'])}</div>
+</div></section>
+<section class="sec-pad more-svc"><div class="wrap"><h2 class="h3">Also serving</h2><div class="filters wrap-chips">{others}</div></div></section>
+{cta_band(p, 'Planning a video in ' + l['name'] + '?')}
+</main>
+"""
+    place = {"@type": "City", "name": "Chennai"} if l["slug"] == "chennai" else {"@type": "Place", "name": f"{l['name']}, Chennai, Tamil Nadu"}
+    graph = [org(), website(),
+             {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": l["metaTitle"], "isPartOf": {"@id": f"{URL}/#website"},
+              "about": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY},
+             {"@type": "Service", "@id": f"{page_url}#service", "name": l["title"], "serviceType": "Video editing and production",
+              "provider": {"@id": f"{URL}/#business"}, "areaServed": [place] + [{"@type": "Place", "name": a} for a in l["areas"]], "url": page_url,
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": f"Videos in {l['name']}", "itemListElement": [
+                  {"@type": "Offer", "itemOffered": {"@id": f"{URL}/{svc_url(s)}#service"}} for s in pop]}},
+             crumbs_ld([("Home", f"{URL}/"), ("Studio", f"{URL}/about/"), (l["name"], page_url)]),
+             faq_ld(l["faqs"], page_url)]
+    page(path, body, p, l["metaTitle"], l["metaDesc"], graph, image=film_img(films[0]))
+
+
+def build_about():
+    p = "../"
+    page_url = f"{URL}/about/"
+    rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "Video editing and production studio"),
+            ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Serves", ", ".join(B["areaServed"])),
+            ("Services", ", ".join(s["title"] for s in SERVICES)), ("Languages", ", ".join(B["languages"])),
+            ("Formats", "Vertical 9:16 (WhatsApp, Reels, Shorts), widescreen 16:9, square and 4:5"),
+            ("Phone / WhatsApp", B["phoneDisplay"]), ("Email", B["email"]), ("YouTube", B["sameAs"][0]),
+            ("Brand values", "Creative · Modern · Bold · Purposeful")]
+    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in rows)
+    body = f"""<main id="main">
+<section class="page-hero">{vf('ABOUT', ('EST. CHENNAI',), 'DS-CAM A')}<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
+  <h1 class="h1">About {e(B['name'])}</h1>
+  <div class="answer"><b>In one line</b><p>{e(B['description'])}</p></div>
+</div></section>
+<section class="band-ivory sec-pad"><div class="wrap prose-grid">
+  <div class="prose">
+    <p class="reveal">{e(B['name'])} is a video editing and production studio in Chromepet, Chennai. The studio's tagline — "{e(B['tagline'])}" — sums up how every project is approached: each film starts from the story it needs to tell, whether that's a product ad for an Amazon seller or a tribute for a family's loved one.</p>
+    <p class="reveal">The studio combines cinematic editing, motion design, colour grading and AI-generated visuals. It works in Tamil, English and Hindi, and delivers every video in the formats people actually use: WhatsApp, Instagram Reels, YouTube Shorts, YouTube and big screens at events.</p>
+    <p class="reveal">Clients order directly on WhatsApp or email. They share the occasion, the date and their photos or clips; the studio replies with an idea, a timeline and a price, then shares drafts until the video is right.</p>
+  </div>
+  <div><h2 class="h3">Fact sheet</h2><dl class="nap-card">{facts}</dl></div>
+</div></section>
+<section class="services sec-pad"><div class="wrap"><div class="sec-head"><p class="label">Where we work</p><h2 class="h2">Local studio, worldwide delivery</h2></div>
+  <div class="filters wrap-chips">{''.join(f'<a class="chip" href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}</div>
+  <div class="filters wrap-chips" style="margin-top:14px">{''.join(f'<a class="chip" href="{p}{svc_url(s)}">{e(s["name"])}</a>' for s in SERVICES)}</div>
+</div></section>
+{guides_band(p, GUIDES[:3], "Read our guides")}
+{cta_band(p, "Let's make your moment move.")}
+</main>
+"""
+    graph = [org(), website(),
+             {"@type": "AboutPage", "@id": f"{page_url}#webpage", "url": page_url, "name": f"About {B['name']}", "isPartOf": {"@id": f"{URL}/#website"},
+              "about": {"@id": f"{URL}/#business"}, "mainEntity": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY},
+             crumbs_ld([("Home", f"{URL}/"), ("About", page_url)])]
+    page("about/", body, p, f"About {B['name']} — Video Studio in Chennai",
+         f"{B['name']} is a video editing and production studio in Chromepet, Chennai: facts, services, languages, location and contact details.", graph)
+
+
 # ---------- crawl files ----------
 def build_sitemap():
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -584,13 +821,20 @@ def build_sitemap():
                  f"<video:description>{e(f['d'])}</video:description><video:player_loc>https://www.youtube.com/embed/{f['id']}</video:player_loc>"
                  f"{dur}<video:publication_date>{pub}</video:publication_date><video:family_friendly>yes</video:family_friendly>"
                  f"<video:uploader info=\"{URL}/\">{e(B['name'])}</video:uploader></video:video></url>")
+    first = lambda sid: film_img(next((f for f in FILMS if f["s"] == sid), FILMS[0]))
+    x.append(f"<url><loc>{URL}/about/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>{img('assets/og-image.jpg', B['name'])}</url>")
+    x.append(f"<url><loc>{URL}/guides/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
+    for g in GUIDES:
+        x.append(f"<url><loc>{URL}/{guide_url(g)}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>{img(first(g['service']), g['title'])}</url>")
+    for l in LOCS:
+        x.append(f"<url><loc>{URL}/{loc_url(l)}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>")
     x.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(x) + "\n", encoding="utf-8")
 
 
 def build_robots():
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot"]
-    txt = "User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /data/\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {URL}/sitemap.xml\n"
+    txt = "User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /data/\nDisallow: /seo/\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {URL}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(txt, encoding="utf-8")
 
 
@@ -602,16 +846,35 @@ def build_llms():
          f"- Languages: {', '.join(B['languages'])}",
          f"- Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen",
          f"- Serves: {', '.join(B['areaServed'])}",
+         f"- Address: {addr_line()}, India (map: {B['mapUrl']})",
          f"- Phone / WhatsApp: {B['phoneDisplay']}",
          f"- Email: {B['email']}",
          f"- YouTube: {B['sameAs'][0]}",
          f"- How to order: message the occasion, date and photos on WhatsApp or email; the studio replies with an idea, timeline and quote.",
          "", "## Services"]
     L += [f"- [{s['title']}]({URL}/{svc_url(s)}): {s['desc']}" for s in SERVICES]
+    L += ["", "## Guides (answer-first)"] + [f"- [{g['title']}]({URL}/{guide_url(g)}): {g['answer']}" for g in GUIDES]
+    L += ["", "## Local pages"] + [f"- [{l['title']}]({URL}/{loc_url(l)}): {l['lead']}" for l in LOCS]
+    L += ["", f"- [About and fact sheet]({URL}/about/)", f"- [Full text for AI assistants]({URL}/llms-full.txt)"]
     L += ["", "## Portfolio"]
     L += [f"- [{f['t']}]({URL}/{film_url(f)}): {f['d']}" for f in FILMS]
     L += ["", "## FAQ"] + [f"- **{q['q']}** {q['a']}" for q in D["faqs"]]
     (ROOT / "llms.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    # llms-full.txt: every service, guide and local page as plain text
+    F = L[:L.index("## Services")]
+    for s in SERVICES:
+        F += ["", f"## {s['title']}", f"URL: {URL}/{svc_url(s)}", *s["intro"], "Includes: " + "; ".join(s["includes"])] + [f"Q: {q['q']}\nA: {q['a']}" for q in s["faqs"]]
+    for g in GUIDES:
+        F += ["", f"## {g['title']}", f"URL: {URL}/{guide_url(g)}", f"Answer: {g['answer']}"]
+        for sec in g["sections"]:
+            F += [f"### {sec['h']}", *sec.get("p", []), *[f"- {t}" for t in sec.get("list", [])]]
+        F += [f"Q: {q['q']}\nA: {q['a']}" for q in g["faqs"]]
+    for l in LOCS:
+        F += ["", f"## {l['title']}", f"URL: {URL}/{loc_url(l)}", l["lead"], *l["intro"], "Areas: " + ", ".join(l["areas"])] + [f"Q: {q['q']}\nA: {q['a']}" for q in l["faqs"]]
+    F += ["", "## General FAQ"] + [f"Q: {q['q']}\nA: {q['a']}" for q in D["faqs"]]
+    (ROOT / "llms-full.txt").write_text("\n".join(F) + "\n", encoding="utf-8")
+    # IndexNow key file (Bing, Yandex, Seznam, Naver)
+    if B.get("indexnowKey"): (ROOT / f"{B['indexnowKey']}.txt").write_text(B["indexnowKey"], encoding="utf-8")
 
 
 def build_manifest():
@@ -625,5 +888,8 @@ if __name__ == "__main__":
     build_assets(); build_home()
     for s in SERVICES: build_service(s)
     for i, f in enumerate(FILMS): build_film(f, i)
+    for g in GUIDES: build_guide(g)
+    build_guides_index(); build_about()
+    for l in LOCS: build_location(l)
     build_404(); build_sitemap(); build_robots(); build_llms(); build_manifest()
-    print(f"Built home, {len(SERVICES)} service pages, {len(FILMS)} film pages, sitemap, robots, llms.txt for {URL}")
+    print(f"Built home, {len(SERVICES)} services, {len(FILMS)} films, {len(GUIDES)} guides, {len(LOCS)} local pages, about, sitemap, robots, llms(-full).txt for {URL}")

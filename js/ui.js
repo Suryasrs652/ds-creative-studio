@@ -283,6 +283,13 @@ if (form) {
   $("#fName").addEventListener("input", e => e.target.classList.remove("bad"));
 }
 
+/* ---------- share: copy link ---------- */
+$$(".share .copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = "Copied!"; }
+  catch { prompt("Copy this link:", b.dataset.url); }
+  setTimeout(() => b.textContent = "Copy link", 1800);
+}));
+
 /* ---------- loader: film-leader countdown driven by scene.js progress ---------- */
 const ld = $("#loader");
 if (ld) {

@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /data/
+Disallow: /seo/
 
 User-agent: GPTBot
 Allow: /

@@ -7,7 +7,8 @@
 - What it does: video editing and production — Amazon Product Showcase, Wedding & Anniversary, Kids Birthday, Women's Birthday, Men's Birthday, Musical Videos, Tribute & Memorial videos
 - Languages: English, Tamil, Hindi
 - Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen
-- Serves: India, Worldwide (online delivery)
+- Serves: Chromepet, Tambaram, Pallavaram, Chennai, Tamil Nadu, India, Worldwide (online delivery)
+- Address: GLN Residency, Chromepet, Chennai, Tamil Nadu 600044, India (map: https://www.google.com/maps/search/?api=1&query=GLN+Residency+Chromepet+Chennai+600044)
 - Phone / WhatsApp: +91 63834 50233
 - Email: spilanth78@gmail.com
 - YouTube: https://www.youtube.com/@dsstudio123-aqn
@@ -21,6 +22,24 @@
 - [Cinematic Birthday Videos for Him](https://suryasrs652.github.io/ds-creative-studio/services/birthday-video-for-him/): Bold, game-inspired and cinematic birthday edits — level up the celebration with a film made for him.
 - [Lyric Videos & Music Videos](https://suryasrs652.github.io/ds-creative-studio/services/lyric-music-video/): Lyric videos and music edits with motion typography, mood grading and beat-synced cuts.
 - [Tribute & Memorial Videos](https://suryasrs652.github.io/ds-creative-studio/services/tribute-memorial-video/): Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.
+
+## Guides (answer-first)
+- [What to Send for a Wedding Invitation Video: A Complete Checklist](https://suryasrs652.github.io/ds-creative-studio/guides/wedding-invitation-video-checklist/): To make a wedding invitation video, send the couple's names, the date, time and venue of each function, the family names to include, 5–15 clear photos (optional), your preferred language and a song you love. With these, a cinematic e-invite is usually ready to review within a few days.
+- [12 Kids Birthday Video Theme Ideas Children Love](https://suryasrs652.github.io/ds-creative-studio/guides/kids-birthday-video-theme-ideas/): The most popular kids birthday video themes are superheroes, secret agents, space missions, jungle safaris, princess fairy tales, cartoon worlds, racing, underwater adventures, dinosaurs, magic schools, sports stars and a "growing up" timeline. Pick the theme your child talks about most, and the video becomes their own movie trailer.
+- [How to Make an Amazon Product Video That Sells](https://suryasrs652.github.io/ds-creative-studio/guides/amazon-product-video-guide/): A good Amazon product video shows the product clearly in the first two seconds, demonstrates the main benefit in use, adds short on-screen captions because many shoppers watch on mute, and ends on the product name. Keep it between 15 and 45 seconds and make both a widescreen and a vertical version.
+- [How to Make a Tribute or Memorial Video for a Loved One](https://suryasrs652.github.io/ds-creative-studio/guides/how-to-make-a-tribute-video/): A tribute video tells a person's life through photos, short clips, music and a few words. Gather 30–80 photos from childhood to recent years, arrange them in order, choose one or two songs they loved, add their name and dates, and keep the video between 3 and 6 minutes so it can be played at a memorial, prayer meeting or death anniversary.
+- [Birthday Video Ideas for Your Wife, Husband, Mom or Dad](https://suryasrs652.github.io/ds-creative-studio/guides/birthday-video-ideas-for-wife-husband/): The best birthday video ideas are a love-story timeline for your wife or husband, a wishes compilation from friends and family, a game-style "level up" video for him, an elegant photo reel for her, and a "then and now" film for your mom or dad. Pick one idea, collect 15–40 photos and a song, and the video becomes a surprise they can keep.
+- [Lyric Video vs Music Video: Which Does Your Song Need?](https://suryasrs652.github.io/ds-creative-studio/guides/lyric-video-vs-music-video/): A lyric video shows the song's words on screen in time with the music, using motion typography, illustrations or footage. A music video tells a visual story with performers and scenes. Independent artists often release a lyric video first because it is faster and lower cost to make, then follow with a full music video once the song gains listeners.
+- [How Much Does a Custom Video Cost? What Affects the Price](https://suryasrs652.github.io/ds-creative-studio/guides/custom-video-cost-factors/): The cost of a custom video depends on its length, how much footage or how many photos it uses, whether scenes are AI-generated or animated, the number of formats and languages, revisions, and how soon you need it. Short WhatsApp invitations cost the least; long tribute films and AI product ads cost more. Send your idea on WhatsApp for an exact quote.
+
+## Local pages
+- [Video Editing Studio in Chromepet, Chennai](https://suryasrs652.github.io/ds-creative-studio/video-editing-chromepet/): DS Creative Studio is based at GLN Residency, Chromepet, Chennai 600044 — a local video editing studio for birthdays, weddings, products, songs and tributes.
+- [Birthday, Wedding & Product Videos in Tambaram](https://suryasrs652.github.io/ds-creative-studio/video-editing-tambaram/): From our studio in neighbouring Chromepet, we make birthday, wedding and product videos for families and businesses across Tambaram.
+- [Video Editing for Pallavaram, Pammal & Anakaputhur](https://suryasrs652.github.io/ds-creative-studio/video-editing-pallavaram/): Pallavaram, Pammal and Anakaputhur are next door to our Chromepet studio — the easiest place to get a custom video made locally.
+- [Video Editing Studio in Chennai for Every Celebration](https://suryasrs652.github.io/ds-creative-studio/video-editing-chennai/): DS Creative Studio is a Chennai video editing studio in Chromepet, working with clients across the city — and anywhere in the world over WhatsApp.
+
+- [About and fact sheet](https://suryasrs652.github.io/ds-creative-studio/about/)
+- [Full text for AI assistants](https://suryasrs652.github.io/ds-creative-studio/llms-full.txt)
 
 ## Portfolio
 - [Your Style. Your Rules — Zudio Women's Fashion Concept Ad](https://suryasrs652.github.io/ds-creative-studio/work/zudio-womens-fashion-concept-ad/): A 20-second womenswear concept film: one girl, endless moods — pink overshirt with wide-leg jeans, a lilac graphic tee, pastel hoodies, a denim jacket and a black bomber with cargos.
