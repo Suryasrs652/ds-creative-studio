@@ -732,7 +732,7 @@ def build_location(l):
       <div><dt>Studio</dt><dd>{e(B['name'])}</dd></div>
       <div><dt>Address</dt><dd><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a></dd></div>
       <div><dt>Phone / WhatsApp</dt><dd><a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{B['email']}">{e(B['email'])}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{B['email']}">{e(B['email'])}</a></dd></div>{f'<div><dt>Hours</dt><dd>{e(B["hoursText"])}</dd></div>' if B.get("hoursText") else ''}
       <div><dt>Areas we serve</dt><dd>{e(', '.join(l['areas']))}</dd></div>
       <div><dt>Languages</dt><dd>{e(', '.join(B['languages']))}</dd></div>
     </dl>
@@ -767,7 +767,7 @@ def build_about():
     p = "../"
     page_url = f"{URL}/about/"
     rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "Video editing and production studio"),
-            ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Serves", ", ".join(B["areaServed"])),
+            ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Hours", B.get("hoursText", "")), ("Serves", ", ".join(B["areaServed"])),
             ("Services", ", ".join(s["title"] for s in SERVICES)), ("Languages", ", ".join(B["languages"])),
             ("Formats", "Vertical 9:16 (WhatsApp, Reels, Shorts), widescreen 16:9, square and 4:5"),
             ("Phone / WhatsApp", B["phoneDisplay"]), ("Email", B["email"]), ("YouTube", B["sameAs"][0]),
@@ -849,6 +849,7 @@ def build_llms():
          f"- Address: {addr_line()}, India (map: {B['mapUrl']})",
          f"- Phone / WhatsApp: {B['phoneDisplay']}",
          f"- Email: {B['email']}",
+         f"- Hours: {B.get('hoursText', '')}",
          f"- YouTube: {B['sameAs'][0]}",
          f"- How to order: message the occasion, date and photos on WhatsApp or email; the studio replies with an idea, timeline and quote.",
          "", "## Services"]
