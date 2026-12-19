@@ -1,10 +1,10 @@
 # DS Creative Studio
 
-> DS Creative Studio is a video editing and production studio that creates cinematic product showcase videos for Amazon sellers and brands, birthday videos for kids, women and men, wedding invitation and anniversary videos, Tamil lyric and music videos, and heartfelt tribute and memorial videos. Videos are delivered online in vertical (Shorts and Reels) and widescreen formats.
+> DS Creative Studio is an AI video production studio in Chromepet, Chennai. It combines generative AI scenes and characters with human direction, cinematic editing, motion design and colour grading to create product ads and concept films for brands and Amazon sellers, birthday videos for kids, women and men, wedding invitation and anniversary videos, Tamil lyric and music videos, and heartfelt tribute and memorial videos. Videos are delivered online in vertical (Shorts and Reels) and widescreen formats.
 
 ## Key facts
-- Name: DS Creative Studio (also known as DS Studio, DS_CREATIVE_STUDIO)
-- What it does: video editing and production — Amazon Product Showcase, Wedding & Anniversary, Kids Birthday, Women's Birthday, Men's Birthday, Musical Videos, Tribute & Memorial videos
+- Name: DS Creative Studio (also known as DS Studio, DS_CREATIVE_STUDIO, DS Creative Studio AI)
+- What it does: AI video production and video editing — Amazon Product Showcase, Wedding & Anniversary, Kids Birthday, Women's Birthday, Men's Birthday, Musical Videos, Tribute & Memorial videos
 - Languages: English, Tamil, Hindi
 - Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen
 - Serves: Chromepet, Tambaram, Pallavaram, Chennai, Tamil Nadu, India, Worldwide (online delivery)
@@ -250,7 +250,7 @@ A: Yes. Send your idea on WhatsApp or email and you'll get a free quote and time
 Q: Does an urgent video cost more?
 A: It can, because the schedule has to be rearranged. Tell us your date on the first day so we can plan.
 
-## Video Editing Studio in Chromepet, Chennai
+## AI Video Production & Editing Studio in Chromepet, Chennai
 URL: https://suryasrs652.github.io/ds-creative-studio/video-editing-chromepet/
 DS Creative Studio is based at GLN Residency, Chromepet, Chennai 600044 — a local video editing studio for birthdays, weddings, products, songs and tributes.
 Families in Chromepet, Nemilichery, Hasthinapuram, Radha Nagar and New Colony don't have to look far for a video studio. They come to us for wedding invitation videos, birthday surprises and tribute videos, and small businesses come for product ads and Reels.
@@ -289,7 +289,7 @@ A: Yes. Send product photos or clips and we make short product ads and Reels for
 Q: What languages can the video text be in?
 A: Tamil, English or Hindi, or a mix of them.
 
-## Video Editing Studio in Chennai for Every Celebration
+## AI Video Production Studio in Chennai for Brands & Celebrations
 URL: https://suryasrs652.github.io/ds-creative-studio/video-editing-chennai/
 DS Creative Studio is a Chennai video editing studio in Chromepet, working with clients across the city — and anywhere in the world over WhatsApp.
 Whether you're in Velachery, Adyar, T. Nagar, Anna Nagar, Porur or along OMR, ordering a video is the same: message the occasion, date and photos, see the first draft on your phone, ask for changes, and receive the final files for WhatsApp, Instagram, YouTube or a screen at your event.
@@ -304,7 +304,13 @@ A: WhatsApp or call +91 63834 50233, or email spilanth78@gmail.com, with the occ
 
 ## General FAQ
 Q: What does DS Creative Studio do?
-A: DS Creative Studio is a video editing and production studio. We make Amazon product showcase videos and product ads, kids, women's and men's birthday videos, wedding invitation and anniversary videos, Tamil lyric and music videos, and tribute and memorial videos.
+A: DS Creative Studio is an AI video production studio in Chennai. We combine generative AI visuals with human direction and cinematic editing to make Amazon product showcase videos and product ads, kids, women's and men's birthday videos, wedding invitation and anniversary videos, Tamil lyric and music videos, and tribute and memorial videos.
+Q: What is an AI video production studio?
+A: It's a studio that uses generative AI to create scenes, settings, characters and product shots that would otherwise need a film crew, location or set — then directs, edits, scores and colour grades them like any cinematic film. At DS Creative Studio every video is planned and finished by people; AI is the camera crew, not the director.
+Q: Is AI video cheaper or faster than a traditional shoot?
+A: Usually both. A product ad or a themed birthday film doesn't need a location, crew or props, so there are fewer costs and fewer days involved. Real footage still has its place, and we happily mix your own clips and photos with AI-generated scenes.
+Q: How do you use AI responsibly?
+A: We only animate or recreate people from photos and clips you have the right to share, we never imitate a real celebrity or brand without permission, and we tell you which parts of a video are AI-generated. Brand names in our concept ads are for portfolio demonstration only.
 Q: How do I order a video from DS Creative Studio?
 A: Call or WhatsApp +91 63834 50233, or email spilanth78@gmail.com, with the occasion, the date you need it by, and any photos, clips or songs. We reply with an idea, a timeline and a price.
 Q: How much does a custom video cost?

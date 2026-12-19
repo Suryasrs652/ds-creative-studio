@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "13"  # asset cache-buster
+V = "14"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -123,7 +123,7 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">{ga_tag()}
 <title>{e(title)}</title>
-<meta name="claude:search" content="Website for DS Creative Studio, a video studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors land on a minimal typographic hero, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
+<meta name="claude:search" content="Website for DS Creative Studio, an AI video production studio making product showcase films, birthday, wedding, musical and tribute videos. Visitors land on a minimal typographic hero, browse service pages and a filterable portfolio, read FAQs and send an enquiry. Black, ivory and vermilion brand look, like a cinematic agency portfolio.">
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{canon}">
@@ -403,13 +403,13 @@ def build_home():
 <section class="hero hero-min{' has-bg' if hv else ''}" id="top">
   {hero_bg}
   <div class="hero-in">
-    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> video editing &amp; production, Chennai</p>
+    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> AI video production studio, Chennai</p>
     <h1 class="hero-title">
       <span class="sr">DS Creative Studio — </span>
       <span class="line"><span>Design with</span></span>
       <span class="line"><span>purpose<i class="dot">.</i></span></span>
     </h1>
-    <p class="hero-sub reveal">Cinematic product ads, birthday, wedding, lyric and tribute videos — made for bold brands and every moment worth remembering.</p>
+    <p class="hero-sub reveal">AI-powered product ads, birthday, wedding, lyric and tribute films — directed, edited and graded by people, for bold brands and every moment worth remembering.</p>
     <div class="hero-cta reveal">{btn('Book a video', '#contact')}<a class="hero-link" href="#work">See the work <i aria-hidden="true">{ARROW}</i></a></div>
   </div>
   <div class="hero-meta" aria-hidden="true">
@@ -427,13 +427,28 @@ def build_home():
     <p class="label reveal">The studio</p>
     <h2 class="statement" id="studio-h">A creative studio for <strong>bold brands</strong>, meaningful stories and moments you'll want to <strong>replay forever</strong>.</h2>
     <div class="studio-row">
-      <p class="reveal"><strong>{e(B['name'])}</strong> is a video editing and production studio. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film is scripted, cut and colour graded with the same care. We blend cinematic editing, motion design and AI-generated visuals, and work in English, Tamil and Hindi. The studio is based in <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a> and delivers online across India and worldwide.</p>
+      <p class="reveal"><strong>{e(B['name'])}</strong> is an AI video production studio. We use generative AI to build the scenes, sets, characters and product shots a film needs — no crew, location or studio shoot — then script, cut, score and colour grade every frame by hand. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film gets the same care, in English, Tamil and Hindi. The studio is based in <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a> and delivers online across India and worldwide.</p>
       <div class="tcs reveal">
         <div class="tc"><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Featured films</span></div>
         <div class="tc"><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Video services</span></div>
         <div class="tc"><b>9:16</b><span>Shorts &amp; 16:9 full-length</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ai-way" id="ai" aria-labelledby="ai-h">
+  <div class="wrap">
+    <div class="ai-head">
+      <p class="label reveal">How we use AI</p>
+      <h2 class="h2 reveal" id="ai-h">AI builds the world. <span class="acc">People make the film.</span></h2>
+    </div>
+    <ol class="ai-grid">
+      <li class="ai-card reveal"><span class="ai-n">01</span><h3>Scenes without a shoot</h3><p>Studios, streets, palaces, outer space — generative AI creates the set, the light and the product shots, so there's no crew, location or props to pay for.</p></li>
+      <li class="ai-card reveal"><span class="ai-n">02</span><h3>A film from a few photos</h3><p>Send a handful of pictures and we turn them into a superhero, a spy, a bride walking through a garden — your people, in a story made for them.</p></li>
+      <li class="ai-card reveal"><span class="ai-n">03</span><h3>Directed, cut &amp; graded by hand</h3><p>Every video is scripted, storyboarded, edited to the beat and colour graded by people. AI is the camera crew — never the director.</p></li>
+      <li class="ai-card reveal"><span class="ai-n">04</span><h3>Used responsibly</h3><p>We only animate photos you have the right to share, never imitate real celebrities, and tell you which parts of a video are AI-generated.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -511,8 +526,8 @@ def build_home():
               "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".statement", ".studio-row p"]}},
              {"@type": "ItemList", "name": "Portfolio films", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{film_url(f)}", "name": f["t"]} for i, f in enumerate(FILMS)]},
              faq_ld(D["faqs"], f"{URL}/")]
-    page("", body, p, "Video Editing Studio in Chennai | DS Creative Studio",
-         "Chennai video editing studio in Chromepet for birthday videos, wedding invitations, Amazon product ads, Tamil lyric and tribute videos. Call +91 63834 50233.",
+    page("", body, p, "AI Video Production Studio in Chennai | DS Creative Studio",
+         "AI video production studio in Chennai: AI product ads for brands and Amazon sellers, plus cinematic birthday, wedding, lyric and tribute films. +91 63834 50233",
          graph, home=True)
     # keep the hot-restore snippet for the form (Claude artifact viewer)
     idx = ROOT / "index.html"
@@ -796,7 +811,7 @@ def build_location(l):
     graph = [org(), website(),
              {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": l["metaTitle"], "isPartOf": {"@id": f"{URL}/#website"},
               "about": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY},
-             {"@type": "Service", "@id": f"{page_url}#service", "name": l["title"], "serviceType": "Video editing and production",
+             {"@type": "Service", "@id": f"{page_url}#service", "name": l["title"], "serviceType": "AI video production and video editing",
               "provider": {"@id": f"{URL}/#business"}, "areaServed": [place] + [{"@type": "Place", "name": a} for a in l["areas"]], "url": page_url,
               "hasOfferCatalog": {"@type": "OfferCatalog", "name": f"Videos in {l['name']}", "itemListElement": [
                   {"@type": "Offer", "itemOffered": {"@id": f"{URL}/{svc_url(s)}#service"}} for s in pop]}},
@@ -808,7 +823,7 @@ def build_location(l):
 def build_about():
     p = "../"
     page_url = f"{URL}/about/"
-    rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "Video editing and production studio"),
+    rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "AI video production studio (video production & editing)"),
             ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Hours", B.get("hoursText", "")), ("Serves", ", ".join(B["areaServed"])),
             ("Services", ", ".join(s["title"] for s in SERVICES)), ("Languages", ", ".join(B["languages"])),
             ("Formats", "Vertical 9:16 (WhatsApp, Reels, Shorts), widescreen 16:9, square and 4:5"),
@@ -823,8 +838,8 @@ def build_about():
 </div></section>
 <section class="band-ivory sec-pad"><div class="wrap prose-grid">
   <div class="prose">
-    <p class="reveal">{e(B['name'])} is a video editing and production studio in Chromepet, Chennai. The studio's tagline — "{e(B['tagline'])}" — sums up how every project is approached: each film starts from the story it needs to tell, whether that's a product ad for an Amazon seller or a tribute for a family's loved one.</p>
-    <p class="reveal">The studio combines cinematic editing, motion design, colour grading and AI-generated visuals. It works in Tamil, English and Hindi, and delivers every video in the formats people actually use: WhatsApp, Instagram Reels, YouTube Shorts, YouTube and big screens at events.</p>
+    <p class="reveal">{e(B['name'])} is an AI video production studio in Chromepet, Chennai. The studio's tagline — "{e(B['tagline'])}" — sums up how every project is approached: each film starts from the story it needs to tell, whether that's a product ad for an Amazon seller or a tribute for a family's loved one.</p>
+    <p class="reveal">The studio combines generative AI visuals with human direction, cinematic editing, motion design and colour grading — AI creates the scenes, people make the film. It works in Tamil, English and Hindi, and delivers every video in the formats people actually use: WhatsApp, Instagram Reels, YouTube Shorts, YouTube and big screens at events.</p>
     <p class="reveal">Clients order directly on WhatsApp or email. They share the occasion, the date and their photos or clips; the studio replies with an idea, a timeline and a price, then shares drafts until the video is right.</p>
   </div>
   <div><h2 class="h3">Fact sheet</h2><dl class="nap-card">{facts}</dl></div>
@@ -842,7 +857,7 @@ def build_about():
               "about": {"@id": f"{URL}/#business"}, "mainEntity": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY},
              crumbs_ld([("Home", f"{URL}/"), ("About", page_url)])]
     page("about/", body, p, f"About {B['name']} — Video Studio in Chennai",
-         f"{B['name']} is a video editing and production studio in Chromepet, Chennai: facts, services, languages, location and contact details.", graph)
+         f"{B['name']} is an AI video production studio in Chromepet, Chennai: facts, services, languages, location and contact details.", graph)
 
 
 # ---------- crawl files ----------
@@ -884,7 +899,7 @@ def build_llms():
     L = [f"# {B['name']}", "", f"> {B['description']}", "",
          "## Key facts",
          f"- Name: {B['name']} (also known as {', '.join(B['alternateName'])})",
-         f"- What it does: video editing and production — {', '.join(s['name'] for s in SERVICES)} videos",
+         f"- What it does: AI video production and video editing — {', '.join(s['name'] for s in SERVICES)} videos",
          f"- Languages: {', '.join(B['languages'])}",
          f"- Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen",
          f"- Serves: {', '.join(B['areaServed'])}",
