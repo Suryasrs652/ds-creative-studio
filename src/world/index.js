@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import LOGO from "./logo.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = window.DS_ROOT || "", html = document.documentElement;
@@ -14,7 +16,7 @@ const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const TRIBUTE_STILL = "papa-hamesha-tere-saath-hain-tribute";
 const MODELS = {
   camera: { parts: [{ f: "vintage_video_camera" }], yaw: .55 },
-  projector: { parts: [{ f: "filmstrip_projector_8mm", drop: /cable|connector|schuko/ }], yaw: -.6, spin: /spool_(takeup|feed)$/ },
+  logo: { parts: [{ make: solidLogo }], yaw: -.42 },
   product: { parts: [{ f: "Camera_01", drop: /strap/ }], yaw: .5 },
   wedding: { parts: [{ f: "Chandelier_03" }], yaw: 0, hang: true, tall: 1.15 },
   kids: { parts: [{ f: "rubber_duck_toy" }], yaw: .6 },
@@ -23,6 +25,20 @@ const MODELS = {
   musical: { parts: [{ f: "boombox" }], yaw: .45 },
   tribute: { parts: [{ f: "standing_picture_frame_01", h: 1, art: true, yaw: -Math.PI / 2 + .16, x: -.3 }, { f: "brass_diya_lantern", h: .62, drop: /chain|connection/, x: .5, z: .28 }], yaw: 0 }
 };
+
+/* the studio's own mark as a solid object: a thick gloss-black D with the S inlaid in ivory */
+function solidLogo() {
+  const g = new THREE.Group();
+  const slab = (loops, depth, bevel, mat) => loops.forEach(l => {
+    const pts = []; for (let i = 0; i < l.length; i += 2) pts.push(new THREE.Vector2(l[i], l[i + 1]));
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: depth - bevel * 2, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel * .5, bevelSegments: 4, curveSegments: 1 });
+    geo.translate(0, 0, bevel - depth / 2);
+    const m = new THREE.Mesh(toCreasedNormals(geo, .3), mat); m.castShadow = m.receiveShadow = true; g.add(m);
+  });
+  slab(LOGO.D, .24, .006, new THREE.MeshPhysicalMaterial({ color: 0x0d0c0b, roughness: .5, specularIntensity: .5, specularColor: 0xffe2c0, clearcoat: .06, clearcoatRoughness: .3 }));
+  slab(LOGO.S, .15, .002, new THREE.MeshStandardMaterial({ color: 0xffedcf, roughness: .7 }));
+  return g;
+}
 
 function start() {
   const views = $$("canvas.view"); if (!views.length) return;
@@ -39,6 +55,7 @@ function start() {
   const clear = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .04, metalness: 0, transparent: true, opacity: .1, depthWrite: false }); // the scans ship their glass opaque
   /* load + normalise: standing on y = 0, centred, height 1 (or width-limited) */
   async function part(p) {
+    if (p.make) return p.make();
     const g = (await gltf.loadAsync(`${root}assets/models/${p.f}.glb`)).scene, out = [];
     g.traverse(o => { if (p.drop?.test(o.name)) out.push(o); if (o.isMesh) { o.castShadow = !/glass|flame/.test(o.material.name); o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = 8; if (/(frame_01|lantern)_glass|Camera_01_lens$/.test(o.material.name)) o.material = clear; if (/flame/.test(o.material.name)) { o.material.depthWrite = false; o.material.onBeforeCompile = h => { h.fragmentShader = h.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ndiffuseColor.a = smoothstep(.04, .35, max(totalEmissiveRadiance.r, totalEmissiveRadiance.g));"); }; } } });
     out.forEach(o => o.removeFromParent());

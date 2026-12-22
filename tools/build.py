@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "20"  # asset cache-buster
+V = "21"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -454,7 +454,7 @@ def build_home():
 </section>
 
 <section class="ai-way stage3d" id="ai" aria-labelledby="ai-h">
-  <canvas class="view" data-model="projector" aria-hidden="true"></canvas>
+  <canvas class="view" data-model="logo" aria-hidden="true"></canvas>
   <div class="wrap duo flip">
     <div class="copy">
       <h2 class="h2" id="ai-h">AI builds the world. People make the film.</h2>
