@@ -29,7 +29,7 @@ document.addEventListener("click", e => {
 /* ---------- marquee ---------- */
 const mq = $("#mq");
 if (mq) {
-  const w = ["Product films", "Wedding films", "Birthday films", "Lyric videos", "Tributes", "Shorts & Reels", "Design with purpose"];
+  const w = ["Product ads", "Brand films", "Reels & Shorts", "Amazon videos", "Music videos", "Tamil · Hindi · English", "Design with purpose"];
   mq.innerHTML = [...w, ...w].map(x => `<span>${esc(x)}</span>`).join("");
 }
 
@@ -264,9 +264,11 @@ if (form) {
     const lines = [
       "Hi DS Creative Studio! I'd like a video.",
       `Name: ${name.value.trim()}`,
+      $("#fBrand") && $("#fBrand").value.trim() && `Brand: ${$("#fBrand").value.trim()}`,
       $("#fPhone").value && `Phone: ${$("#fPhone").value}`,
       `Video type: ${$("#fType").value}`,
-      $("#fDate").value && `Event date: ${$("#fDate").value}`,
+      $("#fWhere") && `Runs on: ${$("#fWhere").value}`,
+      $("#fDate").value && `Needed by: ${$("#fDate").value}`,
       $("#fMsg").value.trim() && `Details: ${$("#fMsg").value.trim()}`
     ].filter(Boolean).join("\n");
     const url = via === "wa"
@@ -351,4 +353,24 @@ if (ld) {
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; apply(); }, { threshold: 0.05 }).observe(hero);
   apply();
 })();
+}
+
+/* ---------- mobile quick-contact bar (v16) ---------- */
+{
+  const bar = document.getElementById("mbar");
+  if (bar) {
+    const hero = document.getElementById("top"), contact = document.getElementById("contact");
+    let pastHero = false, atContact = false;
+    if ("IntersectionObserver" in window && hero) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(x => {
+          if (x.target === hero) pastHero = !x.isIntersecting;
+          if (x.target === contact) atContact = x.isIntersecting;
+        });
+        bar.classList.toggle("on", pastHero && !atContact);
+      });
+      io.observe(hero);
+      if (contact) io.observe(contact);
+    } else bar.classList.add("on");
+  }
 }
