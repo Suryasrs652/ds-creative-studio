@@ -31,4 +31,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://suryasrs652.github.io/ds-creative-studio/sitemap.xml
+Sitemap: https://dscreativesai.com/sitemap.xml

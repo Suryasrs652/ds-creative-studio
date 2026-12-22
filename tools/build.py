@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "22"  # asset cache-buster
+V = "23"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 

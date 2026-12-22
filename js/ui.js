@@ -260,10 +260,10 @@ if (form) {
     ].filter(Boolean).join("\n");
     const url = via === "wa"
       ? `https://wa.me/916383450233?text=${encodeURIComponent(lines)}`
-      : `mailto:spilanth78@gmail.com?subject=${encodeURIComponent("Video enquiry — " + $("#fType").value)}&body=${encodeURIComponent(lines)}`;
+      : `mailto:dinesh@dscreativesai.com?subject=${encodeURIComponent("Video enquiry — " + $("#fType").value)}&body=${encodeURIComponent(lines)}`;
     note.innerHTML = via === "wa"
       ? `Take one! Opening WhatsApp with your message — just press send. Not opening? <a href="${esc(url)}" target="_blank" rel="noopener">Tap here</a> or call +91 63834 50233.`
-      : "Take one! Opening your email app with the message filled in. Not opening? Write to spilanth78@gmail.com.";
+      : "Take one! Opening your email app with the message filled in. Not opening? Write to dinesh@dscreativesai.com.";
     setTimeout(() => {
       if (via === "wa") { const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url; }
       else location.href = url;

@@ -1,0 +1,10 @@
+node_modules
+.claude
+src
+tools
+data
+seo
+SEO-PLAN.md
+README.md
+package.json
+package-lock.json
