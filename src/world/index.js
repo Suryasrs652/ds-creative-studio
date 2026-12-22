@@ -137,10 +137,42 @@ function start() {
     renderer.setViewport(0, H - ph, pw, ph); renderer.setScissor(0, H - ph, pw, ph); renderer.render(st.scene, st.cam);
     st.ctx.clearRect(0, 0, pw, ph); st.ctx.drawImage(renderer.domElement, 0, 0, pw, ph, 0, 0, pw, ph);
   }
+  /* hero: the films on the inside of a slowly turning cylinder, seen from its middle */
+  const wall = $(".wall"), ring = wall && $(".ring", wall), panes = wall ? $$(".pane", ring) : [];
+  const W3 = { a: 0, v: still ? 0 : -.55, at: [], R: 0, on: true, drag: null, moved: 0, sy: scrollY };
+  const bend = () => {
+    if (!wall) return;
+    const h = ring.offsetHeight, gap = Math.max(10, h * .045), w = panes.map(p => p.classList.contains("v") ? h * .5625 : h * 16 / 9);
+    // radius at which all panes and gaps close the circle exactly
+    const turn = R => w.reduce((s, x) => s + 2 * Math.atan(x / 2 / R) + gap / R, 0);
+    let lo = h, hi = h * 12; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (turn(m) > Math.PI * 2) lo = m; else hi = m; }
+    const R = W3.R = hi; let a = -Math.atan(w[0] / 2 / R);
+    W3.at = w.map(x => { const half = Math.atan(x / 2 / R), c = a + half; a = c + half + gap / R; return c; });
+    panes.forEach((p, i) => { p.style.width = w[i] + "px"; p.style.marginLeft = -w[i] / 2 + "px"; });
+    ring.style.perspective = R * .85 + "px"; wall.classList.add("bent"); W3.cut = Math.min(1.2, .35 + innerWidth / R); turnWall(0);
+  };
+  function turnWall(dt) {
+    if (W3.drag === null) { W3.a += W3.v * dt; W3.v = damp(W3.v, still ? 0 : -.045, 1.6, dt); }
+    panes.forEach((p, i) => {
+      let d = (W3.at[i] + W3.a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
+      const show = Math.abs(d) < W3.cut, vis = show ? "visible" : "hidden"; if (p.style.visibility !== vis) p.style.visibility = vis;
+      // each pane is placed on its own: a shared turning parent would sit behind the camera, where browsers cannot click its children
+      if (show) p.style.transform = `translateZ(${W3.R}px) rotateY(${-d}rad) translateZ(${-W3.R}px)`;
+    });
+  }
+  if (wall) {
+    bend(); addEventListener("resize", bend); new IntersectionObserver(([e]) => W3.on = e.isIntersecting).observe(wall);
+    addEventListener("scroll", () => { const d = scrollY - W3.sy; W3.sy = scrollY; if (!still && W3.on) W3.a -= Math.max(-60, Math.min(60, d)) * .0005; }, { passive: true });
+    wall.addEventListener("dragstart", e => e.preventDefault());
+    wall.addEventListener("pointerdown", e => { if (e.button) return; W3.drag = e.clientX; W3.moved = 0; W3.v = 0; });
+    addEventListener("pointermove", e => { if (W3.drag === null) return; const d = e.clientX - W3.drag; W3.drag = e.clientX; W3.moved += Math.abs(d); W3.a += d / W3.R; W3.v = Math.max(-2, Math.min(2, d / W3.R * 40)); dirty = 3; });
+    for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => W3.drag = null);
+    wall.addEventListener("click", e => { if (W3.moved > 6) e.preventDefault(); });
+  }
   const frame = now => {
     const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (!still) t += dt;
     look.x = damp(look.x, still ? 0 : look.tx, 4, dt); look.y = damp(look.y, still ? 0 : look.ty, 4, dt);
-    if (still && dirty <= 0) return; dirty--;
+    if (still && dirty <= 0) return; dirty--; if (wall && W3.on) turnWall(dt);
     for (const st of stages) if (st.on) draw(st, dt);
     slow = raw > .04 && raw < .2 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && dpr > 1) { dpr = Math.max(1, dpr * .8); slow = 0; }
   };

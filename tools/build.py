@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "18"  # asset cache-buster
+V = "19"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -388,6 +388,13 @@ def build_home():
       <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p>
       <span class="go">{sum(f['s'] == s['id'] for f in FILMS)} film{'s' if sum(f['s'] == s['id'] for f in FILMS) > 1 else ''}<i aria-hidden="true">{ARROW}</i></span></a>""" for s in SERVICES)
     tint = dict(product="#EADFC8", wedding="#EED8CC", kids="#CFE2E8", women="#F3D6D3", men="#D3DAD2", musical="#DDD6E8", tribute="#E8DCB6")
+    # hero wall: wide and tall stills taking turns, so no two shapes clump together
+    wide, tall_ = [f for f in FILMS if not f["v"]], [f for f in FILMS if f["v"]]
+    mix = []
+    while wide or tall_:
+        mix += [x.pop(0) for x in (wide, tall_) if x]
+    wall = "".join(f'<a class="pane{" v" if f["v"] else ""}" tabindex="-1" draggable="false" href="{film_url(f)}"><img src="{film_img(f)[:-4]}.webp" alt="" decoding="async" draggable="false" width="{540 if f["v"] else 960}" height="{960 if f["v"] else 540}"></a>' for f in mix)
+
     def thumb(sid):
         """The film's own thumbnail, whole. Vertical product films sit three across to fill the same 16:9 space."""
         fs = [f for f in FILMS if f["s"] == sid]
@@ -407,16 +414,13 @@ def build_home():
       <button type="button" class="hero-pause" aria-pressed="false" aria-label="Pause background video"><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
       <p class="screen-cap">Now showing <a class="ul" href="{film_url(hvf)}">{e(hvf['t'])}</a></p>''' if hvf else "")
     body = f"""<main id="main">
-<section class="hero stage3d" id="top" aria-label="Introduction">
-  <canvas class="view" data-model="camera" aria-hidden="true"></canvas>
-  <div class="wrap duo">
-    <div class="copy">
-      <h1 class="hero-h"><span class="sr">DS Creative Studio — </span>Design with purpose.</h1>
-      <p class="hero-p">An AI video production studio in Chennai. We make product ads, birthday, wedding, lyric and tribute films, directed and edited by people.</p>
-      <div class="hero-cta">{btn('Book a video', '#contact')}<a class="hero-link" href="#work">See our films</a></div>
-    </div>
-    <div class="slot" aria-hidden="true"></div>
+<section class="hero hero-wall" id="top" aria-label="Introduction">
+  <div class="wrap hero-c">
+    <h1 class="hero-h"><span class="sr">DS Creative Studio — </span><span class="ln"><span>Design with purpose.</span></span></h1>
+    <p class="hero-p">An AI video production studio in Chennai. We make product ads, birthday, wedding, lyric and tribute films, directed and edited by people.</p>
+    <div class="hero-cta">{btn('Book a video', '#contact')}<a class="hero-link" href="#work">See our films</a></div>
   </div>
+  <div class="wall" aria-hidden="true"><div class="ring">{wall}</div></div>
   {motion_btn()}
 </section>
 
