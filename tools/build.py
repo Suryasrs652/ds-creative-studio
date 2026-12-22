@@ -923,7 +923,7 @@ def build_about():
             ("Brand values", "Creative · Modern · Bold · Purposeful")]
     facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in rows)
     body = f"""<main id="main">
-<section class="page-hero">{world('camera')}<div class="wrap">
+<section class="page-hero">{world('logo')}<div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
   <h1 class="h1">About {e(B['name'])}</h1>
   <div class="answer"><b>In one line</b><p>{e(B['description'])}</p></div>
