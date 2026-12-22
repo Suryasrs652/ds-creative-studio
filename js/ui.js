@@ -351,29 +351,4 @@ if (ld) {
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; apply(); }, { threshold: 0.35 }).observe(hero);
   apply();
 })();
-
-/* ---------- screening room: the film strip bends around the viewer (3D mode only) ---------- */
-if (document.documentElement.classList.contains("w3d")) $$(".strip").forEach(strip => {
-  let q = 0;
-  const bend = () => {
-    q = 0; const w = strip.clientWidth, mid = strip.scrollLeft + w / 2;
-    for (const f of strip.children) {
-      const d = clamp((f.offsetLeft + f.offsetWidth / 2 - mid) / (w * .5), -1.6, 1.6);
-      f.style.setProperty("--ox", d > 0 ? "0%" : "100%"); f.style.setProperty("--ry", (-d * 20).toFixed(2) + "deg"); f.style.setProperty("--tz", (d * d * 38).toFixed(1) + "px");
-    }
-  };
-  const ask = () => { if (!q) q = requestAnimationFrame(bend); };
-  strip.addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", ask);
-  $("#filters")?.addEventListener("click", ask); bend();
-});
-
-/* ---------- cards tilt toward the pointer ---------- */
-if (fine && !reduce) $$(".clip,.gcard").forEach(c => {
-  c.addEventListener("pointermove", e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--tx", ((.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2) + "deg");
-    c.style.setProperty("--ty", (((e.clientX - r.left) / r.width - .5) * 12).toFixed(2) + "deg");
-  });
-  c.addEventListener("pointerleave", () => { c.style.setProperty("--tx", "0deg"); c.style.setProperty("--ty", "0deg"); });
-});
 }
