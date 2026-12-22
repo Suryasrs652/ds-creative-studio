@@ -1,13 +1,13 @@
 # DS Creative Studio
 
-> DS Creative Studio is an AI video production agency in Chromepet, Chennai, working with brands across India. It scripts, generates, edits and colour grades product ads, brand and concept films, social video for Reels and Shorts, Amazon listing videos, and music and lyric videos, with generative AI creating the scenes and people directing every film. The studio also makes wedding invitation, birthday and tribute videos for families. Videos are delivered online in vertical (9:16) and widescreen (16:9) formats, in English, Tamil and Hindi.
+> DS Creative Studio is an AI video production agency in Chromepet, Chennai, working with brands across India. It scripts, generates, edits and colour grades product ads, brand and concept films, social video for Reels and Shorts, Amazon listing videos, and music and lyric videos, with generative AI creating the scenes and people directing every film. The studio also makes wedding invitation, birthday and tribute videos for families. Videos are delivered online in vertical 9:16, widescreen 16:9, square 1:1 and 4:5 formats, in English, Tamil and Hindi.
 
 ## Key facts
 - Name: DS Creative Studio (also known as DS Studio, DS_CREATIVE_STUDIO, DS Creative Studio AI)
 - What it is: an AI video production company and AI video production agency in Chennai, India
 - What it does: AI video production — Product Ads & Brand Films, Wedding & Anniversary Videos, Kids Birthday Videos, Women's Birthday Videos, Men's Birthday Videos, Music & Lyric Videos, Tribute & Memorial Videos
 - Languages: English, Tamil, Hindi
-- Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen
+- Formats: vertical 9:16 (Reels, Shorts, WhatsApp), 16:9 widescreen, square 1:1 and 4:5
 - Serves: Chromepet, Tambaram, Pallavaram, Chennai, Tamil Nadu, India, Worldwide (online delivery)
 - Address: GLN Residency, Chromepet, Chennai, Tamil Nadu 600044, India (map: https://www.google.com/maps/search/?api=1&query=GLN+Residency+Chromepet+Chennai+600044)
 - Phone / WhatsApp: +91 63834 50233
@@ -37,7 +37,7 @@
 - [How to Make a Tribute or Memorial Video for a Loved One](https://dscreativesai.com/guides/how-to-make-a-tribute-video/): A tribute video tells a person's life through photos, short clips, music and a few words. Gather 30–80 photos from childhood to recent years, arrange them in order, choose one or two songs they loved, add their name and dates, and keep the video between 3 and 6 minutes so it can be played at a memorial, prayer meeting or death anniversary.
 - [Birthday Video Ideas for Your Wife, Husband, Mom or Dad](https://dscreativesai.com/guides/birthday-video-ideas-for-wife-husband/): The best birthday video ideas are a love-story timeline for your wife or husband, a wishes compilation from friends and family, a game-style "level up" video for him, an elegant photo reel for her, and a "then and now" film for your mom or dad. Pick one idea, collect 15–40 photos and a song, and the video becomes a surprise they can keep.
 - [Lyric Video vs Music Video: Which Does Your Song Need?](https://dscreativesai.com/guides/lyric-video-vs-music-video/): A lyric video shows the song's words on screen in time with the music, using motion typography, illustrations or footage. A music video tells a visual story with performers and scenes. Independent artists often release a lyric video first because it is faster and lower cost to make, then follow with a full music video once the song gains listeners.
-- [How Much Does a Custom Video Cost? What Affects the Price](https://dscreativesai.com/guides/custom-video-cost-factors/): The cost of a custom video depends on its length, how much footage or how many photos it uses, whether scenes are AI-generated or animated, the number of formats and languages, revisions, and how soon you need it. Short WhatsApp invitations cost the least; long tribute films and AI product ads cost more. Send your idea on WhatsApp for an exact quote.
+- [How Much Does a Custom Video Cost? What Affects the Price](https://dscreativesai.com/guides/custom-video-cost-factors/): The cost of a custom video depends on its length, how much footage or how many photos it uses, whether scenes are AI-generated or animated, the number of formats and languages, revisions, and how soon you need it. Short WhatsApp invitations cost the least; long tribute films and AI product ads cost more. Most videos are ₹3,000–₹5,000; send your idea on WhatsApp for an exact quote.
 - [How to Choose an AI Video Production Company in India](https://dscreativesai.com/guides/how-to-choose-an-ai-video-production-company/): To choose an AI video production company, watch at least three finished videos they made (not just clips), check that faces and products stay the same from shot to shot, ask who writes the script and who edits, confirm how many revisions you get, which formats you receive and who may use the video, and get a written quote before you pay.
 
 ## Local pages
@@ -75,7 +75,7 @@
 - **Is AI video cheaper or faster than a traditional shoot?** Usually both. A product ad or a themed birthday film doesn't need a location, crew or props, so there are fewer costs and fewer days involved. Real footage still has its place, and we happily mix your own clips and photos with AI-generated scenes.
 - **How do you use AI responsibly?** We only animate or recreate people from photos and clips you have the right to share, we never imitate a real celebrity or brand without permission, and we tell you which parts of a video are AI-generated. Brand names in our concept ads are for portfolio demonstration only.
 - **Do I need my own footage?** No. Many of our videos are built from a handful of photos, and we can create scenes with AI when there is no footage at all.
-- **Which video formats do you deliver?** Vertical 9:16 for Instagram Reels, YouTube Shorts and WhatsApp status, and 16:9 widescreen for YouTube, TVs and event screens.
+- **Which video formats do you deliver?** Vertical 9:16 for Instagram Reels, YouTube Shorts and WhatsApp status, 16:9 widescreen for YouTube, TVs and event screens, and square 1:1 and 4:5 for ads.
 - **Which languages do you work in?** English, Tamil and Hindi — our portfolio includes Tamil lyric videos and Hindi tribute videos.
 - **Do you work with clients outside my city?** Yes. Everything is briefed over phone, WhatsApp or email and delivered online, so we can work with clients anywhere in India and abroad.
 

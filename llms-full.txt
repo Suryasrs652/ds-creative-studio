@@ -1,13 +1,13 @@
 # DS Creative Studio
 
-> DS Creative Studio is an AI video production agency in Chromepet, Chennai, working with brands across India. It scripts, generates, edits and colour grades product ads, brand and concept films, social video for Reels and Shorts, Amazon listing videos, and music and lyric videos, with generative AI creating the scenes and people directing every film. The studio also makes wedding invitation, birthday and tribute videos for families. Videos are delivered online in vertical (9:16) and widescreen (16:9) formats, in English, Tamil and Hindi.
+> DS Creative Studio is an AI video production agency in Chromepet, Chennai, working with brands across India. It scripts, generates, edits and colour grades product ads, brand and concept films, social video for Reels and Shorts, Amazon listing videos, and music and lyric videos, with generative AI creating the scenes and people directing every film. The studio also makes wedding invitation, birthday and tribute videos for families. Videos are delivered online in vertical 9:16, widescreen 16:9, square 1:1 and 4:5 formats, in English, Tamil and Hindi.
 
 ## Key facts
 - Name: DS Creative Studio (also known as DS Studio, DS_CREATIVE_STUDIO, DS Creative Studio AI)
 - What it is: an AI video production company and AI video production agency in Chennai, India
 - What it does: AI video production — Product Ads & Brand Films, Wedding & Anniversary Videos, Kids Birthday Videos, Women's Birthday Videos, Men's Birthday Videos, Music & Lyric Videos, Tribute & Memorial Videos
 - Languages: English, Tamil, Hindi
-- Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen
+- Formats: vertical 9:16 (Reels, Shorts, WhatsApp), 16:9 widescreen, square 1:1 and 4:5
 - Serves: Chromepet, Tambaram, Pallavaram, Chennai, Tamil Nadu, India, Worldwide (online delivery)
 - Address: GLN Residency, Chromepet, Chennai, Tamil Nadu 600044, India (map: https://www.google.com/maps/search/?api=1&query=GLN+Residency+Chromepet+Chennai+600044)
 - Phone / WhatsApp: +91 63834 50233
@@ -264,7 +264,7 @@ Answer: The cost of a custom video depends on its length, how much footage or ho
 - Length: a 30-second invitation takes far less editing than a 5-minute film.
 - Material: ready photos and clips are quicker than scanning, restoring or sourcing visuals.
 - Style: AI-generated scenes, 3D-style motion and custom animation take more time than a photo slideshow.
-- Formats and languages: extra versions (9:16, 16:9, 1:1) or extra languages add export and text work.
+- Formats and languages: extra versions (9:16, 16:9, 1:1, 4:5) or extra languages add export and text work.
 - Revisions: more rounds of changes mean more editing time.
 - Deadline: urgent delivery needs the schedule cleared for your project.
 ### How to keep the cost down
@@ -288,7 +288,7 @@ An AI video tool gives you clips you put together yourself. A freelancer usually
 - Consistency: the same face, outfit and product in every shot. This is the hardest part of AI video and the easiest way to spot weak work.
 - People behind it: who writes the script, who directs and who edits. Good AI video still needs a filmmaker's eye.
 - Revisions: how many rounds of changes are included, and what counts as a change.
-- Formats and languages: vertical 9:16 for Reels and Shorts, 16:9 for YouTube, and the languages your audience speaks.
+- Formats and languages: vertical 9:16 for Reels and Shorts, 16:9 for YouTube, square 1:1 and 4:5 for ads, and the languages your audience speaks.
 - Rights and responsibility: who may use the final video, whether they only use photos you have the right to share, and whether they avoid copying real celebrities or brands.
 ### Questions to ask before you pay
 - Can I see the script and storyboard before you generate anything?
