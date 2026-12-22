@@ -1,0 +1,13 @@
+{
+  "name": "ds-creative-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:3d": "esbuild src/world/index.js --bundle --minify --format=esm --target=es2020 --outfile=js/world.js",
+    "watch:3d": "npm run build:3d -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
