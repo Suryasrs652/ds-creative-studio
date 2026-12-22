@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "19"  # asset cache-buster
+V = "20"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -402,8 +402,6 @@ def build_home():
         pick = [tall[i] for i in (0, 2, 3)] if fs[0]["v"] and len(tall) > 3 else fs[:1]
         return "".join(f'<img src="{film_img(f)[:-4]}.webp" alt="" loading="lazy" decoding="async" draggable="false" width="{540 if f["v"] else 960}" height="{960 if f["v"] else 540}">' for f in pick)
     cards = "".join(f'''<a class="card" tabindex="-1" draggable="false" style="--c:{tint.get(s['id'], '#EADFC8')}" href="{svc_url(s)}"><span class="thumb">{thumb(s['id'])}</span><b>{e(s['name'])}</b><span class="card-d">{e(s['desc'])}</span></a>''' for s in SERVICES)
-    chips = [("all", "All work", len(FILMS))] + [(s["id"], s["short"], sum(f["s"] == s["id"] for f in FILMS)) for s in SERVICES]
-    chip_html = "".join(f'<button class="chip" role="tab" data-f="{c}" aria-selected="{str(c == "all").lower()}">{e(n)}<sup>{k}</sup></button>' for c, n, k in chips)
     n = len(D["steps"])
     steps = "".join(f'<li><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for s in D["steps"])
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in SERVICES) + "<option>Something else</option>"
@@ -431,8 +429,6 @@ def build_home():
       <a class="yt-link" href="{B['sameAs'][0]}" target="_blank" rel="noopener">Full channel on YouTube ↗</a>
     </div>
     {screen}
-    <div class="filters scroll" id="filters" role="tablist" aria-label="Filter films by service">{chip_html}</div>
-    {strip(FILMS, p, 'workGrid')}
   </div>
 </section>
 

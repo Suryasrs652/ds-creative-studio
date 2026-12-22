@@ -708,7 +708,7 @@ html:not(.w3d) .view,html:not(.w3d) .motion-btn,html:not(.w3d) .slot{display:non
 .screen .hb-poster{opacity:1;filter:none;transform:none}
 .screen .hb-frame iframe{width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02)}
 .screen .hero-pause{right:0;bottom:-62px;width:46px;height:46px}
-.screen-cap{max-width:1000px;margin:24px auto 54px;padding-right:64px;color:var(--gray);font-size:15px}
+.screen-cap{max-width:1000px;margin:24px auto 0;padding-right:64px;color:var(--gray);font-size:15px}
 .ul,.yt-link,.nap a,.nap-card a,.byline a,.facts a{border-bottom:1px solid rgba(20,18,15,.45)}
 .byline a{color:inherit}
 .yt-link{padding:8px 0;font:600 15px/1 var(--body)}.yt-link:hover{color:inherit;border-color:var(--ink)}

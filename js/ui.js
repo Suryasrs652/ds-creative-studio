@@ -188,19 +188,6 @@ $$(".strip").forEach(strip => {
   strip._update = update;
 });
 
-/* ---------- portfolio filters ---------- */
-function setFilter(id) {
-  $$(".chip[data-f]").forEach(c => c.setAttribute("aria-selected", c.dataset.f === id));
-  const strip = $("#workGrid");
-  $$(".film", strip).forEach(el => el.classList.toggle("hide", !(id === "all" || el.dataset.s === id)));
-  strip.scrollLeft = 0;
-  if (!reduce) $$(".film:not(.hide)", strip).forEach((el, i) => el.animate(
-    [{ opacity: 0, transform: "translateX(60px) scale(.96)" }, { opacity: 1, transform: "none" }],
-    { duration: 600, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
-  strip._update?.();
-}
-$("#filters")?.addEventListener("click", e => { const c = e.target.closest(".chip[data-f]"); if (c) setFilter(c.dataset.f); });
-
 /* ---------- process: playhead scrubs the edit timeline as you scroll ---------- */
 const tl = $(".tline");
 if (tl) {
