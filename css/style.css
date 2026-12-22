@@ -930,3 +930,7 @@ html:not(.w3d) .services .side{display:none}
   .cmp tbody th{grid-column:1/-1;width:auto;padding:0 0 6px}.cmp thead th:first-child{display:none}
   .cmp td,.cmp thead th{width:auto;padding:0}.cmp th,.cmp td{border:0}
 }
+
+/* Phase 3: visible keyboard focus + reduced motion guard */
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
