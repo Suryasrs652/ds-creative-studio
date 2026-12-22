@@ -507,3 +507,4 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* print */
 @media print{.nav,.mbar,.ck,.modal,.ticker{display:none!important}body{background:#fff;color:#000}}
+.hero-reel .film .tag:not(.ca){display:none}
