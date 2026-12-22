@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "16"  # asset cache-buster
+V = "17"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -106,7 +106,7 @@ def ga_tag():
   function banner(){
     var old=document.getElementById('ck'); if(old) old.remove();
     var b=document.createElement('div'); b.id='ck'; b.className='ck'; b.setAttribute('role','dialog'); b.setAttribute('aria-live','polite'); b.setAttribute('aria-label','Cookie choice');
-    b.innerHTML='<p class="ck-tag">Cookies · Take 1</p><p class="ck-txt">We use %s cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
+    b.innerHTML='<p class="ck-tag">Cookies</p><p class="ck-txt">We use %s cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
     b.querySelector('.yes').onclick=function(){ save('granted'); load(); close(); };
     b.querySelector('.no').onclick=function(){ var had=window.__dsAn; save('denied'); clear(); close(); if(had) location.reload(); };
     function close(){ b.classList.add('out'); setTimeout(function(){ b.remove(); },350); }
@@ -125,7 +125,8 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">{ga_tag()}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>{ga_tag()}
 <title>{e(title)}</title>
 <meta name="claude:search" content="Website for DS Creative Studio, an AI video production agency in Chennai making product ads, brand films, social videos and music videos for brands, plus wedding, birthday and tribute films. Visitors land on a hero with a fanned reel of product ads, browse work and services, compare AI video with a shoot and send a project brief. Black, ivory and vermilion cinematic agency look.">
 <meta name="description" content="{e(desc)}">
@@ -141,7 +142,7 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 {f'<meta name="geo.position" content="{B["geo"]["latitude"]};{B["geo"]["longitude"]}"><meta name="ICBM" content="{B["geo"]["latitude"]}, {B["geo"]["longitude"]}">' if B["geo"].get("latitude") else ""}
 {f'<meta name="google-site-verification" content="{e(B["gscVerification"])}">' if B.get("gscVerification") else ""}
 {f'<meta name="msvalidate.01" content="{e(B["bingVerification"])}">' if B.get("bingVerification") else ""}
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(B['name'])}">
 <meta property="og:locale" content="en_IN">
@@ -161,7 +162,7 @@ def head(p, title, desc, path, image="assets/og-image.jpg", og_type="website", e
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}css/style.css?v={V}">
 """
 
@@ -171,78 +172,75 @@ PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>'
 
 
 def roll(label):
-    """Text that rolls up to a copy of itself on hover."""
-    return f'<span class="bt"><span data-t="{e(label)}">{e(label)}</span></span>'
+    return e(label)
 
 
 def btn(label, href, cls="", attrs="", tag="a"):
-    """Animated pill button: ink fill from pointer, rolling label, shooting arrow, magnetic (JS)."""
+    """Pill button with an arrow that slides on hover."""
     h = f' href="{href}"' if tag == "a" else ""
-    return f'<{tag} class="btn {cls}"{h} {attrs}>{roll(label)}<i class="ba" aria-hidden="true">{ARROW}</i></{tag}>'
+    return f'<{tag} class="btn {cls}"{h} {attrs}><span>{e(label)}</span><i class="ba" aria-hidden="true">{ARROW}</i></{tag}>'
 
 
-def vf(tl="REC", tr=("4K", "24 FPS", "ISO 800"), bl="DS-CAM A"):
-    return (f'<div class="vf" aria-hidden="true"><span class="thirds"></span><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>'
-            f'<span class="tl"><i></i>{tl} <b class="tcode">00:00:00:00</b></span><span class="tr">{"".join(f"<span>{x}</span>" for x in tr)}</span>'
-            f'<span class="bl">{bl}</span><span class="br">86% <span class="bat"></span></span></div>')
+def vf(*a, **k):
+    return ""
 
 
 def nav(p, home=False):
     h = "" if home else f"{p}index.html"
     return f"""<a class="skip" href="#main">Skip to content</a>
-<div class="shutter" aria-hidden="true"><i></i><i></i></div>
-<div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
-<header class="nav" id="nav">
+<header class="nav" id="nav"><div class="nav-in">
   <a href="{h}#top" class="brand" aria-label="{e(B['name'])} home">
-    <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="30" height="32">
-    <span>DS Studio</span>
+    <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="26" height="28">
+    <span>DS Creative Studio</span>
   </a>
-  <span class="rec" aria-hidden="true"><i></i>REC <b class="tcode">00:00:00</b></span>
   <nav class="links" id="links" aria-label="Main">
-    <a href="{h}#work">{roll('Work')}</a>
-    <a href="{h}#services">{roll('Services')}</a>
-    <a href="{p}guides/">{roll('Guides')}</a>
-    <a href="{p}about/">{roll('About')}</a>
-    <a href="{h}#contact">{roll('Contact')}</a>
+    <a href="{h}#work">Work</a>
+    <a href="{h}#services">Services</a>
+    <a href="{p}{ag_url()}">Agency</a>
+    <a href="{p}guides/">Guides</a>
+    <a href="{p}about/">About</a>
+    <a class="links-cta" href="{h}#contact">Start a project</a>
   </nav>
   {btn('Start a project', f'{h}#contact', 'sm nav-cta')}
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-</header>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
 """
 
 
-def footer(p):
+def footer(p, home=False):
     h = f"{p}index.html"
-    addr = B["address"]
-    addr_txt = ", ".join(x for x in [addr.get("streetAddress"), addr.get("addressLocality"), addr.get("addressRegion"), addr.get("postalCode")] if x)
-    svc_links = "".join(f'<a href="{p}{svc_url(s)}">{e(s["title"].split(" —")[0])}</a>' for s in SERVICES)
-    return f"""<footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <div class="foot-brand">
-        <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="46" height="49" loading="lazy">
-        <div><b>{e(B['name'])}</b><span>{e(B['tagline'])}</span></div>
-      </div>
+    svc_links = "".join(f'<a href="{p}{svc_url(s)}">{e(s["title"].split(" —")[0])}</a>' for s in sorted(SERVICES, key=lambda s: s.get("group") != "brands"))
+    cta = "" if home else f"""<div class="foot-cta">
+      <h2>Have something to launch? <span class="serif">Let's make the film.</span></h2>
+      <div class="btn-row">{btn('Start a project', f'{h}#contact')}{btn('WhatsApp us', 'https://wa.me/' + B['whatsapp'], 'ghost', 'target="_blank" rel="noopener"')}</div>
+    </div>"""
+    return f"""<footer class="foot"><div class="wrap">
+  {cta}
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="{p}assets/logo-mark-white.png" alt="{e(B['name'])} logo" width="40" height="43" loading="lazy">
+      <b>{e(B['name'])}</b>
+      <p>AI video production agency in Chennai. Product ads, brand films and social video for brands across India.</p>
     </div>
     <div><h4>Services</h4><nav class="foot-links" aria-label="Services">{svc_links}</nav></div>
-    <div><h4>Studio</h4><nav class="foot-links one" aria-label="Studio">
-      <a href="{p}about/">About DS Creative Studio</a><a href="{p}{ag_url()}">AI video production agency</a><a href="{p}guides/">Video guides</a>
+    <div><h4>Studio</h4><nav class="foot-links" aria-label="Studio">
+      <a href="{p}{ag_url()}">AI video production agency</a><a href="{p}about/">About {e(B['name'])}</a><a href="{p}guides/">Video guides</a>
       {''.join(f'<a href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}
     </nav></div>
     <div><h4>Contact</h4>
-    <address>
+    <address class="foot-links">
       <a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a>
       <a href="mailto:{B['email']}">{e(B['email'])}</a>
       <a href="https://wa.me/{B['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="{B['sameAs'][0]}" target="_blank" rel="noopener">YouTube ↗</a>
       {f'<a href="{e(B["facebookUrl"])}" target="_blank" rel="noopener">Facebook ↗</a>' if B.get("facebookUrl") else ''}
-      {f'<a href="{e(B["mapUrl"])}" target="_blank" rel="noopener">{e(addr_line())}, India ↗</a>' if B.get("mapUrl") else (f'<span>{e(addr_txt)}</span>' if addr_txt else '')}
+      {f'<a href="{e(B["mapUrl"])}" target="_blank" rel="noopener">{e(addr_line())}, India ↗</a>' if B.get("mapUrl") else ''}
       {f'<a href="{e(B["gbpUrl"])}" target="_blank" rel="noopener">Google reviews ↗</a>' if B.get("gbpUrl") else ''}
     </address></div>
   </div>
-  <p class="giant" aria-hidden="true">DS STUDIO</p>
-  <div class="foot-base"><span>© {datetime.date.today().year} {e(B['name'])} · That's a wrap.</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a>{' · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button>' if (B.get("googleTagId") or B.get("clarityId")) else ''}</span></div>
-</footer>
+  <p class="giant" aria-hidden="true">DS Creative Studio</p>
+  <div class="foot-base"><span>© {datetime.date.today().year} {e(B['name'])} · {e(B['tagline'])}</span><span><a href="{h}#faq">FAQ</a> · <a href="{p}llms.txt">llms.txt</a> · <a href="{p}sitemap.xml">Sitemap</a>{' · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button>' if (B.get("googleTagId") or B.get("clarityId")) else ''}</span></div>
+</div></footer>
 """
 
 
@@ -273,26 +271,24 @@ def scripts(p, scene=False):
     return s
 
 
-def film_card(f, p, i=0, heading="h3"):
+def film_card(f, p, i=0, heading="h3", cls=""):
     s = SVC[f["s"]]
-    dur = f"{f['dur'] // 60:02d}:{f['dur'] % 60:02d}" if f["dur"] else "--:--"
-    return f"""<a class="film{' v' if f['v'] else ''}" href="{p}{film_url(f)}" data-id="{f['id']}" data-s="{f['s']}" data-v="{f['v']}" data-cat="{e(s['name'])}" data-yt="{yt(f)}" data-cursor="Play">
-    <picture><source srcset="{p}{film_img(f)[:-4]}.webp" type="image/webp"><img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async" draggable="false"></picture>
-    <span class="tag"><span><b>▶</b> {dur}</span><span>{'9:16' if f['v'] else '16:9'}</span></span>
-    <span class="play" aria-hidden="true">{PLAY}</span>
-    <span class="meta"><small>{e(s['short'])}{' · Concept ad' if f.get('concept') else ''}</small><{heading} class="ft">{e(f['t'])}</{heading}></span>
+    dur = f"{f['dur'] // 60}:{f['dur'] % 60:02d}" if f["dur"] else ""
+    return f"""<a class="film{' v' if f['v'] else ''}{' ' + cls if cls else ''}" href="{p}{film_url(f)}" data-id="{f['id']}" data-s="{f['s']}" data-v="{f['v']}" data-cat="{e(s['name'])}" data-yt="{yt(f)}">
+    <span class="fimg"><picture><source srcset="{p}{film_img(f)[:-4]}.webp" type="image/webp"><img src="{p}{film_img(f)}" alt="{e(f['alt'])}" width="{540 if f['v'] else 960}" height="{960 if f['v'] else 540}" loading="lazy" decoding="async" draggable="false"></picture>
+    <span class="play" aria-hidden="true">{PLAY}</span>{f'<span class="tag">{dur}</span>' if dur else ''}{'<span class="tag ca">Concept ad</span>' if f.get('concept') else ''}</span>
+    <span class="meta"><small>{e(s['short'])}</small><{heading} class="ft">{e(f['t'])}</{heading}></span>
   </a>"""
 
 
 def strip(films, p, grid_id=""):
-    """35mm film-strip scroller with sprocket holes, drag, prev/next and a timeline scrubber."""
+    """Horizontal, snap-scrolling row of film cards with previous/next buttons."""
     gid = f' id="{grid_id}"' if grid_id else ""
-    return f"""<div class="reelbox"><div class="strip"{gid} tabindex="0" aria-label="Films — scroll sideways" data-cursor="Drag">{''.join(film_card(f, p, i) for i, f in enumerate(films))}</div></div>
+    return f"""<div class="rail"><div class="strip"{gid} tabindex="0" aria-label="Films, scroll sideways">{''.join(film_card(f, p, i) for i, f in enumerate(films))}</div></div>
     <div class="strip-ui">
       <button class="rbtn prev" aria-label="Previous films"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="rbtn next" aria-label="Next films">{ARROW}</button>
-      <div class="scrub" aria-hidden="true"><span class="fill"></span><span class="head"></span></div>
-      <span class="count" aria-live="polite">{len(films):02d} films</span>
+      <span class="count" aria-live="polite">{len(films)} films</span>
     </div>"""
 
 
@@ -361,7 +357,7 @@ def video_ld(f):
 # ---------- pages ----------
 def page(path, body_html, p, title, desc, graph, scene=False, home=False, **kw):
     out = head(p, title, desc, path, **kw) + ld({"@context": "https://schema.org", "@graph": graph}) + "\n</head>\n<body>\n"
-    out += nav(p, home) + body_html + footer(p) + MODAL + scripts(p, scene) + "</body>\n</html>\n"
+    out += nav(p, home) + body_html + footer(p, home) + MODAL + scripts(p, scene) + "</body>\n</html>\n"
     dest = ROOT / (path or "index.html") if path.endswith(".html") or not path else ROOT / path / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True); dest.write_text(out, encoding="utf-8")
 
@@ -376,10 +372,10 @@ def contact_cards(p):
 
 
 def cta_band(p, line="Want a video like this?"):
-    return f"""<section class="cta-band band-verm"><div class="wrap cta-in">
+    return f"""<section class="cta-band"><div class="wrap"><div class="cta-in">
   <h2 class="h2">{e(line)}</h2>
   <div class="btn-row">{btn('WhatsApp us', f"https://wa.me/{B['whatsapp']}", 'dark', 'target="_blank" rel="noopener"')}{btn('Call ' + B['phoneDisplay'], f"tel:{B['phone']}", 'ink')}</div>
-</div></section>
+</div></div></section>
 """
 
 
@@ -389,59 +385,58 @@ def build_home():
     occ_svcs = [s for s in SERVICES if s.get("group") != "brands"]
     home_svcs = brand_svcs + occ_svcs
     home_films = sorted(FILMS, key=lambda f: [s["id"] for s in home_svcs].index(f["s"]))
-    def svc_row(s):
-        k = sum(f['s'] == s['id'] for f in FILMS)
-        return f"""<a class="srow reveal" href="{svc_url(s)}" data-img="{film_img(next(f for f in FILMS if f['s'] == s['id']))}" data-cursor="Open">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span>
-      <span class="thumb" aria-hidden="true"><img src="{film_img(next(f for f in FILMS if f['s'] == s['id']))}" alt="" loading="lazy"></span>
-      <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p>
-      <span class="go">{k} film{'s' if k > 1 else ''}<i aria-hidden="true">{ARROW}</i></span></a>"""
-    svc_rows = (f'<p class="sgroup reveal"><b>For brands &amp; artists</b><span>Our main work</span></p>' + "".join(svc_row(s) for s in brand_svcs)
-                + f'<p class="sgroup reveal"><b>For families &amp; occasions</b><span>Invitations, birthdays, tributes</span></p>' + "".join(svc_row(s) for s in occ_svcs))
+    def count(s):
+        k = sum(f["s"] == s["id"] for f in FILMS)
+        return f"{k} film{'s' if k > 1 else ''}"
+    def svc_card(s, big=False):
+        f0 = next(f for f in FILMS if f["s"] == s["id"])
+        return f"""<a class="scard{' big' if big else ''} reveal" href="{svc_url(s)}">
+      <span class="sc-img"><picture><source srcset="{film_img(f0)[:-4]}.webp" type="image/webp"><img src="{film_img(f0)}" alt="" loading="lazy" decoding="async"></picture></span>
+      <span class="sc-body"><span class="sc-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span><small>{count(s)}</small></span>
+      <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p><span class="go">Explore<i aria-hidden="true">{ARROW}</i></span></span></a>"""
     chips = [("all", "All work", len(FILMS))] + [(s["id"], s["short"], sum(f["s"] == s["id"] for f in FILMS)) for s in home_svcs]
     chip_html = "".join(f'<button class="chip" role="tab" data-f="{c}" aria-selected="{str(c == "all").lower()}">{e(n)}<sup>{k}</sup></button>' for c, n, k in chips)
+    steps = "".join(f'<li class="step reveal"><span class="sn">{i + 1:02d}</span><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p></li>' for i, x in enumerate(D["steps"]))
     cmp_rows = "".join(f"<tr><th scope=\"row\">{e(x)}</th><td>{e(y)}</td><td>{e(z)}</td></tr>" for x, y, z in AG["compare"])
-    n = len(D["steps"])
-    steps = "".join(f'<li class="clip reveal" data-n="V1 · clip {i + 1} of {n}"><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for i, s in enumerate(D["steps"]))
-    ruler = "".join(f"<span>00:{i * 15:02d}:00</span>" for i in range(5))
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in home_svcs) + "<option>Something else</option>"
-    on = ' class="on"'
     reel = [f for f in FILMS if f["s"] == "product" and f["v"]][:3]
-    hero_reel = "".join(f'''<a class="hr-card hr-{k}" href="{film_url(f)}" data-cursor="Play" aria-label="{e(f['t'])}"><picture><source srcset="{film_img(f)[:-4]}.webp" type="image/webp"><img src="{film_img(f)}" alt="" width="540" height="960"{' fetchpriority="high"' if k == 1 else ' loading="lazy"'} decoding="async"></picture><span class="hr-tag">{'Concept ad' if f.get('concept') else e(SVC[f['s']]['short'])} · {f['dur']}s</span></a>''' for k, f in enumerate(reel))
+    hero_reel = "".join(film_card(f, p, k, "span", f"hr hr-{k}") for k, f in enumerate(reel))
+    ticker = ["Product ads", "Brand films", "Reels & Shorts", "Amazon listing videos", "Concept films", "Music & lyric videos", "English · தமிழ் · हिन्दी", "Every format from one project"]
+    tick = "".join(f"<span>{e(x)}</span>" for x in ticker)
+    why = [("No shoot to book", "Studios, streets, rooftops, outer space: generative AI creates the set, the light and the product shots, so there's no crew, location or props to pay for."),
+           ("From your product photos", "Send product photos, your logo or a few clips. We keep the product, colours and characters the same from the first shot to the last."),
+           ("Every format from one project", "Vertical 9:16 for Reels and Shorts, 16:9 for YouTube, square and 4:5 for ads, and versions in English, Tamil or Hindi."),
+           ("Directed by people", "Every film is scripted, storyboarded, edited to the beat and colour graded by hand. We never imitate real celebrities, and we tell you which parts are AI-generated.")]
+    why_html = "".join(f'<li class="wcard reveal"><span class="wn">{i + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(why))
     body = f"""<main id="main">
-<section class="hero hero-min hero-agency" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-in">
-    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> AI video production agency, Chennai</p>
-    <h1 class="hero-title">
-      <span class="sr">DS Creative Studio, AI video production company in Chennai — </span>
-      <span class="line"><span>AI ad films</span></span>
-      <span class="line"><span>for brands<i class="dot">.</i></span></span>
-    </h1>
-    <p class="hero-sub reveal">We script, generate, edit and colour grade product ads, brand films and social videos for brands across India, in English, Tamil and Hindi. AI builds the scenes, people direct the film, and there's no shoot to book.</p>
-    <div class="hero-cta reveal">{btn('Start a project', '#contact')}<a class="hero-link" href="#work">See the work <i aria-hidden="true">{ARROW}</i></a></div>
-    <ul class="hero-trust reveal"><li>Script before we generate</li><li>Quote before any work starts</li><li>English · தமிழ் · हिन्दी</li></ul>
-  </div>
-  <div class="hero-reel" aria-label="Recent product ads">{hero_reel}</div>
-  <div class="hero-meta" aria-hidden="true">
-    <span>Product ads · Brand films · Reels &amp; Shorts · Music videos</span>
-    <span>Chromepet, Chennai · Online across India</span>
-    <span class="hm-scroll">Scroll</span>
+<section class="hero" id="top">
+  <div class="hero-bgfx" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>AI video production agency · Chennai, India</p>
+      <h1 class="hero-title reveal"><span class="sr">DS Creative Studio, AI video production company in Chennai: </span>AI ad films for brands <span class="serif">that want to be seen.</span></h1>
+      <p class="hero-sub reveal">We script, generate, edit and colour grade product ads, brand films and social videos for brands across India. AI builds the scenes, people direct the film, and there's no shoot to book.</p>
+      <div class="btn-row reveal">{btn('Start a project', '#contact')}{btn('See the work', '#work', 'ghost')}</div>
+      <ul class="hero-trust reveal"><li>Script before we generate</li><li>Quote before any work starts</li><li>English · தமிழ் · हिन्दी</li></ul>
+    </div>
+    <div class="hero-reel" aria-label="Recent product ads">{hero_reel}</div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">{tick}{tick}</div></div>
 
-<section class="studio band-ivory" id="studio" aria-labelledby="studio-h">
-  <div class="wrap">
-    <p class="label reveal">The studio</p>
-    <h2 class="statement" id="studio-h">An AI video agency for <strong>brands that need to be seen</strong>, and the stories worth <strong>replaying</strong>.</h2>
-    <div class="studio-row">
-      <p class="reveal"><strong>{e(B['name'])}</strong> is an AI video production company in Chennai and an <a class="ul" href="{ag_url()}">AI video production agency</a> for brands across India. You bring the product and the goal. We write the idea and script, generate the scenes, sets and product shots, then edit, score and colour grade the film by hand, with no crew, location or studio shoot to pay for. We work in English, Tamil and Hindi from <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a>, and deliver online across India and abroad.</p>
-      <div class="tcs reveal">
-        <div class="tc"><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Films on the reel</span></div>
-        <div class="tc"><b data-count="{len(B['languages'])}">{len(B['languages'])}</b><span>Languages</span></div>
-        <div class="tc"><b>0</b><span>Shoot days needed</span></div>
+<section class="intro band-light" id="studio" aria-labelledby="studio-h">
+  <div class="wrap intro-grid">
+    <div>
+      <p class="label reveal">The studio</p>
+      <h2 class="statement reveal" id="studio-h">An AI video agency for brands that need to be seen, <span class="serif">and stories worth replaying.</span></h2>
+    </div>
+    <div class="intro-side">
+      <p class="reveal"><strong>{e(B['name'])}</strong> is an AI video production company in Chennai and an <a class="ul" href="{ag_url()}">AI video production agency</a> for brands across India. You bring the product and the goal. We write the idea and script, generate the scenes, sets and product shots, then edit, score and colour grade the film by hand. We work in English, Tamil and Hindi from <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a>, and deliver online across India and abroad.</p>
+      <div class="stats reveal">
+        <div><b>{len(FILMS)}</b><span>Films on the reel</span></div>
+        <div><b>{len(B['languages'])}</b><span>Languages</span></div>
+        <div><b>0</b><span>Shoot days needed</span></div>
       </div>
     </div>
   </div>
@@ -450,7 +445,8 @@ def build_home():
 <section class="work" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head row">
-      <div><p class="label reveal">Selected work</p><h2 class="h2 reveal" id="work-h">Films we've made.</h2><p class="muted reveal work-note">Ads marked "Concept ad" are our own concept work with well-known brand names. They weren't made for or approved by those brands.</p></div>
+      <div><p class="label reveal">Selected work</p><h2 class="h2 reveal" id="work-h">Films we've made.</h2>
+        <p class="muted reveal work-note">Ads marked "Concept ad" are our own concept work with well-known brand names. They weren't made for or approved by those brands.</p></div>
       <a class="yt-link reveal" href="{B['sameAs'][0]}" target="_blank" rel="noopener">Full channel on YouTube ↗</a>
     </div>
     <div class="filters scroll" id="filters" role="tablist" aria-label="Filter films by service">{chip_html}</div>
@@ -460,50 +456,38 @@ def build_home():
 
 <section class="services" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sec-head row"><div><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">What we make<br>for you.</h2></div>
-      <p class="muted reveal" style="max-width:34ch;margin:0">Ads and brand films are our main work. We also make occasion films for families. Each service has its own page with examples and answers.</p></div>
-    <div class="srows">{svc_rows}</div>
+    <div class="sec-head row"><div><p class="label reveal">Services</p><h2 class="h2 reveal" id="svc-h">What we make <span class="serif">for you.</span></h2></div>
+      <p class="muted reveal sec-aside">Ads and brand films are our main work. We also make occasion films for families. Each service has its own page with examples and answers.</p></div>
+    <p class="sgroup reveal"><b>For brands &amp; artists</b><span>Our main work</span></p>
+    <div class="scards two">{''.join(svc_card(s, True) for s in brand_svcs)}</div>
+    <p class="sgroup reveal"><b>For families &amp; occasions</b><span>Invitations, birthdays, tributes</span></p>
+    <div class="scards">{''.join(svc_card(s) for s in occ_svcs)}</div>
   </div>
-  <div class="sfloat" aria-hidden="true"><img alt=""></div>
 </section>
 
-<section class="band-ivory sec-pad cmp-home" id="compare" aria-labelledby="cmp-h"><div class="wrap">
-  <div class="sec-head row"><div><p class="label reveal">AI vs a shoot</p><h2 class="h2 reveal" id="cmp-h">Same film. <span class="acc">No shoot day.</span></h2></div>
-    <p class="muted reveal" style="max-width:36ch;margin:0">What changes when AI builds the scenes and people make the film.</p></div>
+<section class="band-light sec-pad cmp-home" id="compare" aria-labelledby="cmp-h"><div class="wrap">
+  <div class="sec-head row"><div><p class="label reveal">AI vs a shoot</p><h2 class="h2 reveal" id="cmp-h">Same film. <span class="serif">No shoot day.</span></h2></div>
+    <p class="muted reveal sec-aside">What changes when AI builds the scenes and people make the film.</p></div>
   <div class="cmp-wrap reveal"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">AI video with DS</th><th scope="col">Traditional shoot</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 </div></section>
 
-<section class="ai-way" id="ai" aria-labelledby="ai-h">
+<section class="why" id="ai" aria-labelledby="ai-h">
   <div class="wrap">
-    <div class="ai-head">
-      <p class="label reveal">Why brands use us</p>
-      <h2 class="h2 reveal" id="ai-h">AI builds the world. <span class="acc">People make the film.</span></h2>
-    </div>
-    <ol class="ai-grid">
-      <li class="ai-card reveal"><span class="ai-n">01</span><h3>No shoot to book</h3><p>Studios, streets, rooftops, outer space: generative AI creates the set, the light and the product shots, so there's no crew, location or props to pay for.</p></li>
-      <li class="ai-card reveal"><span class="ai-n">02</span><h3>From your product photos</h3><p>Send product photos, your logo or a few clips. We keep the product, colours and characters the same from the first shot to the last.</p></li>
-      <li class="ai-card reveal"><span class="ai-n">03</span><h3>Every format from one project</h3><p>Vertical 9:16 for Reels and Shorts, 16:9 for YouTube, square and 4:5 for ads, and versions in English, Tamil or Hindi.</p></li>
-      <li class="ai-card reveal"><span class="ai-n">04</span><h3>Directed by people</h3><p>Every film is scripted, storyboarded, edited to the beat and colour graded by hand. We never imitate real celebrities, and we tell you which parts are AI-generated. <a class="ul" href="{ag_url()}">How AI video production works</a>.</p></li>
-    </ol>
+    <div class="sec-head"><p class="label reveal">Why brands use us</p><h2 class="h2 reveal" id="ai-h">AI builds the world. <span class="serif">People make the film.</span></h2></div>
+    <ol class="wgrid">{why_html}</ol>
+    <p class="muted reveal why-more">Want the detail? Read <a class="ul" href="{ag_url()}">how AI video production works</a>.</p>
   </div>
 </section>
 
-
-
-
-<section class="process band-ivory" id="process" aria-labelledby="proc-h">
+<section class="process band-light sec-pad" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">From your brief<br>to the final cut.</h2></div>
-    <div class="tline"><div class="ruler" aria-hidden="true">{ruler}</div><ol class="clips">{steps}</ol><span class="phead" aria-hidden="true"><b class="ptc">00:00:00</b></span></div>
+    <div class="sec-head"><p class="label reveal">How it works</p><h2 class="h2 reveal" id="proc-h">From your brief <span class="serif">to the final cut.</span></h2></div>
+    <ol class="steps">{steps}</ol>
   </div>
-</section>
-
-<section class="attrs" aria-label="Brand attributes">
-  <div class="attr-row" id="attrRow" aria-hidden="true"><span>Brief</span><i></i><span>Script</span><i></i><span>Generate</span><i></i><span class="acc">Grade</span><i></i><span>Deliver</span><i></i><span>Brief</span></div>
 </section>
 
 {guides_band(p, [g for g in GUIDES if g["slug"] in ("how-to-choose-an-ai-video-production-company", "amazon-product-video-guide", "custom-video-cost-factors")] or GUIDES[:3], "Answers before you book")}
-<section class="faq" id="faq" aria-labelledby="faq-h">
+<section class="faq sec-pad" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div><p class="label reveal">FAQ</p><h2 class="h2 reveal" id="faq-h">Questions brands ask before starting.</h2>
       <p class="muted reveal">Can't see yours? Ask on WhatsApp at {e(B['phoneDisplay'])}.</p></div>
@@ -514,28 +498,25 @@ def build_home():
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact-grid">
     <div class="contact-l">
-      <p class="label reveal">Contact</p>
-      <h2 class="h2 big reveal" id="contact-h">Let's make your<br><span class="acc">next ad.</span></h2>
+      <p class="label reveal">Start a project</p>
+      <h2 class="h2 big reveal" id="contact-h">Let's make your <span class="serif">next ad.</span></h2>
       <p class="reveal muted">Tell us what the video is for, where it will run and when you need it. We reply with an idea, a timeline and a price.</p>
       {contact_cards(p)}
-      <p class="nap reveal"><b>{e(B['name'])}</b><br><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a><br>{e(B['phoneDisplay'])} · {e(B['email'])}</p>
+      <p class="nap reveal"><b>{e(B['name'])}</b><br><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a><br>{e(B.get('hoursText', ''))}</p>
     </div>
-    <form class="slate reveal" id="form" novalidate>
-      <div class="clapper" aria-hidden="true"><span class="clap top"></span><span class="clap bot"></span></div>
-      <div class="slate-body">
-        <div class="sl-head"><h3>Start a project</h3><span>Prod. DS Creative Studio</span></div>
-        <div class="sl-grid">
-          <label class="cell"><span class="k">Your name</span><input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label class="cell"><span class="k">Brand or company</span><input id="fBrand" name="brand" autocomplete="organization" placeholder="Optional"></label>
-          <label class="cell"><span class="k">Phone / WhatsApp</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
-          <label class="cell"><span class="k">Video type</span><select id="fType" name="type">{opts}</select></label>
-          <label class="cell"><span class="k">Where it will run</span><select id="fWhere" name="where"><option>Instagram &amp; Facebook</option><option>YouTube</option><option>Amazon / e-commerce</option><option>Ads on several platforms</option><option>TV, cinema or event screen</option><option>Not sure yet</option></select></label>
-          <label class="cell"><span class="k">Needed by</span><input id="fDate" name="date" type="date"></label>
-        </div>
-        <label class="cell wide"><span class="k">Brief</span><textarea id="fMsg" name="message" rows="3" placeholder="What's the video for, where will it run, what do you have (product photos, logo, footage)…"></textarea></label>
-        <div class="f-actions">{btn('Send on WhatsApp', '', '', 'type="submit" data-via="wa"', 'button')}{btn('Send by email', '', 'ghost', 'type="submit" data-via="mail"', 'button')}</div>
-        <p class="f-note" id="fNote" role="status"></p>
+    <form class="brief reveal" id="form" novalidate>
+      <div class="brief-head"><h3>Project brief</h3><span>Takes a minute</span></div>
+      <div class="sl-grid">
+        <label class="cell"><span class="k">Your name</span><input id="fName" name="name" autocomplete="name" required placeholder="Your name"></label>
+        <label class="cell"><span class="k">Brand or company</span><input id="fBrand" name="brand" autocomplete="organization" placeholder="Optional"></label>
+        <label class="cell"><span class="k">Phone / WhatsApp</span><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
+        <label class="cell"><span class="k">Video type</span><select id="fType" name="type">{opts}</select></label>
+        <label class="cell"><span class="k">Where it will run</span><select id="fWhere" name="where"><option>Instagram &amp; Facebook</option><option>YouTube</option><option>Amazon / e-commerce</option><option>Ads on several platforms</option><option>TV, cinema or event screen</option><option>Not sure yet</option></select></label>
+        <label class="cell"><span class="k">Needed by</span><input id="fDate" name="date" type="date"></label>
       </div>
+      <label class="cell wide"><span class="k">Brief</span><textarea id="fMsg" name="message" rows="4" placeholder="What's the video for, where will it run, what do you have (product photos, logo, footage)…"></textarea></label>
+      <div class="f-actions">{btn('Send on WhatsApp', '', '', 'type="submit" data-via="wa"', 'button')}{btn('Send by email', '', 'ghost', 'type="submit" data-via="mail"', 'button')}</div>
+      <p class="f-note" id="fNote" role="status"></p>
     </form>
   </div>
 </section>
@@ -543,10 +524,10 @@ def build_home():
 </main>
 """
     graph = [org(), website(),
-             {"@type": "WebPage", "@id": f"{URL}/#webpage", "url": f"{URL}/", "name": f"{B['name']} — {B['tagline']}", "isPartOf": {"@id": f"{URL}/#website"},
+             {"@type": "WebPage", "@id": f"{URL}/#webpage", "url": f"{URL}/", "name": f"{B['name']}, {B['tagline']}", "isPartOf": {"@id": f"{URL}/#website"},
               "about": {"@id": f"{URL}/#business"}, "primaryImageOfPage": f"{URL}/assets/og-image.jpg", "inLanguage": "en-IN", "dateModified": TODAY,
-              "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".statement", ".studio-row p"]}},
-             {"@type": "ItemList", "name": "Portfolio films", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{film_url(f)}", "name": f["t"]} for i, f in enumerate(FILMS)]},
+              "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".statement", ".intro-side p"]}},
+             {"@type": "ItemList", "name": "Portfolio films", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{film_url(f)}", "name": f["t"]} for i, f in enumerate(home_films)]},
              faq_ld(D["faqs"], f"{URL}/")]
     page("", body, p, "AI Video Production Company in Chennai | DS Creative Studio",
          "AI video production company in Chennai: AI product ads for brands and Amazon sellers, plus cinematic birthday, wedding, lyric and tribute films. +91 63834 50233",
@@ -666,7 +647,7 @@ def build_film(f, i):
 
 def build_404():
     body = f"""<main id="main"><section class="page-hero center">{vf('NO SIGNAL', ('404',), 'DS-CAM A')}<div class="wrap">
-<p class="label">404</p><h1 class="h1">This frame is missing.</h1>
+<p class="label">404</p><h1 class="h1">This page is missing.</h1>
 <p class="lead">The page you're looking for isn't here. Try the portfolio or get in touch.</p>
 <div class="btn-row">{btn('See our work', URL + '/#work')}{btn('Contact', URL + '/#contact', 'ghost')}</div>
 </div></section></main>
@@ -796,7 +777,7 @@ def build_location(l):
     films = [f for f in FILMS if f["s"] in l["popular"]][:8]
     cards = "".join(f"""<a class="srow reveal" href="{p}{svc_url(s)}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span>
       <span class="thumb" aria-hidden="true"><img src="{p}{film_img(next(f for f in FILMS if f['s'] == s['id']))}" alt="" loading="lazy"></span>
-      <h3>{e(s['name'])} videos in {e(l['name'])}</h3><p>{e(s['desc'])}</p><span class="go">View<i aria-hidden="true">{ARROW}</i></span></a>""" for s in pop)
+      <h3>{e(svid(s))} in {e(l['name'])}</h3><p>{e(s['desc'])}</p><span class="go">View<i aria-hidden="true">{ARROW}</i></span></a>""" for s in pop)
     others = "".join(f'<a class="chip" href="{p}{loc_url(o)}">{e(o["name"])}</a>' for o in LOCS if o is not l)
     body = f"""<main id="main">
 <section class="page-hero">{vf('LOCATION', ('13.0°N', '80.1°E'), e(l['name']).upper())}<div class="wrap">

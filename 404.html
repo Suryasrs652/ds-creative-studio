@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <script>
 (function(){
   var GID='GTM-MM2PHZBJ', CID='zvmt1u6uh4', K='ds-consent', c=null;
@@ -22,7 +23,7 @@
   function banner(){
     var old=document.getElementById('ck'); if(old) old.remove();
     var b=document.createElement('div'); b.id='ck'; b.className='ck'; b.setAttribute('role','dialog'); b.setAttribute('aria-live','polite'); b.setAttribute('aria-label','Cookie choice');
-    b.innerHTML='<p class="ck-tag">Cookies · Take 1</p><p class="ck-txt">We use Google Analytics and Microsoft Clarity cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
+    b.innerHTML='<p class="ck-tag">Cookies</p><p class="ck-txt">We use Google Analytics and Microsoft Clarity cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
     b.querySelector('.yes').onclick=function(){ save('granted'); load(); close(); };
     b.querySelector('.no').onclick=function(){ var had=window.__dsAn; save('denied'); clear(); close(); if(had) location.reload(); };
     function close(){ b.classList.add('out'); setTimeout(function(){ b.remove(); },350); }
@@ -47,7 +48,7 @@
 <meta name="geo.position" content="12.9516;80.1462"><meta name="ICBM" content="12.9516, 80.1462">
 
 
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DS Creative Studio">
 <meta property="og:locale" content="en_IN">
@@ -67,49 +68,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://suryasrs652.github.io/ds-creative-studio/css/style.css?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://suryasrs652.github.io/ds-creative-studio/css/style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="shutter" aria-hidden="true"><i></i><i></i></div>
-<div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
-<header class="nav" id="nav">
+<header class="nav" id="nav"><div class="nav-in">
   <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#top" class="brand" aria-label="DS Creative Studio home">
-    <img src="https://suryasrs652.github.io/ds-creative-studio/assets/logo-mark-white.png" alt="DS Creative Studio logo" width="30" height="32">
-    <span>DS Studio</span>
+    <img src="https://suryasrs652.github.io/ds-creative-studio/assets/logo-mark-white.png" alt="DS Creative Studio logo" width="26" height="28">
+    <span>DS Creative Studio</span>
   </a>
-  <span class="rec" aria-hidden="true"><i></i>REC <b class="tcode">00:00:00</b></span>
   <nav class="links" id="links" aria-label="Main">
-    <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#work"><span class="bt"><span data-t="Work">Work</span></span></a>
-    <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#services"><span class="bt"><span data-t="Services">Services</span></span></a>
-    <a href="https://suryasrs652.github.io/ds-creative-studio/guides/"><span class="bt"><span data-t="Guides">Guides</span></span></a>
-    <a href="https://suryasrs652.github.io/ds-creative-studio/about/"><span class="bt"><span data-t="About">About</span></span></a>
-    <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#contact"><span class="bt"><span data-t="Contact">Contact</span></span></a>
+    <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#work">Work</a>
+    <a href="https://suryasrs652.github.io/ds-creative-studio/index.html#services">Services</a>
+    <a href="https://suryasrs652.github.io/ds-creative-studio/ai-video-production-agency/">Agency</a>
+    <a href="https://suryasrs652.github.io/ds-creative-studio/guides/">Guides</a>
+    <a href="https://suryasrs652.github.io/ds-creative-studio/about/">About</a>
+    <a class="links-cta" href="https://suryasrs652.github.io/ds-creative-studio/index.html#contact">Start a project</a>
   </nav>
-  <a class="btn sm nav-cta" href="https://suryasrs652.github.io/ds-creative-studio/index.html#contact" ><span class="bt"><span data-t="Start a project">Start a project</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-</header>
-<main id="main"><section class="page-hero center"><div class="vf" aria-hidden="true"><span class="thirds"></span><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="tl"><i></i>NO SIGNAL <b class="tcode">00:00:00:00</b></span><span class="tr"><span>404</span></span><span class="bl">DS-CAM A</span><span class="br">86% <span class="bat"></span></span></div><div class="wrap">
-<p class="label">404</p><h1 class="h1">This frame is missing.</h1>
+  <a class="btn sm nav-cta" href="https://suryasrs652.github.io/ds-creative-studio/index.html#contact" ><span>Start a project</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
+<main id="main"><section class="page-hero center"><div class="wrap">
+<p class="label">404</p><h1 class="h1">This page is missing.</h1>
 <p class="lead">The page you're looking for isn't here. Try the portfolio or get in touch.</p>
-<div class="btn-row"><a class="btn " href="https://suryasrs652.github.io/ds-creative-studio/#work" ><span class="bt"><span data-t="See our work">See our work</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ghost" href="https://suryasrs652.github.io/ds-creative-studio/#contact" ><span class="bt"><span data-t="Contact">Contact</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+<div class="btn-row"><a class="btn " href="https://suryasrs652.github.io/ds-creative-studio/#work" ><span>See our work</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ghost" href="https://suryasrs652.github.io/ds-creative-studio/#contact" ><span>Contact</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
 </div></section></main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <div class="foot-brand">
-        <img src="https://suryasrs652.github.io/ds-creative-studio/assets/logo-mark-white.png" alt="DS Creative Studio logo" width="46" height="49" loading="lazy">
-        <div><b>DS Creative Studio</b><span>Design with purpose.</span></div>
-      </div>
+<footer class="foot"><div class="wrap">
+  <div class="foot-cta">
+      <h2>Have something to launch? <span class="serif">Let's make the film.</span></h2>
+      <div class="btn-row"><a class="btn " href="https://suryasrs652.github.io/ds-creative-studio/index.html#contact" ><span>Start a project</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ghost" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span>WhatsApp us</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
     </div>
-    <div><h4>Services</h4><nav class="foot-links" aria-label="Services"><a href="https://suryasrs652.github.io/ds-creative-studio/services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/kids-birthday-video/">Kids Birthday Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav></div>
-    <div><h4>Studio</h4><nav class="foot-links one" aria-label="Studio">
-      <a href="https://suryasrs652.github.io/ds-creative-studio/about/">About DS Creative Studio</a><a href="https://suryasrs652.github.io/ds-creative-studio/ai-video-production-agency/">AI video production agency</a><a href="https://suryasrs652.github.io/ds-creative-studio/guides/">Video guides</a>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="https://suryasrs652.github.io/ds-creative-studio/assets/logo-mark-white.png" alt="DS Creative Studio logo" width="40" height="43" loading="lazy">
+      <b>DS Creative Studio</b>
+      <p>AI video production agency in Chennai. Product ads, brand films and social video for brands across India.</p>
+    </div>
+    <div><h4>Services</h4><nav class="foot-links" aria-label="Services"><a href="https://suryasrs652.github.io/ds-creative-studio/services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/kids-birthday-video/">Kids Birthday Videos</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="https://suryasrs652.github.io/ds-creative-studio/services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav></div>
+    <div><h4>Studio</h4><nav class="foot-links" aria-label="Studio">
+      <a href="https://suryasrs652.github.io/ds-creative-studio/ai-video-production-agency/">AI video production agency</a><a href="https://suryasrs652.github.io/ds-creative-studio/about/">About DS Creative Studio</a><a href="https://suryasrs652.github.io/ds-creative-studio/guides/">Video guides</a>
       <a href="https://suryasrs652.github.io/ds-creative-studio/video-editing-chromepet/">Video editing in Chromepet</a><a href="https://suryasrs652.github.io/ds-creative-studio/video-editing-tambaram/">Video editing in Tambaram</a><a href="https://suryasrs652.github.io/ds-creative-studio/video-editing-pallavaram/">Video editing in Pallavaram</a><a href="https://suryasrs652.github.io/ds-creative-studio/video-editing-chennai/">Video editing in Chennai</a>
     </nav></div>
     <div><h4>Contact</h4>
-    <address>
+    <address class="foot-links">
       <a href="tel:+91-6383450233">+91 63834 50233</a>
       <a href="mailto:spilanth78@gmail.com">spilanth78@gmail.com</a>
       <a href="https://wa.me/916383450233" target="_blank" rel="noopener">WhatsApp</a>
@@ -119,9 +121,9 @@
       
     </address></div>
   </div>
-  <p class="giant" aria-hidden="true">DS STUDIO</p>
-  <div class="foot-base"><span>© 2026 DS Creative Studio · That's a wrap.</span><span><a href="https://suryasrs652.github.io/ds-creative-studio/index.html#faq">FAQ</a> · <a href="https://suryasrs652.github.io/ds-creative-studio/llms.txt">llms.txt</a> · <a href="https://suryasrs652.github.io/ds-creative-studio/sitemap.xml">Sitemap</a> · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button></span></div>
-</footer>
-<script src="https://suryasrs652.github.io/ds-creative-studio/js/ui.js?v=16" defer></script>
+  <p class="giant" aria-hidden="true">DS Creative Studio</p>
+  <div class="foot-base"><span>© 2026 DS Creative Studio · Design with purpose.</span><span><a href="https://suryasrs652.github.io/ds-creative-studio/index.html#faq">FAQ</a> · <a href="https://suryasrs652.github.io/ds-creative-studio/llms.txt">llms.txt</a> · <a href="https://suryasrs652.github.io/ds-creative-studio/sitemap.xml">Sitemap</a> · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button></span></div>
+</div></footer>
+<script src="https://suryasrs652.github.io/ds-creative-studio/js/ui.js?v=17" defer></script>
 </body>
 </html>

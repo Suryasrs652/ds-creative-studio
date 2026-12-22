@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <script>
 (function(){
   var GID='GTM-MM2PHZBJ', CID='zvmt1u6uh4', K='ds-consent', c=null;
@@ -22,7 +23,7 @@
   function banner(){
     var old=document.getElementById('ck'); if(old) old.remove();
     var b=document.createElement('div'); b.id='ck'; b.className='ck'; b.setAttribute('role','dialog'); b.setAttribute('aria-live','polite'); b.setAttribute('aria-label','Cookie choice');
-    b.innerHTML='<p class="ck-tag">Cookies · Take 1</p><p class="ck-txt">We use Google Analytics and Microsoft Clarity cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
+    b.innerHTML='<p class="ck-tag">Cookies</p><p class="ck-txt">We use Google Analytics and Microsoft Clarity cookies to see which films and pages people enjoy, so we can make the site better. Nothing is shared for ads. Is that okay?</p><div class="ck-row"><button type="button" class="ck-btn yes">Accept</button><button type="button" class="ck-btn no">Decline</button></div>';
     b.querySelector('.yes').onclick=function(){ save('granted'); load(); close(); };
     b.querySelector('.no').onclick=function(){ var had=window.__dsAn; save('denied'); clear(); close(); if(had) location.reload(); };
     function close(){ b.classList.add('out'); setTimeout(function(){ b.remove(); },350); }
@@ -47,7 +48,7 @@
 <meta name="geo.position" content="12.9516;80.1462"><meta name="ICBM" content="12.9516, 80.1462">
 
 
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DS Creative Studio">
 <meta property="og:locale" content="en_IN">
@@ -67,8 +68,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=17">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -318,26 +319,24 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="shutter" aria-hidden="true"><i></i><i></i></div>
-<div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
-<header class="nav" id="nav">
+<header class="nav" id="nav"><div class="nav-in">
   <a href="../index.html#top" class="brand" aria-label="DS Creative Studio home">
-    <img src="../assets/logo-mark-white.png" alt="DS Creative Studio logo" width="30" height="32">
-    <span>DS Studio</span>
+    <img src="../assets/logo-mark-white.png" alt="DS Creative Studio logo" width="26" height="28">
+    <span>DS Creative Studio</span>
   </a>
-  <span class="rec" aria-hidden="true"><i></i>REC <b class="tcode">00:00:00</b></span>
   <nav class="links" id="links" aria-label="Main">
-    <a href="../index.html#work"><span class="bt"><span data-t="Work">Work</span></span></a>
-    <a href="../index.html#services"><span class="bt"><span data-t="Services">Services</span></span></a>
-    <a href="../guides/"><span class="bt"><span data-t="Guides">Guides</span></span></a>
-    <a href="../about/"><span class="bt"><span data-t="About">About</span></span></a>
-    <a href="../index.html#contact"><span class="bt"><span data-t="Contact">Contact</span></span></a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#services">Services</a>
+    <a href="../ai-video-production-agency/">Agency</a>
+    <a href="../guides/">Guides</a>
+    <a href="../about/">About</a>
+    <a class="links-cta" href="../index.html#contact">Start a project</a>
   </nav>
-  <a class="btn sm nav-cta" href="../index.html#contact" ><span class="bt"><span data-t="Start a project">Start a project</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-</header>
+  <a class="btn sm nav-cta" href="../index.html#contact" ><span>Start a project</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
 <main id="main">
-<section class="page-hero"><div class="vf" aria-hidden="true"><span class="thirds"></span><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="tl"><i></i>ABOUT <b class="tcode">00:00:00:00</b></span><span class="tr"><span>EST. CHENNAI</span></span><span class="bl">DS-CAM A</span><span class="br">86% <span class="bat"></span></span></div><div class="wrap">
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
   <h1 class="h1">About DS Creative Studio</h1>
   <div class="answer"><b>In one line</b><p>DS Creative Studio is an AI video production agency in Chromepet, Chennai, working with brands across India. It scripts, generates, edits and colour grades product ads, brand and concept films, social video for Reels and Shorts, Amazon listing videos, and music and lyric videos, with generative AI creating the scenes and people directing every film. The studio also makes wedding invitation, birthday and tribute videos for families. Videos are delivered online in vertical (9:16) and widescreen (16:9) formats, in English, Tamil and Hindi.</p></div>
@@ -359,27 +358,30 @@
   <div class="gcards"><a class="gcard reveal" href="../guides/wedding-invitation-video-checklist/"><small>Wedding · guide</small><h3>What to Send for a Wedding Invitation Video: A Complete Checklist</h3><p>To make a wedding invitation video, send the couple&#x27;s names, the date, time and venue of each function, the family names to include, 5–15 clear…</p><span class="go">Read the answer<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="gcard reveal" href="../guides/kids-birthday-video-theme-ideas/"><small>Kids birthday · guide</small><h3>12 Kids Birthday Video Theme Ideas Children Love</h3><p>The most popular kids birthday video themes are superheroes, secret agents, space missions, jungle safaris, princess fairy tales, cartoon worlds,…</p><span class="go">Read the answer<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a><a class="gcard reveal" href="../guides/amazon-product-video-guide/"><small>Product ads · guide</small><h3>How to Make an Amazon Product Video That Sells</h3><p>A good Amazon product video shows the product clearly in the first two seconds, demonstrates the main benefit in use, adds short on-screen captions…</p><span class="go">Read the answer<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a></div>
 </div></section>
 
-<section class="cta-band band-verm"><div class="wrap cta-in">
+<section class="cta-band"><div class="wrap"><div class="cta-in">
   <h2 class="h2">Let&#x27;s make your next ad.</h2>
-  <div class="btn-row"><a class="btn dark" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span class="bt"><span data-t="WhatsApp us">WhatsApp us</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ink" href="tel:+91-6383450233" ><span class="bt"><span data-t="Call +91 63834 50233">Call +91 63834 50233</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-</div></section>
+  <div class="btn-row"><a class="btn dark" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span>WhatsApp us</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ink" href="tel:+91-6383450233" ><span>Call +91 63834 50233</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+</div></div></section>
 
 </main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <div class="foot-brand">
-        <img src="../assets/logo-mark-white.png" alt="DS Creative Studio logo" width="46" height="49" loading="lazy">
-        <div><b>DS Creative Studio</b><span>Design with purpose.</span></div>
-      </div>
+<footer class="foot"><div class="wrap">
+  <div class="foot-cta">
+      <h2>Have something to launch? <span class="serif">Let's make the film.</span></h2>
+      <div class="btn-row"><a class="btn " href="../index.html#contact" ><span>Start a project</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn ghost" href="https://wa.me/916383450233" target="_blank" rel="noopener"><span>WhatsApp us</span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
     </div>
-    <div><h4>Services</h4><nav class="foot-links" aria-label="Services"><a href="../services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="../services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="../services/kids-birthday-video/">Kids Birthday Videos</a><a href="../services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="../services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="../services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="../services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav></div>
-    <div><h4>Studio</h4><nav class="foot-links one" aria-label="Studio">
-      <a href="../about/">About DS Creative Studio</a><a href="../ai-video-production-agency/">AI video production agency</a><a href="../guides/">Video guides</a>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="../assets/logo-mark-white.png" alt="DS Creative Studio logo" width="40" height="43" loading="lazy">
+      <b>DS Creative Studio</b>
+      <p>AI video production agency in Chennai. Product ads, brand films and social video for brands across India.</p>
+    </div>
+    <div><h4>Services</h4><nav class="foot-links" aria-label="Services"><a href="../services/amazon-product-video/">Amazon Product Showcase Videos &amp; Product Ad Films</a><a href="../services/lyric-music-video/">Lyric Videos &amp; Music Videos</a><a href="../services/wedding-invitation-video/">Wedding Invitation, Save-the-Date &amp; Anniversary Videos</a><a href="../services/kids-birthday-video/">Kids Birthday Videos</a><a href="../services/birthday-video-for-her/">Cinematic Birthday Videos for Her</a><a href="../services/birthday-video-for-him/">Cinematic Birthday Videos for Him</a><a href="../services/tribute-memorial-video/">Tribute &amp; Memorial Videos</a></nav></div>
+    <div><h4>Studio</h4><nav class="foot-links" aria-label="Studio">
+      <a href="../ai-video-production-agency/">AI video production agency</a><a href="../about/">About DS Creative Studio</a><a href="../guides/">Video guides</a>
       <a href="../video-editing-chromepet/">Video editing in Chromepet</a><a href="../video-editing-tambaram/">Video editing in Tambaram</a><a href="../video-editing-pallavaram/">Video editing in Pallavaram</a><a href="../video-editing-chennai/">Video editing in Chennai</a>
     </nav></div>
     <div><h4>Contact</h4>
-    <address>
+    <address class="foot-links">
       <a href="tel:+91-6383450233">+91 63834 50233</a>
       <a href="mailto:spilanth78@gmail.com">spilanth78@gmail.com</a>
       <a href="https://wa.me/916383450233" target="_blank" rel="noopener">WhatsApp</a>
@@ -389,9 +391,9 @@
       
     </address></div>
   </div>
-  <p class="giant" aria-hidden="true">DS STUDIO</p>
-  <div class="foot-base"><span>© 2026 DS Creative Studio · That's a wrap.</span><span><a href="../index.html#faq">FAQ</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a> · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button></span></div>
-</footer>
+  <p class="giant" aria-hidden="true">DS Creative Studio</p>
+  <div class="foot-base"><span>© 2026 DS Creative Studio · Design with purpose.</span><span><a href="../index.html#faq">FAQ</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a> · <button type="button" class="ck-link" onclick="window.dsCookies&&dsCookies()">Cookie settings</button></span></div>
+</div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
   <div class="m-back" data-close></div>
   <div class="m-box">
@@ -399,10 +401,10 @@
     <div class="m-frame" id="mFrame"></div>
     <div class="m-meta">
       <div><small id="mCat"></small><h2 id="mTitle"></h2></div>
-      <div class="m-acts"><a id="mPage" class="btn sm ghost"><span class="bt"><span data-t="Details">Details</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a id="mLink" class="btn sm" target="_blank" rel="noopener"><span class="bt"><span data-t="YouTube">YouTube</span></span><i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      <div class="m-acts"><a id="mPage" class="btn sm ghost">Details<i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a id="mLink" class="btn sm" target="_blank" rel="noopener">YouTube<i class="ba" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
     </div>
   </div>
 </div>
-<script src="../js/ui.js?v=16" defer></script>
+<script src="../js/ui.js?v=17" defer></script>
 </body>
 </html>
