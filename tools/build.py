@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "16"  # asset cache-buster
+V = "17"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -387,6 +387,8 @@ def build_home():
     svc_rows = "".join(f"""<a class="srow" data-s="{s['id']}" href="{svc_url(s)}">
       <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p>
       <span class="go">{sum(f['s'] == s['id'] for f in FILMS)} film{'s' if sum(f['s'] == s['id'] for f in FILMS) > 1 else ''}<i aria-hidden="true">{ARROW}</i></span></a>""" for s in SERVICES)
+    tint = dict(product="#EADFC8", wedding="#EED8CC", kids="#CFE2E8", women="#F3D6D3", men="#D3DAD2", musical="#DDD6E8", tribute="#E8DCB6")
+    cards = "".join(f'''<a class="card" tabindex="-1" draggable="false" style="--c:{tint.get(s['id'], '#EADFC8')}" href="{svc_url(s)}"><span class="slot"></span><b>{e(s['name'])}</b><span class="card-d">{e(s['desc'])}</span></a>''' for s in SERVICES)
     chips = [("all", "All work", len(FILMS))] + [(s["id"], s["short"], sum(f["s"] == s["id"] for f in FILMS)) for s in SERVICES]
     chip_html = "".join(f'<button class="chip" role="tab" data-f="{c}" aria-selected="{str(c == "all").lower()}">{e(n)}<sup>{k}</sup></button>' for c, n, k in chips)
     n = len(D["steps"])
@@ -431,7 +433,11 @@ def build_home():
       <h2 class="h2" id="svc-h">What we make</h2>
       <div class="srows">{svc_rows}</div>
     </div>
-    <div class="side"><div class="slot" aria-hidden="true"></div><p class="svc-cap" aria-hidden="true"></p></div>
+    <div class="side">
+      <div class="deck" aria-hidden="true">{cards}</div>
+      <div class="deck-ui"><button type="button" class="rbtn deck-prev" aria-label="Previous service card"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="deck-shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.900-1.100 3.900-2.700M13.600 9.700C14.600 8.100 15.800 7 17.500 7H21M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></svg>Shuffle</button><button type="button" class="rbtn deck-next" aria-label="Next service card">{ARROW}</button>{motion_btn()}</div>
+      <p class="sr deck-say" role="status"></p>
+    </div>
   </div>
 </section>
 

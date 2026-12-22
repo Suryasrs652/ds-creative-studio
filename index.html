@@ -68,7 +68,7 @@
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <script>window.DS_ROOT="";(function(){try{var c=document.createElement("canvas");if(!(navigator.connection&&navigator.connection.saveData)&&c.getContext("webgl2"))document.documentElement.classList.add("w3d")}catch(e){}})()</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -631,7 +631,11 @@
       <h3>Tribute &amp; Memorial</h3><p>Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.</p>
       <span class="go">2 films<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a></div>
     </div>
-    <div class="side"><div class="slot" aria-hidden="true"></div><p class="svc-cap" aria-hidden="true"></p></div>
+    <div class="side">
+      <div class="deck" aria-hidden="true"><a class="card" tabindex="-1" draggable="false" style="--c:#EADFC8" href="services/amazon-product-video/"><span class="slot"></span><b>Amazon Product Showcase</b><span class="card-d">AI-generated product films and concept ads for Amazon sellers, fashion and tech brands — no studio shoot needed, built for Shorts, Reels and listings.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#EED8CC" href="services/wedding-invitation-video/"><span class="slot"></span><b>Wedding &amp; Anniversary</b><span class="card-d">Cinematic invitations, save-the-dates and teasers that set the tone for your big day and the years after.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#CFE2E8" href="services/kids-birthday-video/"><span class="slot"></span><b>Kids Birthday</b><span class="card-d">Playful, story-driven birthday films — spies, superheroes and little adventures starring your child.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#F3D6D3" href="services/birthday-video-for-her/"><span class="slot"></span><b>Women&#x27;s Birthday</b><span class="card-d">Elegant, cinematic birthday tributes that celebrate her story, style and the people who love her.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#D3DAD2" href="services/birthday-video-for-him/"><span class="slot"></span><b>Men&#x27;s Birthday</b><span class="card-d">Bold, game-inspired and cinematic birthday edits — level up the celebration with a film made for him.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#DDD6E8" href="services/lyric-music-video/"><span class="slot"></span><b>Musical Videos</b><span class="card-d">Lyric videos and music edits with motion typography, mood grading and beat-synced cuts.</span></a><a class="card" tabindex="-1" draggable="false" style="--c:#E8DCB6" href="services/tribute-memorial-video/"><span class="slot"></span><b>Tribute &amp; Memorial</b><span class="card-d">Gentle, heartfelt remembrance videos that honour a loved one with their photos, voice and favourite songs.</span></a></div>
+      <div class="deck-ui"><button type="button" class="rbtn deck-prev" aria-label="Previous service card"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="deck-shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.900-1.100 3.900-2.700M13.600 9.700C14.600 8.100 15.800 7 17.500 7H21M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></svg>Shuffle</button><button type="button" class="rbtn deck-next" aria-label="Next service card"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="hero-pause motion-btn" aria-label="Pause 3D motion"><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <p class="sr deck-say" role="status"></p>
+    </div>
   </div>
 </section>
 
@@ -741,8 +745,8 @@
     </div>
   </div>
 </div>
-<script src="js/ui.js?v=16" defer></script>
-<script type="module" src="js/world.js?v=16"></script>
+<script src="js/ui.js?v=17" defer></script>
+<script type="module" src="js/world.js?v=17"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
