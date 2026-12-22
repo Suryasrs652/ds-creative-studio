@@ -110,18 +110,18 @@ function start() {
     st.show = async id => { st.want = id; const m = await model(id); if (st.want !== id) return; st.next = m; if (!st.cur || still) { st.out = undefined; swap(st); } dirty = 3; host.classList.add("has-3d"); };
     new IntersectionObserver(([e]) => { st.on = e.isIntersecting; dirty = 3; if (st.on && !st.want) st.show(cv.dataset.model); }, { rootMargin: "35% 0px" }).observe(cv);
     // turn it by hand
-    if (!slot.closest(".deck")) slot.addEventListener("pointerdown", e => { st.drag = e.clientX; slot.setPointerCapture(e.pointerId); });
+    slot.addEventListener("pointerdown", e => { st.drag = e.clientX; slot.setPointerCapture(e.pointerId); });
     slot.addEventListener("pointermove", e => { if (st.drag === null) return; const dx = e.clientX - st.drag; st.drag = e.clientX; st.spun += dx * .009; st.vel = dx * .009; dirty = 3; });
     for (const n of ["pointerup", "pointercancel"]) slot.addEventListener(n, () => st.drag = null);
     return st;
   });
-  function swap(st) { st.cur?.turn.removeFromParent(); st.cur = st.next; st.next = null; if (st.nextSlot) st.slot = st.nextSlot; st.scene.add(st.cur.turn); st.grow = still ? 1 : 0; st.spun = 0; st.vel = 0; const f = st.cur.foot * (st.cur.d.hang ? 1.1 : 1.3); st.contact.scale.set(f, 1, f); st.contact.material.opacity = st.cur.d.hang ? .35 : 1; }
+  function swap(st) { st.cur?.turn.removeFromParent(); st.cur = st.next; st.next = null; st.scene.add(st.cur.turn); st.grow = still ? 1 : 0; st.spun = 0; st.vel = 0; const f = st.cur.foot * (st.cur.d.hang ? 1.1 : 1.3); st.contact.scale.set(f, 1, f); st.contact.material.opacity = st.cur.d.hang ? .35 : 1; }
 
   let dirty = 3, W = 0, H = 0, last = performance.now(), t = 0, slow = 0;
   const box = el => el.getBoundingClientRect();
   function draw(st, dt) {
     const w = st.cv.clientWidth, h = st.cv.clientHeight; if (!w || !h) return;
-    if (st.next || st.hold) { st.out = Math.max(0, (st.out ?? 1) - dt * 7); if (!st.out && st.next && !st.hold) { st.out = undefined; swap(st); } }
+    if (st.next) { st.out = Math.max(0, (st.out ?? 1) - dt * 7); if (!st.out) { st.out = undefined; swap(st); } }
     const m = st.cur; if (!m) return;
     const pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (st.cv.width !== pw || st.cv.height !== ph) { st.cv.width = pw; st.cv.height = ph; }
     if (pw > W || ph > H) { W = Math.max(W, pw); H = Math.max(H, ph); renderer.setPixelRatio(1); renderer.setSize(W, H, false); }
@@ -150,11 +150,11 @@ function start() {
   $$(".motion-btn").forEach(b => { const show = () => { b.setAttribute("aria-label", still ? "Play 3D motion" : "Pause 3D motion"); b.classList.toggle("is-still", still); };
     b.addEventListener("click", () => { still = !still; dirty = 3; try { localStorage.setItem("ds-motion", still ? "paused" : "playing"); } catch {} $$(".motion-btn").forEach(x => x.dispatchEvent(new Event("sync"))); }); b.addEventListener("sync", show); show(); });
 
-  /* services: a deck of cards. The object rides on the top card; hovering a service, swiping or Shuffle moves the deck */
-  const sv = $("#services"), st = sv && stages.find(s => sv.contains(s.cv));
-  if (st) {
-    const rows = $$(".srow", sv), deck = $(".deck", sv), cards = $$(".card", deck), n = cards.length, slots = cards.map(c => $(".slot", c)), say = $(".deck-say", sv);
-    const lean = [0, 3.2, -2.6, 4.6, -4.2, 5.6, -5.4]; let order = cards.map((_, i) => i), on = 0, hands = false, seen = false, busy = 0, timer = 0;
+  /* services: a deck of film thumbnails; hovering a service, swiping or Shuffle moves the deck */
+  const sv = $("#services");
+  if (sv && $(".deck", sv)) {
+    const rows = $$(".srow", sv), deck = $(".deck", sv), cards = $$(".card", deck), n = cards.length, say = $(".deck-say", sv);
+    const lean = [0, 3.2, -2.6, 4.6, -4.2, 5.6, -5.4]; let order = cards.map((_, i) => i), on = 0, hands = false, busy = 0;
     const pose = d => `translate(${d ? (d % 2 ? 1 : -1) * (3 + d * 1.5) : 0}px,${-d * 5}px) rotate(${lean[d]}deg) scale(${1 - d * .008})`;
     const settle = () => { order.forEach((c, d) => { cards[c].style.transform = pose(d); cards[c].style.zIndex = n - d; cards[c].classList.toggle("top", !d); }); rows.forEach((r, j) => r.classList.toggle("on", j === on)); };
     const ease = "cubic-bezier(.3,.7,.2,1)";
@@ -164,11 +164,11 @@ function start() {
       const a = el.animate([{ transform: from, easing: "cubic-bezier(.4,0,.6,1)" }, { transform: via, offset: .45, easing: ease }, { transform: el.style.transform }], { duration: ms, delay, fill: "backwards" }), token = busy;
       setTimeout(() => { if (token === busy) el.style.zIndex = z[1]; }, delay + ms * .45); return a; };
     const now = c => { const t = getComputedStyle(cards[c]).transform; return t === "none" ? pose(0) : t; };
-    const begin = (i, hold) => { on = i; busy++; clearTimeout(timer); if (!still) { st.hold = true; timer = setTimeout(() => st.hold = false, hold); } st.nextSlot = slots[i]; st.show(rows[i].dataset.s); };
+    const begin = i => { on = i; busy++; };
     // deal service i to the top; the old top card goes out to one side and under the pile
     const pick = (i, dir = 1) => {
       if (i === on) return; const was = on, from = order.map((c, d) => [c, now(c), n - d]), direct = order[1] === i;
-      order = [i, ...order.filter(c => c !== i && c !== was), was]; begin(i, direct ? 170 : 300); settle(); if (still) return;
+      order = [i, ...order.filter(c => c !== i && c !== was), was]; begin(i); settle(); if (still) return;
       for (const [c, t, z] of from) {
         const to = n - order.indexOf(c);
         if (c === was) fly(c, `translate(${dir * 74}%,-3%) rotate(${dir * 13}deg)`, t, 0, 720, n + 2, to);
@@ -181,15 +181,14 @@ function start() {
       const from = order.map(c => [c, now(c)]), rest = cards.map((_, c) => c).filter(c => keep || c !== on);
       if (keep) order = [on, ...order.filter(c => c !== on)];
       else { for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; } order = [...rest, on]; }
-      if (keep) busy++; else begin(order[0], 760); settle(); if (still) return;
+      if (keep) busy++; else begin(order[0]); settle(); if (still) return;
       from.forEach(([c, t], d) => { if (keep && c === on) return; const to = order.indexOf(c), side = d % 2 ? 1 : -1;
-        fly(c, `translate(${side * (44 + d * 3)}%,${(d - 3) * 9}px) rotate(${side * (5 + d * 1.6)}deg)`, t, (n - 1 - to) * 55, 760, n - d, n - to); });
+        fly(c, `translate(${side * (side < 0 ? 24 + d * 2 : 36 + d * 3)}%,${(d - 3) * 9}px) rotate(${side * (5 + d * 1.6)}deg)`, t, (n - 1 - to) * 55, 760, n - d, n - to); });
     };
     const tell = () => { if (say) say.textContent = $("h3", rows[on]).textContent; };
     const next = d => { hands = true; d > 0 ? pick(order[1], 1) : pick(order[n - 1], -1); tell(); };
-    st.nextSlot = slots[0]; st.want = "-"; settle();
-    new IntersectionObserver(([e], ob) => { if (!e.isIntersecting) return; ob.disconnect(); seen = true; st.show(rows[on].dataset.s).then(async () => { for (const r of rows) await model(r.dataset.s).catch(() => {}); }); }, { rootMargin: "60% 0px" }).observe(sv);
-    new IntersectionObserver(([e], ob) => { if (!e.isIntersecting) return; ob.disconnect(); if (!hands) riffle(true); setInterval(() => { if (!hands && !still && st.on && document.visibilityState === "visible" && box(deck).top < innerHeight * .7 && box(deck).bottom > innerHeight * .3) pick(order[1]); }, 4200); }, { threshold: .6 }).observe(deck);
+    settle();
+    new IntersectionObserver(([e], ob) => { if (!e.isIntersecting) return; ob.disconnect(); if (!hands) riffle(true); setInterval(() => { if (!hands && !still && document.visibilityState === "visible" && box(deck).top < innerHeight * .7 && box(deck).bottom > innerHeight * .3) pick(order[1]); }, 4200); }, { threshold: .6 }).observe(deck);
     let wait = 0;
     rows.forEach((r, i) => { r.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; hands = true; clearTimeout(wait); wait = setTimeout(() => pick(i, i > on ? 1 : -1), 90); });
       r.addEventListener("pointerleave", () => clearTimeout(wait)); r.addEventListener("focus", () => { if (r.matches(":focus-visible")) { hands = true; pick(i); } }); });
@@ -199,7 +198,7 @@ function start() {
     let x0 = null, dx = 0, el = null, moved = false;
     deck.addEventListener("dragstart", e => e.preventDefault());
     deck.addEventListener("pointerdown", e => { if (e.button) return; x0 = e.clientX; dx = 0; moved = false; el = cards[on]; hands = true; });
-    addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) { if (!moved) { moved = true; busy++; el.getAnimations().forEach(a => a.cancel()); el.style.zIndex = n + 2; } el.style.transform = `translate(${dx}px,${Math.abs(dx) * -.04}px) rotate(${dx * .035}deg)`; dirty = 3; } });
+    addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) { if (!moved) { moved = true; busy++; el.getAnimations().forEach(a => a.cancel()); el.style.zIndex = n + 2; } el.style.transform = `translate(${dx}px,${Math.abs(dx) * -.04}px) rotate(${dx * .035}deg)`; } });
     const drop = e => { if (x0 === null) return; x0 = null; if (!moved) return; const go = e.type === "pointerup" && Math.abs(dx) > 70;
       if (go) { pick(order[1], Math.sign(dx)); tell(); } else { const t = el.style.transform; settle(); if (!still) el.animate([{ transform: t }, { transform: el.style.transform }], { duration: 420, easing: ease }); } };
     addEventListener("pointerup", drop); addEventListener("pointercancel", drop);

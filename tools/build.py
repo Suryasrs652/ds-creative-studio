@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "17"  # asset cache-buster
+V = "18"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -388,7 +388,13 @@ def build_home():
       <h3>{e(s['name'])}</h3><p>{e(s['desc'])}</p>
       <span class="go">{sum(f['s'] == s['id'] for f in FILMS)} film{'s' if sum(f['s'] == s['id'] for f in FILMS) > 1 else ''}<i aria-hidden="true">{ARROW}</i></span></a>""" for s in SERVICES)
     tint = dict(product="#EADFC8", wedding="#EED8CC", kids="#CFE2E8", women="#F3D6D3", men="#D3DAD2", musical="#DDD6E8", tribute="#E8DCB6")
-    cards = "".join(f'''<a class="card" tabindex="-1" draggable="false" style="--c:{tint.get(s['id'], '#EADFC8')}" href="{svc_url(s)}"><span class="slot"></span><b>{e(s['name'])}</b><span class="card-d">{e(s['desc'])}</span></a>''' for s in SERVICES)
+    def thumb(sid):
+        """The film's own thumbnail, whole. Vertical product films sit three across to fill the same 16:9 space."""
+        fs = [f for f in FILMS if f["s"] == sid]
+        tall = [f for f in fs if f["v"]]
+        pick = [tall[i] for i in (0, 2, 3)] if fs[0]["v"] and len(tall) > 3 else fs[:1]
+        return "".join(f'<img src="{film_img(f)[:-4]}.webp" alt="" loading="lazy" decoding="async" draggable="false" width="{540 if f["v"] else 960}" height="{960 if f["v"] else 540}">' for f in pick)
+    cards = "".join(f'''<a class="card" tabindex="-1" draggable="false" style="--c:{tint.get(s['id'], '#EADFC8')}" href="{svc_url(s)}"><span class="thumb">{thumb(s['id'])}</span><b>{e(s['name'])}</b><span class="card-d">{e(s['desc'])}</span></a>''' for s in SERVICES)
     chips = [("all", "All work", len(FILMS))] + [(s["id"], s["short"], sum(f["s"] == s["id"] for f in FILMS)) for s in SERVICES]
     chip_html = "".join(f'<button class="chip" role="tab" data-f="{c}" aria-selected="{str(c == "all").lower()}">{e(n)}<sup>{k}</sup></button>' for c, n, k in chips)
     n = len(D["steps"])
@@ -427,7 +433,6 @@ def build_home():
 </section>
 
 <section class="services stage3d" id="services" aria-labelledby="svc-h">
-  <canvas class="view" data-model="product" aria-hidden="true"></canvas>
   <div class="wrap duo">
     <div class="copy">
       <h2 class="h2" id="svc-h">What we make</h2>
