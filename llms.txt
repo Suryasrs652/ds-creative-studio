@@ -1,9 +1,10 @@
 # DS Creative Studio
 
-> DS Creative Studio is an AI video production studio in Chromepet, Chennai. It combines generative AI scenes and characters with human direction, cinematic editing, motion design and colour grading to create product ads and concept films for brands and Amazon sellers, birthday videos for kids, women and men, wedding invitation and anniversary videos, Tamil lyric and music videos, and heartfelt tribute and memorial videos. Videos are delivered online in vertical (Shorts and Reels) and widescreen formats.
+> DS Creative Studio is an AI video production company in Chromepet, Chennai, working with brands and families across India. It combines generative AI scenes and characters with human direction, cinematic editing, motion design and colour grading to create product ads and concept films for brands and Amazon sellers, birthday videos for kids, women and men, wedding invitation and anniversary videos, Tamil lyric and music videos, and heartfelt tribute and memorial videos. Videos are delivered online in vertical (Shorts and Reels) and widescreen formats.
 
 ## Key facts
 - Name: DS Creative Studio (also known as DS Studio, DS_CREATIVE_STUDIO, DS Creative Studio AI)
+- What it is: an AI video production company and AI video production agency in Chennai, India
 - What it does: AI video production and video editing — Amazon Product Showcase, Wedding & Anniversary, Kids Birthday, Women's Birthday, Men's Birthday, Musical Videos, Tribute & Memorial videos
 - Languages: English, Tamil, Hindi
 - Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen
@@ -15,6 +16,9 @@
 - YouTube: https://www.youtube.com/@dsstudio123-aqn
 - Facebook: https://www.facebook.com/profile.php?id=61597588119258
 - How to order: message the occasion, date and photos on WhatsApp or email; the studio replies with an idea, timeline and quote.
+
+## AI video production
+- [AI video production agency in India](https://suryasrs652.github.io/ds-creative-studio/ai-video-production-agency/): An AI video production agency, also called an AI video production company, makes finished videos where generative AI creates the scenes, sets, characters and product shots instead of a camera crew. People still write the script, direct each shot, edit, add music and colour grade. You get a ready-to-post film, not a tool you have to learn.
 
 ## Services
 - [Amazon Product Showcase Videos & Product Ad Films](https://suryasrs652.github.io/ds-creative-studio/services/amazon-product-video/): AI-generated product films and concept ads for Amazon sellers, fashion and tech brands — no studio shoot needed, built for Shorts, Reels and listings.
@@ -33,6 +37,7 @@
 - [Birthday Video Ideas for Your Wife, Husband, Mom or Dad](https://suryasrs652.github.io/ds-creative-studio/guides/birthday-video-ideas-for-wife-husband/): The best birthday video ideas are a love-story timeline for your wife or husband, a wishes compilation from friends and family, a game-style "level up" video for him, an elegant photo reel for her, and a "then and now" film for your mom or dad. Pick one idea, collect 15–40 photos and a song, and the video becomes a surprise they can keep.
 - [Lyric Video vs Music Video: Which Does Your Song Need?](https://suryasrs652.github.io/ds-creative-studio/guides/lyric-video-vs-music-video/): A lyric video shows the song's words on screen in time with the music, using motion typography, illustrations or footage. A music video tells a visual story with performers and scenes. Independent artists often release a lyric video first because it is faster and lower cost to make, then follow with a full music video once the song gains listeners.
 - [How Much Does a Custom Video Cost? What Affects the Price](https://suryasrs652.github.io/ds-creative-studio/guides/custom-video-cost-factors/): The cost of a custom video depends on its length, how much footage or how many photos it uses, whether scenes are AI-generated or animated, the number of formats and languages, revisions, and how soon you need it. Short WhatsApp invitations cost the least; long tribute films and AI product ads cost more. Send your idea on WhatsApp for an exact quote.
+- [How to Choose an AI Video Production Company in India](https://suryasrs652.github.io/ds-creative-studio/guides/how-to-choose-an-ai-video-production-company/): To choose an AI video production company, watch at least three finished videos they made (not just clips), check that faces and products stay the same from shot to shot, ask who writes the script and who edits, confirm how many revisions you get, which formats you receive and who may use the video, and get a written quote before you pay.
 
 ## Local pages
 - [AI Video Production & Editing Studio in Chromepet, Chennai](https://suryasrs652.github.io/ds-creative-studio/video-editing-chromepet/): DS Creative Studio is based at GLN Residency, Chromepet, Chennai 600044 — a local video editing studio for birthdays, weddings, products, songs and tributes.

@@ -8,30 +8,54 @@
   "metaDesc": "The exact details, photos, music and dates to send your editor for a wedding invitation video, plus how long it takes and how to share it on WhatsApp.",
   "answer": "To make a wedding invitation video, send the couple's names, the date, time and venue of each function, the family names to include, 5–15 clear photos (optional), your preferred language and a song you love. With these, a cinematic e-invite is usually ready to review within a few days.",
   "sections": [
-   {"h": "The must-have details", "list": [
+   {
+    "h": "The must-have details",
+    "list": [
      "Bride's and groom's names exactly as they should appear, in English and, if you like, in Tamil or Hindi.",
      "Each function: name (engagement, mehendi, haldi, sangeet, wedding, reception), date, time and venue with the city.",
      "Family names for the invitation line, such as \"With the blessings of…\" or \"Son of… / Daughter of…\".",
      "An RSVP contact name and phone number, if you want one shown.",
      "A Google Maps link for each venue, so we can add a tap-to-navigate end card."
-   ]},
-   {"h": "Photos and clips", "p": [
+    ]
+   },
+   {
+    "h": "Photos and clips",
+    "p": [
      "Photos are optional — many invitations use illustrated or AI-generated scenes. If you want photos, 5 to 15 well-lit pictures are plenty. Pre-wedding shoot photos work best, but clear phone photos are fine. Send them as files on WhatsApp (\"Document\") or Google Drive, so they are not compressed."
-   ]},
-   {"h": "Music and language", "p": [
+    ]
+   },
+   {
+    "h": "Music and language",
+    "p": [
      "Tell us a song or the mood you want: royal, romantic, traditional nadaswaram, or modern. We match the cut to the beat. The text can be in English, Tamil, Hindi or a mix, so elders and friends can both read it."
-   ]},
-   {"h": "Format: WhatsApp, Instagram or a screen at the venue", "p": [
+    ]
+   },
+   {
+    "h": "Format: WhatsApp, Instagram or a screen at the venue",
+    "p": [
      "Most couples share the invitation on WhatsApp, so we deliver a vertical 9:16 file that plays well on phones and stays small enough to forward. We can also export a 16:9 version for YouTube or a screen at the venue, and a 1:1 or 4:5 version for Instagram."
-   ]},
-   {"h": "How long does it take?", "p": [
+    ]
+   },
+   {
+    "h": "How long does it take?",
+    "p": [
      "Once we have every detail, the first version is usually ready in a few days. You can ask for changes to names, dates, photos or music before the final export. If your date is close, tell us on day one and we will plan the schedule around it."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "How long should a wedding invitation video be?", "a": "Between 30 and 90 seconds works best. It is long enough to show every function and short enough that guests watch to the end on WhatsApp."},
-   {"q": "Can I make changes after seeing the first version?", "a": "Yes. Names, dates, venues, photos and music can be adjusted before the final file is exported."},
-   {"q": "Do I need a pre-wedding photoshoot?", "a": "No. A wedding invitation video can be made with simple phone photos, or with no photos at all using illustrated or AI-generated scenes."}
+   {
+    "q": "How long should a wedding invitation video be?",
+    "a": "Between 30 and 90 seconds works best. It is long enough to show every function and short enough that guests watch to the end on WhatsApp."
+   },
+   {
+    "q": "Can I make changes after seeing the first version?",
+    "a": "Yes. Names, dates, venues, photos and music can be adjusted before the final file is exported."
+   },
+   {
+    "q": "Do I need a pre-wedding photoshoot?",
+    "a": "No. A wedding invitation video can be made with simple phone photos, or with no photos at all using illustrated or AI-generated scenes."
+   }
   ]
  },
  {
@@ -43,7 +67,9 @@
   "metaDesc": "Superhero, secret agent, space, jungle and more: 12 kids birthday video and invitation theme ideas, with tips on photos, music and length.",
   "answer": "The most popular kids birthday video themes are superheroes, secret agents, space missions, jungle safaris, princess fairy tales, cartoon worlds, racing, underwater adventures, dinosaurs, magic schools, sports stars and a \"growing up\" timeline. Pick the theme your child talks about most, and the video becomes their own movie trailer.",
   "sections": [
-   {"h": "Theme ideas", "list": [
+   {
+    "h": "Theme ideas",
+    "list": [
      "Superhero: your child as the hero of the city, with a logo reveal and an action-movie title.",
      "Secret agent: a mission briefing that ends with the party invitation.",
      "Space mission: a countdown and a rocket launch to the birthday date.",
@@ -56,18 +82,34 @@
      "Magic school: a letter arriving by owl, then a spell that reveals the age.",
      "Sports star: a stadium entry with the jersey number as their new age.",
      "Growing-up timeline: baby photos to today, ideal for a 1st or 5th birthday."
-   ]},
-   {"h": "Invitation, entry video or memories film?", "p": [
+    ]
+   },
+   {
+    "h": "Invitation, entry video or memories film?",
+    "p": [
      "A birthday invitation video goes out before the party with the date, time and venue. A birthday entry video plays on screen as your child walks in. A memories film is shown at the party or shared afterwards. One theme can carry all three, so they feel like a set."
-   ]},
-   {"h": "What to send", "p": [
+    ]
+   },
+   {
+    "h": "What to send",
+    "p": [
      "Send 5–20 photos or short clips, your child's name and age, the party details and the theme. If your child has a favourite song or character, mention it — it makes the video feel personal."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "What is the best theme for a 1st birthday video?", "a": "A growing-up timeline from birth to the first birthday is the favourite, often combined with a soft theme such as a little prince or princess, a jungle or the moon and stars."},
-   {"q": "How long should a kids birthday invitation video be?", "a": "Around 30 to 60 seconds for an invitation, and 2 to 4 minutes for a memories film shown at the party."},
-   {"q": "Can the video use AI to put my child into a theme?", "a": "Yes. AI-generated scenes can place your child's look into a superhero, space or fairy-tale world while keeping the video family friendly."}
+   {
+    "q": "What is the best theme for a 1st birthday video?",
+    "a": "A growing-up timeline from birth to the first birthday is the favourite, often combined with a soft theme such as a little prince or princess, a jungle or the moon and stars."
+   },
+   {
+    "q": "How long should a kids birthday invitation video be?",
+    "a": "Around 30 to 60 seconds for an invitation, and 2 to 4 minutes for a memories film shown at the party."
+   },
+   {
+    "q": "Can the video use AI to put my child into a theme?",
+    "a": "Yes. AI-generated scenes can place your child's look into a superhero, space or fairy-tale world while keeping the video family friendly."
+   }
   ]
  },
  {
@@ -79,30 +121,54 @@
   "metaDesc": "A practical guide for Amazon sellers: what to show in the first seconds, length, captions, vertical vs widescreen, and what to send a product video editor.",
   "answer": "A good Amazon product video shows the product clearly in the first two seconds, demonstrates the main benefit in use, adds short on-screen captions because many shoppers watch on mute, and ends on the product name. Keep it between 15 and 45 seconds and make both a widescreen and a vertical version.",
   "sections": [
-   {"h": "The first two seconds decide the scroll", "p": [
+   {
+    "h": "The first two seconds decide the scroll",
+    "p": [
      "Open with the product itself, close up and well lit, not a logo. Shoppers decide quickly whether to keep watching, so the best angle and the main promise should appear immediately."
-   ]},
-   {"h": "A simple structure that works", "list": [
+    ]
+   },
+   {
+    "h": "A simple structure that works",
+    "list": [
      "Hook: the product in its best light, with one bold claim on screen.",
      "Problem: the everyday situation your buyer recognises.",
      "Solution: the product in use, solving that problem.",
      "Proof: details, materials, sizes, what's in the box.",
      "End card: product name and a clear reason to choose it."
-   ]},
-   {"h": "Captions, music and formats", "p": [
+    ]
+   },
+   {
+    "h": "Captions, music and formats",
+    "p": [
      "Write captions as short phrases, not sentences. Use licensed or royalty-free music. Export a 16:9 widescreen video for the listing and a 9:16 vertical cut for Reels, Shorts and Sponsored Brands video. Amazon's exact upload rules change, so check the current requirements in Seller Central before uploading."
-   ]},
-   {"h": "No studio shoot? Use AI and motion graphics", "p": [
+    ]
+   },
+   {
+    "h": "No studio shoot? Use AI and motion graphics",
+    "p": [
      "If you only have product photos, a video can still be built with 3D-style motion, AI-generated scenes, close-up animations and kinetic text. This is how many of the product films in our portfolio were made."
-   ]},
-   {"h": "What to send your editor", "p": [
+    ]
+   },
+   {
+    "h": "What to send your editor",
+    "p": [
      "Product photos or clips, your listing title and bullet points, the three benefits you want shown, brand colours and fonts, and any competitor videos you like or dislike."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "How long should an Amazon product video be?", "a": "15 to 45 seconds for most products. Long enough to show the product in use, short enough to hold attention on a listing page."},
-   {"q": "Can you make a product video without a physical shoot?", "a": "Yes. Product photos can be turned into a video with motion graphics, 3D-style animation and AI-generated scenes."},
-   {"q": "Should an Amazon product video have a voice-over?", "a": "It's optional. Many shoppers watch on mute, so captions matter more. A voice-over can be added for longer explainer videos."}
+   {
+    "q": "How long should an Amazon product video be?",
+    "a": "15 to 45 seconds for most products. Long enough to show the product in use, short enough to hold attention on a listing page."
+   },
+   {
+    "q": "Can you make a product video without a physical shoot?",
+    "a": "Yes. Product photos can be turned into a video with motion graphics, 3D-style animation and AI-generated scenes."
+   },
+   {
+    "q": "Should an Amazon product video have a voice-over?",
+    "a": "It's optional. Many shoppers watch on mute, so captions matter more. A voice-over can be added for longer explainer videos."
+   }
   ]
  },
  {
@@ -114,28 +180,52 @@
   "metaDesc": "A gentle step-by-step guide to a tribute or memorial video: choosing photos, ordering them, music, length and when to play it.",
   "answer": "A tribute video tells a person's life through photos, short clips, music and a few words. Gather 30–80 photos from childhood to recent years, arrange them in order, choose one or two songs they loved, add their name and dates, and keep the video between 3 and 6 minutes so it can be played at a memorial, prayer meeting or death anniversary.",
   "sections": [
-   {"h": "Step 1: Gather photos and clips", "p": [
+   {
+    "h": "Step 1: Gather photos and clips",
+    "p": [
      "Ask family members to share pictures from every stage of life: childhood, school, marriage, work, grandchildren, festivals. Old printed photos can be scanned or photographed with a phone in daylight. Short video clips with their voice or laugh are especially precious."
-   ]},
-   {"h": "Step 2: Put them in order", "p": [
+    ]
+   },
+   {
+    "h": "Step 2: Put them in order",
+    "p": [
      "Chronological order is easiest for guests to follow. Some families group photos by theme instead — family, work, faith, friends — which also works well."
-   ]},
-   {"h": "Step 3: Choose music and words", "p": [
+    ]
+   },
+   {
+    "h": "Step 3: Choose music and words",
+    "p": [
      "One or two songs they loved, a devotional song or soft instrumental music set the tone. Add their full name, dates, a short line about who they were, and, if you like, a message from the family in English, Tamil or Hindi."
-   ]},
-   {"h": "Step 4: Decide where it will be played", "list": [
+    ]
+   },
+   {
+    "h": "Step 4: Decide where it will be played",
+    "list": [
      "Memorial or prayer meeting: 3–6 minutes, widescreen for a TV or projector.",
      "Death anniversary (shraddhanjali): a shorter 1–3 minute video to share with relatives.",
      "WhatsApp: a vertical version that family abroad can watch on their phones."
-   ]},
-   {"h": "Let us carry the work", "p": [
+    ]
+   },
+   {
+    "h": "Let us carry the work",
+    "p": [
      "Making a tribute video while grieving is hard. Send us whatever you have, in any order, and DS Creative Studio will restore, arrange and edit it with care, and keep you informed at every step."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "How many photos are needed for a tribute video?", "a": "30 to 80 photos make a 3 to 6 minute video. Even 10 to 15 photos can make a meaningful short tribute."},
-   {"q": "Can old or damaged photos be used?", "a": "Yes. Scanned or phone-photographed prints can be cleaned up, colour corrected and gently animated."},
-   {"q": "How quickly can a memorial video be made?", "a": "Tell us the date of the memorial when you first message us. Urgent tribute videos are given priority."}
+   {
+    "q": "How many photos are needed for a tribute video?",
+    "a": "30 to 80 photos make a 3 to 6 minute video. Even 10 to 15 photos can make a meaningful short tribute."
+   },
+   {
+    "q": "Can old or damaged photos be used?",
+    "a": "Yes. Scanned or phone-photographed prints can be cleaned up, colour corrected and gently animated."
+   },
+   {
+    "q": "How quickly can a memorial video be made?",
+    "a": "Tell us the date of the memorial when you first message us. Urgent tribute videos are given priority."
+   }
   ]
  },
  {
@@ -147,29 +237,50 @@
   "metaDesc": "Surprise birthday video ideas for your wife, husband, girlfriend, boyfriend or parents: story films, friends' wishes, game-style edits and elegant reels.",
   "answer": "The best birthday video ideas are a love-story timeline for your wife or husband, a wishes compilation from friends and family, a game-style \"level up\" video for him, an elegant photo reel for her, and a \"then and now\" film for your mom or dad. Pick one idea, collect 15–40 photos and a song, and the video becomes a surprise they can keep.",
   "sections": [
-   {"h": "For your wife or girlfriend", "list": [
+   {
+    "h": "For your wife or girlfriend",
+    "list": [
      "Love-story timeline: from the day you met to today, ending with a message from you.",
      "Elegant photo reel: soft light, gold titles and her favourite song.",
      "Surprise wishes: short clips from her friends and family, recorded on phones."
-   ]},
-   {"h": "For your husband or boyfriend", "list": [
+    ]
+   },
+   {
+    "h": "For your husband or boyfriend",
+    "list": [
      "Level-up game video: his new age as \"Level unlocked\", with stats and achievements.",
      "Movie-trailer style: bold titles, dramatic music and his best moments.",
      "Sports or bike theme built around what he loves."
-   ]},
-   {"h": "For your mom or dad", "list": [
+    ]
+   },
+   {
+    "h": "For your mom or dad",
+    "list": [
      "Then and now: old photos beside recent ones, set to a song from their era.",
      "Family message film: each child and grandchild says a few words.",
      "Milestone birthday (50th, 60th, 75th): a short documentary of their life."
-   ]},
-   {"h": "How to keep it a surprise", "p": [
+    ]
+   },
+   {
+    "h": "How to keep it a surprise",
+    "p": [
      "Collect photos quietly from friends and family through a shared WhatsApp group or Google Drive folder, send everything to us in one go, and give us the birthday date. We deliver in time for midnight."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "How long should a birthday surprise video be?", "a": "1 to 3 minutes is ideal for sharing on WhatsApp or playing at a party."},
-   {"q": "Can friends living abroad send video wishes?", "a": "Yes. Anyone can record a short phone clip and send it to you or to us directly, and we edit them into one film."},
-   {"q": "Can the birthday video be ready by midnight?", "a": "Yes, if we receive the photos and details in time. Share the birthday date in your first message so we can plan."}
+   {
+    "q": "How long should a birthday surprise video be?",
+    "a": "1 to 3 minutes is ideal for sharing on WhatsApp or playing at a party."
+   },
+   {
+    "q": "Can friends living abroad send video wishes?",
+    "a": "Yes. Anyone can record a short phone clip and send it to you or to us directly, and we edit them into one film."
+   },
+   {
+    "q": "Can the birthday video be ready by midnight?",
+    "a": "Yes, if we receive the photos and details in time. Share the birthday date in your first message so we can plan."
+   }
   ]
  },
  {
@@ -181,26 +292,47 @@
   "metaDesc": "The difference between a lyric video and a music video, which costs less, which helps a new song grow, and how Tamil lyric videos are made.",
   "answer": "A lyric video shows the song's words on screen in time with the music, using motion typography, illustrations or footage. A music video tells a visual story with performers and scenes. Independent artists often release a lyric video first because it is faster and lower cost to make, then follow with a full music video once the song gains listeners.",
   "sections": [
-   {"h": "What a lyric video is", "p": [
+   {
+    "h": "What a lyric video is",
+    "p": [
      "A lyric video puts every line of the song on screen, timed to the beat, with animated type, colour grading and mood visuals. It helps listeners learn and sing along, and it works well for Tamil, Hindi and English songs alike."
-   ]},
-   {"h": "What a music video is", "p": [
+    ]
+   },
+   {
+    "h": "What a music video is",
+    "p": [
      "A music video is a short film for the song: performers, locations, choreography or a storyline. It usually needs a shoot, a crew and more time."
-   ]},
-   {"h": "Which should you choose?", "list": [
+    ]
+   },
+   {
+    "h": "Which should you choose?",
+    "list": [
      "New single on a small budget: a lyric video.",
      "Song with strong poetry or wordplay: a lyric video, so people read the lines.",
      "Artist building a visual identity: a music video, or both in stages.",
      "Cover song or devotional song: a lyric video with mood footage."
-   ]},
-   {"h": "How we make Tamil lyric videos", "p": [
+    ]
+   },
+   {
+    "h": "How we make Tamil lyric videos",
+    "p": [
      "Send the final audio, the lyrics in Tamil script (and English transliteration if you want both), artist credits and a mood reference. We design the type, sync every line to the beat, grade the visuals and deliver files for YouTube, Reels and Shorts."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "Is a lyric video cheaper than a music video?", "a": "Usually yes, because it doesn't need a shoot, a crew or locations."},
-   {"q": "Can a lyric video show both Tamil script and English?", "a": "Yes. Lines can appear in Tamil script with English transliteration or translation underneath."},
-   {"q": "What file do I need to send for a lyric video?", "a": "The final mixed audio file, the complete lyrics, the song credits and any artwork or mood references."}
+   {
+    "q": "Is a lyric video cheaper than a music video?",
+    "a": "Usually yes, because it doesn't need a shoot, a crew or locations."
+   },
+   {
+    "q": "Can a lyric video show both Tamil script and English?",
+    "a": "Yes. Lines can appear in Tamil script with English transliteration or translation underneath."
+   },
+   {
+    "q": "What file do I need to send for a lyric video?",
+    "a": "The final mixed audio file, the complete lyrics, the song credits and any artwork or mood references."
+   }
   ]
  },
  {
@@ -212,25 +344,110 @@
   "metaDesc": "What decides the price of a birthday, wedding, product or tribute video: length, footage, AI scenes, revisions, languages and deadline. Get a free quote.",
   "answer": "The cost of a custom video depends on its length, how much footage or how many photos it uses, whether scenes are AI-generated or animated, the number of formats and languages, revisions, and how soon you need it. Short WhatsApp invitations cost the least; long tribute films and AI product ads cost more. Send your idea on WhatsApp for an exact quote.",
   "sections": [
-   {"h": "The six things that decide the price", "list": [
+   {
+    "h": "The six things that decide the price",
+    "list": [
      "Length: a 30-second invitation takes far less editing than a 5-minute film.",
      "Material: ready photos and clips are quicker than scanning, restoring or sourcing visuals.",
      "Style: AI-generated scenes, 3D-style motion and custom animation take more time than a photo slideshow.",
      "Formats and languages: extra versions (9:16, 16:9, 1:1) or extra languages add export and text work.",
      "Revisions: more rounds of changes mean more editing time.",
      "Deadline: urgent delivery needs the schedule cleared for your project."
-   ]},
-   {"h": "How to keep the cost down", "p": [
+    ]
+   },
+   {
+    "h": "How to keep the cost down",
+    "p": [
      "Send all photos, names, dates and music in one message; choose one main format; and book early. Clear details up front mean fewer revisions."
-   ]},
-   {"h": "Get an exact quote", "p": [
+    ]
+   },
+   {
+    "h": "Get an exact quote",
+    "p": [
      "Every project is different, so DS Creative Studio quotes per video. Message the occasion, the length you want and your deadline on WhatsApp, and we reply with an idea, a timeline and a price."
-   ]}
+    ]
+   }
   ],
   "faqs": [
-   {"q": "Do you charge extra for revisions?", "a": "Reasonable changes to names, dates, photos and music are part of the process. Large changes of concept are quoted separately."},
-   {"q": "Is a quote free?", "a": "Yes. Send your idea on WhatsApp or email and you'll get a free quote and timeline."},
-   {"q": "Does an urgent video cost more?", "a": "It can, because the schedule has to be rearranged. Tell us your date on the first day so we can plan."}
+   {
+    "q": "Do you charge extra for revisions?",
+    "a": "Reasonable changes to names, dates, photos and music are part of the process. Large changes of concept are quoted separately."
+   },
+   {
+    "q": "Is a quote free?",
+    "a": "Yes. Send your idea on WhatsApp or email and you'll get a free quote and timeline."
+   },
+   {
+    "q": "Does an urgent video cost more?",
+    "a": "It can, because the schedule has to be rearranged. Tell us your date on the first day so we can plan."
+   }
+  ]
+ },
+ {
+  "slug": "how-to-choose-an-ai-video-production-company",
+  "service": "",
+  "date": "2026-12-22",
+  "title": "How to Choose an AI Video Production Company in India",
+  "metaTitle": "Choosing an AI Video Production Company in India | DS Studio",
+  "metaDesc": "What to check before you hire an AI video production company or agency in India: sample work, consistency, rights, revisions, formats and how pricing works.",
+  "answer": "To choose an AI video production company, watch at least three finished videos they made (not just clips), check that faces and products stay the same from shot to shot, ask who writes the script and who edits, confirm how many revisions you get, which formats you receive and who may use the video, and get a written quote before you pay.",
+  "sections": [
+   {
+    "h": "Company, agency, freelancer or a tool?",
+    "p": [
+     "An AI video tool gives you clips you put together yourself. A freelancer usually handles one part, such as generating or editing. An AI video production company or agency takes the whole job: idea, script, generation, edit, sound, colour and delivery. If you want a finished video without learning the tools, you want a company or agency."
+    ]
+   },
+   {
+    "h": "Six things to check",
+    "list": [
+     "Finished work: at least three complete videos in the style you want, with sound, not single shots.",
+     "Consistency: the same face, outfit and product in every shot. This is the hardest part of AI video and the easiest way to spot weak work.",
+     "People behind it: who writes the script, who directs and who edits. Good AI video still needs a filmmaker's eye.",
+     "Revisions: how many rounds of changes are included, and what counts as a change.",
+     "Formats and languages: vertical 9:16 for Reels and Shorts, 16:9 for YouTube, and the languages your audience speaks.",
+     "Rights and responsibility: who may use the final video, whether they only use photos you have the right to share, and whether they avoid copying real celebrities or brands."
+    ]
+   },
+   {
+    "h": "Questions to ask before you pay",
+    "list": [
+     "Can I see the script and storyboard before you generate anything?",
+     "What do you need from me: product photos, people photos, a logo, a voice-over?",
+     "When will I see the first version, and when is the final file ready?",
+     "What exactly is in the quote, and what would cost extra?",
+     "Which parts of the video will be AI-generated?"
+    ]
+   },
+   {
+    "h": "Red flags",
+    "list": [
+     "Only showing short clips or still images, never a full video.",
+     "Faces or products that change between shots in their own samples.",
+     "No written quote, or a price that changes after you send your photos.",
+     "Offering to use a celebrity's face or voice without permission."
+    ]
+   },
+   {
+    "h": "Where DS Creative Studio fits",
+    "p": [
+     "DS Creative Studio is an AI video production company in Chromepet, Chennai. It is a good fit for AI product ads, fashion and concept films, Amazon product videos, music and lyric videos, wedding invitations, birthday films and tributes, in English, Tamil and Hindi. It does not cover live event filming or running ad campaigns. You can see every finished film on the home page and on YouTube before you message the studio."
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is the best AI video production company in India?",
+    "a": "There is no single best one. The right company is the one whose finished videos look like what you want, keeps faces and products consistent, gives a clear written quote and delivers the formats you need. Compare at least three before you decide."
+   },
+   {
+    "q": "How much does a 30-second AI video cost?",
+    "a": "It depends on how many scenes and characters it has, whether it needs voice-over or several languages and formats, and how fast you need it. Ask two or three companies for a written quote for the same brief so you can compare like for like."
+   },
+   {
+    "q": "Should I hire an AI video agency or use an AI video tool myself?",
+    "a": "Use a tool if you have time to learn it and only need simple clips. Hire an agency or company when the video represents your brand or an important occasion and you need a finished, consistent film."
+   }
   ]
  }
 ]

@@ -16,7 +16,7 @@ LOCS = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 URL = B["url"].rstrip("/")
 SVC = {s["id"]: s for s in SERVICES}
 TODAY = datetime.date.today().isoformat()
-V = "14"  # asset cache-buster
+V = "15"  # asset cache-buster
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -34,6 +34,8 @@ def film_url(f): return f"work/{f['slug']}/"
 def svc_url(s): return f"services/{s['slug']}/"
 def guide_url(g): return f"guides/{g['slug']}/"
 def loc_url(l): return f"video-editing-{l['slug']}/"
+AG = D.get("agency")
+def ag_url(): return f"{AG['slug']}/"
 def addr_line(): a = B["address"]; return ", ".join(x for x in [a.get("streetAddress"), a.get("addressLocality"), a.get("addressRegion") + " " + a.get("postalCode", "") if a.get("addressRegion") else a.get("postalCode")] if x)
 def yt(f): return f"https://youtube.com/shorts/{f['id']}" if f["v"] else f"https://youtu.be/{f['id']}"
 
@@ -222,7 +224,7 @@ def footer(p):
     </div>
     <div><h4>Services</h4><nav class="foot-links" aria-label="Services">{svc_links}</nav></div>
     <div><h4>Studio</h4><nav class="foot-links one" aria-label="Studio">
-      <a href="{p}about/">About DS Creative Studio</a><a href="{p}guides/">Video guides</a>
+      <a href="{p}about/">About DS Creative Studio</a><a href="{p}{ag_url()}">AI video production agency</a><a href="{p}guides/">Video guides</a>
       {''.join(f'<a href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}
     </nav></div>
     <div><h4>Contact</h4>
@@ -403,9 +405,9 @@ def build_home():
 <section class="hero hero-min{' has-bg' if hv else ''}" id="top">
   {hero_bg}
   <div class="hero-in">
-    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> AI video production studio, Chennai</p>
+    <p class="kicker">DS Creative Studio <span aria-hidden="true">—</span> AI video production company, Chennai</p>
     <h1 class="hero-title">
-      <span class="sr">DS Creative Studio — </span>
+      <span class="sr">DS Creative Studio, AI video production company in Chennai — </span>
       <span class="line"><span>Design with</span></span>
       <span class="line"><span>purpose<i class="dot">.</i></span></span>
     </h1>
@@ -427,7 +429,7 @@ def build_home():
     <p class="label reveal">The studio</p>
     <h2 class="statement" id="studio-h">A creative studio for <strong>bold brands</strong>, meaningful stories and moments you'll want to <strong>replay forever</strong>.</h2>
     <div class="studio-row">
-      <p class="reveal"><strong>{e(B['name'])}</strong> is an AI video production studio. We use generative AI to build the scenes, sets, characters and product shots a film needs — no crew, location or studio shoot — then script, cut, score and colour grade every frame by hand. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film gets the same care, in English, Tamil and Hindi. The studio is based in <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a> and delivers online across India and worldwide.</p>
+      <p class="reveal"><strong>{e(B['name'])}</strong> is an AI video production company in Chennai, and an <a class="ul" href="{ag_url()}">AI video production agency</a> for brands across India. We use generative AI to build the scenes, sets, characters and product shots a film needs — no crew, location or studio shoot — then script, cut, score and colour grade every frame by hand. From a 10-second sneaker commercial to a wedding invitation your family will replay for years, every film gets the same care, in English, Tamil and Hindi. The studio is based in <a class="ul" href="{loc_url(LOCS[0])}">Chromepet, Chennai</a> and delivers online across India and worldwide.</p>
       <div class="tcs reveal">
         <div class="tc"><b data-count="{len(FILMS)}">{len(FILMS)}</b><span>Featured films</span></div>
         <div class="tc"><b data-count="{len(SERVICES)}">{len(SERVICES)}</b><span>Video services</span></div>
@@ -446,7 +448,7 @@ def build_home():
     <ol class="ai-grid">
       <li class="ai-card reveal"><span class="ai-n">01</span><h3>Scenes without a shoot</h3><p>Studios, streets, palaces, outer space — generative AI creates the set, the light and the product shots, so there's no crew, location or props to pay for.</p></li>
       <li class="ai-card reveal"><span class="ai-n">02</span><h3>A film from a few photos</h3><p>Send a handful of pictures and we turn them into a superhero, a spy, a bride walking through a garden — your people, in a story made for them.</p></li>
-      <li class="ai-card reveal"><span class="ai-n">03</span><h3>Directed, cut &amp; graded by hand</h3><p>Every video is scripted, storyboarded, edited to the beat and colour graded by people. AI is the camera crew — never the director.</p></li>
+      <li class="ai-card reveal"><span class="ai-n">03</span><h3>Directed, cut &amp; graded by hand</h3><p>Every video is scripted, storyboarded, edited to the beat and colour graded by people. AI is the camera crew — never the director. <a class="ul" href="{ag_url()}">How AI video production works</a>.</p></li>
       <li class="ai-card reveal"><span class="ai-n">04</span><h3>Used responsibly</h3><p>We only animate photos you have the right to share, never imitate real celebrities, and tell you which parts of a video are AI-generated.</p></li>
     </ol>
   </div>
@@ -526,8 +528,8 @@ def build_home():
               "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".statement", ".studio-row p"]}},
              {"@type": "ItemList", "name": "Portfolio films", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{URL}/{film_url(f)}", "name": f["t"]} for i, f in enumerate(FILMS)]},
              faq_ld(D["faqs"], f"{URL}/")]
-    page("", body, p, "AI Video Production Studio in Chennai | DS Creative Studio",
-         "AI video production studio in Chennai: AI product ads for brands and Amazon sellers, plus cinematic birthday, wedding, lyric and tribute films. +91 63834 50233",
+    page("", body, p, "AI Video Production Company in Chennai | DS Creative Studio",
+         "AI video production company in Chennai: AI product ads for brands and Amazon sellers, plus cinematic birthday, wedding, lyric and tribute films. +91 63834 50233",
          graph, home=True)
     # keep the hot-restore snippet for the form (Claude artifact viewer)
     idx = ROOT / "index.html"
@@ -820,10 +822,89 @@ def build_location(l):
     page(path, body, p, l["metaTitle"], l["metaDesc"], graph, image=film_img(films[0]))
 
 
+def build_agency():
+    p = "../"
+    path = ag_url(); page_url = f"{URL}/{path}"
+    order = ["product", "musical", "wedding", "kids", "women", "men", "tribute"]
+    svcs = sorted(SERVICES, key=lambda s: order.index(s["id"]) if s["id"] in order else 99)
+    films = sorted(FILMS, key=lambda f: order.index(f["s"]) if f["s"] in order else 99)[:8]
+    cards = "".join(f"""<a class="srow reveal" href="{p}{svc_url(s)}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[s['id']]}</svg></span>
+      <span class="thumb" aria-hidden="true"><img src="{p}{film_img(next(f for f in FILMS if f['s'] == s['id']))}" alt="" loading="lazy"></span>
+      <h3>AI {e(s['name'].lower())} videos</h3><p>{e(s['desc'])}</p><span class="go">View<i aria-hidden="true">{ARROW}</i></span></a>""" for s in svcs)
+    rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in AG["compare"])
+    n = len(AG["steps"])
+    steps = "".join(f'<li class="clip reveal" data-n="Step {i + 1} of {n}"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(AG["steps"]))
+    li = lambda xs: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
+    choose = next((g for g in GUIDES if g["slug"] == "how-to-choose-an-ai-video-production-company"), None)
+    body = f"""<main id="main">
+<section class="page-hero">{vf('AI PRODUCTION', ('INDIA', 'ONLINE'), 'DS-CAM A')}<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><span aria-current="page">AI video production agency</span></nav>
+  <h1 class="h1 sm">{e(AG['h1'])}</h1>
+  <p class="lead">{e(AG['lead'])}</p>
+  <div class="answer"><b>Quick answer</b><p>{e(AG['answer'])}</p></div>
+  <div class="btn-row">{btn('WhatsApp the studio', 'https://wa.me/' + B['whatsapp'] + '?text=' + quote('Hi DS Creative Studio, I would like an AI video made.'), '', 'target="_blank" rel="noopener"')}{btn('See the work', p + 'index.html#work', 'ghost')}</div>
+</div></section>
+<section class="band-ivory sec-pad"><div class="wrap prose-grid">
+  <div class="prose">{''.join(f'<p class="reveal">{e(x)}</p>' for x in AG['intro'])}</div>
+  <div><h2 class="h3">Studio details</h2>
+    <dl class="nap-card">
+      <div><dt>Company</dt><dd>{e(B['name'])}</dd></div>
+      <div><dt>What we do</dt><dd>AI video production: script, generation, edit, sound and colour</dd></div>
+      <div><dt>Based in</dt><dd><a href="{e(B['mapUrl'])}" target="_blank" rel="noopener">{e(addr_line())}, India</a></dd></div>
+      <div><dt>Works with</dt><dd>Clients across India and abroad, online</dd></div>
+      <div><dt>Languages</dt><dd>{e(', '.join(B['languages']))}</dd></div>
+      <div><dt>Phone / WhatsApp</dt><dd><a href="tel:{B['phone']}">{e(B['phoneDisplay'])}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{B['email']}">{e(B['email'])}</a></dd></div>
+    </dl>
+  </div>
+</div></section>
+<section class="services sec-pad" aria-labelledby="as-h"><div class="wrap">
+  <div class="sec-head"><p class="label">What we make</p><h2 class="h2" id="as-h">AI videos we produce</h2></div>
+  <div class="srows">{cards}</div>
+</div></section>
+<section class="band-ivory sec-pad" aria-labelledby="cmp-h"><div class="wrap">
+  <div class="sec-head"><p class="label">Compare</p><h2 class="h2" id="cmp-h">AI video production vs a traditional shoot</h2></div>
+  <div class="cmp-wrap reveal"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">AI video production</th><th scope="col">Traditional shoot</th></tr></thead><tbody>{rows}</tbody></table></div>
+</div></section>
+<section class="process sec-pad" aria-labelledby="ap-h"><div class="wrap">
+  <div class="sec-head"><p class="label">How it works</p><h2 class="h2" id="ap-h">How an AI video is made here</h2></div>
+  <ol class="clips ag-steps">{steps}</ol>
+</div></section>
+<section class="band-ivory sec-pad" aria-labelledby="fit-h"><div class="wrap">
+  <div class="sec-head"><p class="label">Honest fit</p><h2 class="h2" id="fit-h">When to choose us, and when not to</h2></div>
+  <div class="fitlists article">
+    <div><h3 class="h3">A good fit</h3>{li(AG['fit'])}</div>
+    <div><h3 class="h3">Choose someone else for</h3>{li(AG['notfit'])}</div>
+  </div>
+  {f'<p class="muted" style="margin-top:24px">Comparing studios? Read <a class="ul" href="{p}{guide_url(choose)}">{e(choose["title"])}</a>.</p>' if choose else ''}
+</div></section>
+<section class="work sec-pad work-small" aria-labelledby="aw-h"><div class="wrap"><p class="label">Selected work</p><h2 class="h2" id="aw-h">AI films from the studio</h2>{strip(films, p)}</div></section>
+<section class="faq sec-pad" aria-labelledby="faq-h"><div class="wrap faq-grid">
+  <div><p class="label">FAQ</p><h2 class="h2" id="faq-h">AI video production questions</h2></div><div class="qas">{faq_list(AG['faqs'])}</div>
+</div></section>
+<section class="sec-pad more-svc"><div class="wrap"><h2 class="h3">Local pages</h2><div class="filters wrap-chips">{''.join(f'<a class="chip" href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}</div></div></section>
+{cta_band(p, 'Have an AI video in mind?')}
+</main>
+"""
+    graph = [org(), website(),
+             {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": AG["metaTitle"], "isPartOf": {"@id": f"{URL}/#website"},
+              "about": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY,
+              "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer p", "h1"]}},
+             {"@type": "Service", "@id": f"{page_url}#service", "name": "AI video production", "alternateName": ["AI video production agency", "AI video production company"],
+              "serviceType": "AI video production", "description": AG["answer"], "provider": {"@id": f"{URL}/#business"}, "url": page_url,
+              "areaServed": [{"@type": "Country", "name": "India"}, {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}],
+              "availableLanguage": B["languages"],
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI video services", "itemListElement": [
+                  {"@type": "Offer", "itemOffered": {"@id": f"{URL}/{svc_url(s)}#service"}} for s in svcs]}},
+             crumbs_ld([("Home", f"{URL}/"), ("AI video production agency", page_url)]),
+             faq_ld(AG["faqs"], page_url)]
+    page(path, body, p, AG["metaTitle"], AG["metaDesc"], graph, image=film_img(films[0]))
+
+
 def build_about():
     p = "../"
     page_url = f"{URL}/about/"
-    rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "AI video production studio (video production & editing)"),
+    rows = [("Name", B["name"]), ("Also known as", ", ".join(B["alternateName"])), ("What it is", "AI video production company (AI video production, video editing)"),
             ("Tagline", B["tagline"]), ("Based in", addr_line() + ", India"), ("Hours", B.get("hoursText", "")), ("Serves", ", ".join(B["areaServed"])),
             ("Services", ", ".join(s["title"] for s in SERVICES)), ("Languages", ", ".join(B["languages"])),
             ("Formats", "Vertical 9:16 (WhatsApp, Reels, Shorts), widescreen 16:9, square and 4:5"),
@@ -838,7 +919,7 @@ def build_about():
 </div></section>
 <section class="band-ivory sec-pad"><div class="wrap prose-grid">
   <div class="prose">
-    <p class="reveal">{e(B['name'])} is an AI video production studio in Chromepet, Chennai. The studio's tagline — "{e(B['tagline'])}" — sums up how every project is approached: each film starts from the story it needs to tell, whether that's a product ad for an Amazon seller or a tribute for a family's loved one.</p>
+    <p class="reveal">{e(B['name'])} is an <a class="ul" href="{p}{ag_url()}">AI video production company</a> in Chromepet, Chennai. The studio's tagline — "{e(B['tagline'])}" — sums up how every project is approached: each film starts from the story it needs to tell, whether that's a product ad for an Amazon seller or a tribute for a family's loved one.</p>
     <p class="reveal">The studio combines generative AI visuals with human direction, cinematic editing, motion design and colour grading — AI creates the scenes, people make the film. It works in Tamil, English and Hindi, and delivers every video in the formats people actually use: WhatsApp, Instagram Reels, YouTube Shorts, YouTube and big screens at events.</p>
     <p class="reveal">Clients order directly on WhatsApp or email. They share the occasion, the date and their photos or clips; the studio replies with an idea, a timeline and a price, then shares drafts until the video is right.</p>
   </div>
@@ -846,7 +927,7 @@ def build_about():
 </div></section>
 <section class="services sec-pad"><div class="wrap"><div class="sec-head"><p class="label">Where we work</p><h2 class="h2">Local studio, worldwide delivery</h2></div>
   <div class="filters wrap-chips">{''.join(f'<a class="chip" href="{p}{loc_url(l)}">Video editing in {e(l["name"])}</a>' for l in LOCS)}</div>
-  <div class="filters wrap-chips" style="margin-top:14px">{''.join(f'<a class="chip" href="{p}{svc_url(s)}">{e(s["name"])}</a>' for s in SERVICES)}</div>
+  <div class="filters wrap-chips" style="margin-top:14px"><a class="chip" href="{p}{ag_url()}">AI video production agency</a>{''.join(f'<a class="chip" href="{p}{svc_url(s)}">{e(s["name"])}</a>' for s in SERVICES)}</div>
 </div></section>
 {guides_band(p, GUIDES[:3], "Read our guides")}
 {cta_band(p, "Let's make your moment move.")}
@@ -857,7 +938,7 @@ def build_about():
               "about": {"@id": f"{URL}/#business"}, "mainEntity": {"@id": f"{URL}/#business"}, "inLanguage": "en-IN", "dateModified": TODAY},
              crumbs_ld([("Home", f"{URL}/"), ("About", page_url)])]
     page("about/", body, p, f"About {B['name']} — Video Studio in Chennai",
-         f"{B['name']} is an AI video production studio in Chromepet, Chennai: facts, services, languages, location and contact details.", graph)
+         f"{B['name']} is an AI video production company in Chromepet, Chennai: facts, services, languages, location and contact details.", graph)
 
 
 # ---------- crawl files ----------
@@ -879,6 +960,7 @@ def build_sitemap():
                  f"{dur}<video:publication_date>{pub}</video:publication_date><video:family_friendly>yes</video:family_friendly>"
                  f"<video:uploader info=\"{URL}/\">{e(B['name'])}</video:uploader></video:video></url>")
     first = lambda sid: film_img(next((f for f in FILMS if f["s"] == sid), FILMS[0]))
+    if AG: x.append(f"<url><loc>{URL}/{ag_url()}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>")
     x.append(f"<url><loc>{URL}/about/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>{img('assets/og-image.jpg', B['name'])}</url>")
     x.append(f"<url><loc>{URL}/guides/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
     for g in GUIDES:
@@ -899,6 +981,7 @@ def build_llms():
     L = [f"# {B['name']}", "", f"> {B['description']}", "",
          "## Key facts",
          f"- Name: {B['name']} (also known as {', '.join(B['alternateName'])})",
+         f"- What it is: an AI video production company and AI video production agency in Chennai, India",
          f"- What it does: AI video production and video editing — {', '.join(s['name'] for s in SERVICES)} videos",
          f"- Languages: {', '.join(B['languages'])}",
          f"- Formats: vertical 9:16 (Reels, Shorts, WhatsApp) and 16:9 widescreen",
@@ -910,7 +993,7 @@ def build_llms():
          f"- YouTube: {B['sameAs'][0]}",
          f"- Facebook: {B.get('facebookUrl', '')}",
          f"- How to order: message the occasion, date and photos on WhatsApp or email; the studio replies with an idea, timeline and quote.",
-         "", "## Services"]
+         ""] + (["## AI video production", f"- [{AG['h1'][0].upper() + AG['h1'][1:]}]({URL}/{ag_url()}): {AG['answer']}", ""] if AG else []) + ["## Services"]
     L += [f"- [{s['title']}]({URL}/{svc_url(s)}): {s['desc']}" for s in SERVICES]
     L += ["", "## Guides (answer-first)"] + [f"- [{g['title']}]({URL}/{guide_url(g)}): {g['answer']}" for g in GUIDES]
     L += ["", "## Local pages"] + [f"- [{l['title']}]({URL}/{loc_url(l)}): {l['lead']}" for l in LOCS]
@@ -920,7 +1003,11 @@ def build_llms():
     L += ["", "## FAQ"] + [f"- **{q['q']}** {q['a']}" for q in D["faqs"]]
     (ROOT / "llms.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     # llms-full.txt: every service, guide and local page as plain text
-    F = L[:L.index("## Services")]
+    F = L[:L.index("## AI video production" if AG else "## Services")]
+    if AG:
+        F += ["", f"## {AG['h1'][0].upper() + AG['h1'][1:]}", f"URL: {URL}/{ag_url()}", AG["lead"], f"Answer: {AG['answer']}", *AG["intro"],
+              "How it works: " + " ".join(f"{i + 1}. {a}: {b}" for i, (a, b) in enumerate(AG["steps"])),
+              "Good fit: " + "; ".join(AG["fit"]), "Not a fit: " + "; ".join(AG["notfit"])] + [f"Q: {q['q']}\nA: {q['a']}" for q in AG["faqs"]]
     for s in SERVICES:
         F += ["", f"## {s['title']}", f"URL: {URL}/{svc_url(s)}", *s["intro"], "Includes: " + "; ".join(s["includes"])] + [f"Q: {q['q']}\nA: {q['a']}" for q in s["faqs"]]
     for g in GUIDES:
@@ -950,5 +1037,6 @@ if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
     build_guides_index(); build_about()
     for l in LOCS: build_location(l)
+    if AG: build_agency()
     build_404(); build_sitemap(); build_robots(); build_llms(); build_manifest()
     print(f"Built home, {len(SERVICES)} services, {len(FILMS)} films, {len(GUIDES)} guides, {len(LOCS)} local pages, about, sitemap, robots, llms(-full).txt for {URL}")

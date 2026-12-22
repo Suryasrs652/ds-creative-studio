@@ -640,3 +640,15 @@ section{position:relative}
 .ai-card p{margin:0;color:rgba(246,242,232,.66);font-size:15px}
 @media (max-width:980px){.ai-grid{grid-template-columns:1fr 1fr}.ai-card:nth-child(2){border-right:0;margin-right:0}.ai-card:nth-child(n+3){border-top:1px solid rgba(246,242,232,.08)}}
 @media (max-width:560px){.ai-grid{grid-template-columns:1fr}.ai-card{border-right:0;margin-right:0;padding:24px 0}.ai-card+.ai-card{border-top:1px solid rgba(246,242,232,.08)}}
+
+/* AI video production agency page */
+.cmp-wrap{overflow-x:auto;border:1px solid rgba(8,8,8,.12);border-radius:14px}
+.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(8,8,8,.1)}
+.cmp thead th{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#77736c}
+.cmp tbody th{font-weight:700;width:26%}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.fitlists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px)}
+.fitlists ul li{color:#33312d}
+.ag-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:860px){.fitlists{grid-template-columns:1fr}.ag-steps{grid-template-columns:minmax(0,1fr)}}
