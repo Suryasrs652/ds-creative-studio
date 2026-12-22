@@ -896,3 +896,37 @@ html:not(.w3d) .services .side{display:none}
   .hero-wall .hero-p{font-size:17px}
   .wall{--h:clamp(200px,32svh,300px);margin-bottom:76px}
 }
+
+/* ===== Agency wording on the 3D design (v22) ===== */
+.hero-wall .hero-h{font-size:clamp(40px,6.3vw,98px)}
+.hero-wall .hero-p{max-width:64ch}
+.ln.l2{margin-top:-.1em}
+.hero-wall{padding-top:clamp(104px,13.5svh,150px)}
+.work-note{max-width:1000px;margin:14px auto 0;padding-right:64px;font-size:14px;color:var(--gray)}
+.svc-note{margin:12px 0 22px;max-width:46ch}
+.page-hero .answer+.btn-row{margin-top:26px}
+.ai-more{margin:26px 0 0}
+.foot-what{max-width:34ch;margin:18px 0 0;font-size:15px;opacity:.72}
+.compare{padding:clamp(30px,4vw,60px) 0 clamp(50px,7vw,100px)}
+.compare .muted{margin:12px 0 0}
+.cmp-wrap{overflow-x:auto;margin-top:34px;border-top:2px solid var(--ink)}
+.cmp{width:100%;border-collapse:collapse;min-width:600px;font-size:16px;line-height:1.55}
+.cmp th,.cmp td{padding:18px 24px 18px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{font:700 18px/1.2 var(--display);color:var(--ink)}
+.cmp thead th:last-child,.cmp td:last-child{color:var(--gray)}
+.cmp tbody th{font-weight:700;width:22%}
+.cmp td{width:39%}
+.fitlists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px)}
+.ag-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.ag-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .hero-wall{padding-top:104px}
+  .hero-wall .hero-h{font-size:clamp(36px,10.6vw,76px);line-height:1}
+  .fitlists,.ag-steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){ /* comparison: the point on top, both answers side by side */
+  .cmp{min-width:0;font-size:15px}
+  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-bottom:1px solid var(--line);padding:14px 0}
+  .cmp tbody th{grid-column:1/-1;width:auto;padding:0 0 6px}.cmp thead th:first-child{display:none}
+  .cmp td,.cmp thead th{width:auto;padding:0}.cmp th,.cmp td{border:0}
+}

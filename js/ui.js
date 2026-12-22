@@ -251,9 +251,11 @@ if (form) {
     const lines = [
       "Hi DS Creative Studio! I'd like a video.",
       `Name: ${name.value.trim()}`,
+      $("#fBrand")?.value.trim() && `Brand: ${$("#fBrand").value.trim()}`,
       $("#fPhone").value && `Phone: ${$("#fPhone").value}`,
       `Video type: ${$("#fType").value}`,
-      $("#fDate").value && `Event date: ${$("#fDate").value}`,
+      $("#fWhere") && `Runs on: ${$("#fWhere").value}`,
+      $("#fDate").value && `Needed by: ${$("#fDate").value}`,
       $("#fMsg").value.trim() && `Details: ${$("#fMsg").value.trim()}`
     ].filter(Boolean).join("\n");
     const url = via === "wa"
